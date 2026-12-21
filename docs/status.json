@@ -121,16 +121,16 @@
    "duration_s": 0.3
   },
   "blog-przetargi-blog-o-prawie-zamowien-pu": {
-   "state": "błąd",
-   "error": "RuntimeError: Selektor nie znalazł żadnego wpisu – strona mogła zmienić wygląd albo pokazać weryfikację (antybot).",
+   "state": "ok",
+   "error": "",
    "found": 15,
    "after_filters": 15,
    "new": 0,
    "items": 15,
    "last_new": "2026-12-21T11:21:14Z",
-   "errors_in_row": 1,
-   "last_run": "2026-12-21T16:07:38Z",
-   "duration_s": 0.4
+   "errors_in_row": 0,
+   "last_run": "2026-12-21T16:36:37Z",
+   "duration_s": 2.2
   },
   "ziemski-biznes-zp": {
    "state": "błąd",
@@ -193,5 +193,5 @@
    "duration_s": 0.3
   }
  },
- "updated": "2026-12-21T16:07:47Z"
+ "updated": "2026-12-21T16:36:38Z"
 }
