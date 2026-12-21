@@ -246,6 +246,24 @@ def match_filters(item: dict, feed: dict) -> bool:
 
 
 def extract_html(feed: dict) -> list[dict]:
+    """Kanał z jednej strony albo z kilku podstron ("pages": każda z własnym adresem i selektorami)."""
+    pages = feed.get("pages")
+    if not pages:
+        return extract_page(feed)
+    items, errors = [], []
+    for pg in pages:
+        try:
+            items += extract_page({**feed, **pg})
+        except Exception as e:  # jedna niedziałająca podstrona nie psuje całego kanału
+            errors.append(f"{pg.get('url')}: {e}")
+    if errors and not items:
+        raise RuntimeError("; ".join(errors))
+    for e in errors:
+        print(f"  uwaga – podstrona nie działa: {e}")
+    return items
+
+
+def extract_page(feed: dict) -> list[dict]:
     content, final = fetch(feed["url"], feed.get("js", False))
     doc = parse_html(content, final)
     kind = feed.get("type", "css")

@@ -409,6 +409,33 @@
       "max_items": 30,
       "interval_min": 720,
       "enabled": true
+    },
+    {
+      "id": "blog-o-pzp",
+      "name": "Blog o PZP",
+      "url": "https://blogopzp.pl/blog",
+      "js": false,
+      "type": "css",
+      "item": "li.blogs__item",
+      "fields": {
+        "title": {
+          "sel": "a.blog__titlelink",
+          "attr": ""
+        },
+        "link": {
+          "sel": "a.blog__titlelink",
+          "attr": "href"
+        },
+        "date": {
+          "sel": "time.blog__postdate",
+          "attr": "datetime"
+        }
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 60,
+      "enabled": true
     }
   ]
 }
