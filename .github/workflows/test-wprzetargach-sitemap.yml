@@ -1,0 +1,55 @@
+name: Test mapy witryny — wprzetargach.pl
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sprawdź dostęp do mapy witryny z GitHub Actions
+        run: |
+          python - <<'PY'
+          import requests
+          from lxml import etree
+
+          urls = [
+              "https://www.wprzetargach.pl/robots.txt",
+              "https://www.wprzetargach.pl/sitemap.xml",
+              "https://www.wprzetargach.pl/kategorie",
+          ]
+
+          session = requests.Session()
+          session.headers.update({
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          })
+
+          for url in urls:
+              print("\\n" + "=" * 65)
+              print("URL:", url)
+              try:
+                  response = session.get(url, timeout=30)
+                  print("HTTP:", response.status_code)
+                  print("Adres końcowy:", response.url)
+                  print("Server:", response.headers.get("Server"))
+                  print("Content-Type:", response.headers.get("Content-Type"))
+                  print("CF-Ray:", response.headers.get("CF-Ray"))
+                  print("Długość:", len(response.content))
+                  if "sitemap.xml" in url and response.ok:
+                      root = etree.fromstring(response.content)
+                      ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+                      entries = root.xpath("//sm:url", namespaces=ns)
+                      print("Liczba adresów w mapie:", len(entries))
+                      for entry in entries[:5]:
+                          loc = entry.find("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+                          lastmod = entry.find("{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod")
+                          print("URL:", loc.text if loc is not None else "")
+                          print("lastmod:", lastmod.text if lastmod is not None else "brak")
+                  else:
+                      print("Początek:", response.text[:300].replace("\\n", " "))
+              except Exception as exc:
+                  print("BŁĄD:", repr(exc))
+          PY
