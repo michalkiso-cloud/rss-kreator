@@ -116,6 +116,7 @@ async function route() {
     if (h === 'telefon') return viewPhone();
     if (!S.cfg) await loadConfig();
     if (h === 'nowy') return viewWizard(null);
+    if (h === 'prosty') return viewSimple();
     if (h.startsWith('edytuj/')) return viewWizard(decodeURIComponent(h.slice(7)));
     return viewHome();
   } catch (e) {
@@ -275,7 +276,8 @@ async function viewHome() {
       <h1>Stwórz własny kanał RSS</h1>
       <p class="muted">Z dowolnej strony, która nie ma RSS, albo z istniejącego kanału z filtrem słów.</p>
       <div class="actions">
-        <a class="btn primary big" href="#/nowy">Wykryj kanał</a>
+        <a class="btn primary big" href="#/prosty">Nowy kanał (adres + tytuły)</a>
+        <a class="btn big" href="#/nowy">Klikanie w podglądzie</a>
         <a class="btn big" href="#/nowy?reczny">Ustaw ręcznie</a>
         <a class="btn big" href="#/nowy?rss">Filtruj istniejący RSS</a>
         <a class="btn big" href="#/nowy?zmiany">Obserwuj zmiany na stronach</a>
@@ -291,10 +293,10 @@ async function viewHome() {
         </div>
       </div>
       ${feeds.length ? `<table><thead><tr><th>Kanał</th><th>Stan</th><th>Wpisy</th><th>Sprawdzono</th><th></th></tr></thead><tbody>${rows}</tbody></table>`
-    : '<p class="muted">Nie masz jeszcze kanałów. Kliknij „Wykryj kanał”.</p>'}
+    : '<p class="muted">Nie masz jeszcze kanałów. Kliknij „Nowy kanał”.</p>'}
     </section>
     <section class="features">
-      <div class="card"><b>Bez kodu</b><span class="small muted">Klikasz w podglądzie strony, a kreator sam dobiera selektory.</span></div>
+      <div class="card"><b>Bez kodu</b><span class="small muted">Wklejasz adres i kilka tytułów, a kreator sam znajduje wpisy, linki i daty.</span></div>
       <div class="card"><b>Strony z JavaScriptem</b><span class="small muted">Opcja „renderuj JavaScript” wczytuje stronę w prawdziwej przeglądarce.</span></div>
       <div class="card"><b>Monitoring</b><span class="small muted">Gdy kanał przestanie działać, GitHub wyśle Ci e-mail.</span></div>
       <div class="card"><b>CSS i XPath</b><span class="small muted">Tryb zaawansowany pozwala wpisać własne selektory.</span></div>
@@ -397,6 +399,106 @@ function passesFilters(it, f) {
 
 /* ------------------------------------------------------------ kreator */
 let W = null;
+let DRAFT = null;   // kanał z trybu prostego przekazany do trybu zaawansowanego
+
+/* ---------- tryb prosty: adres + kilka tytułów */
+async function fetchSnapshot(url, js, prog) {
+  const req = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const t0 = Date.now();
+  await dispatch('preview.yml', { url, req, js: js ? 'true' : 'false' });
+  let info = null;
+  while (!info) {
+    prog.innerHTML = `<span class="spinner"></span> Serwer GitHuba pobiera stronę${js ? ' w przeglądarce (dłużej)' : ''}… ${Math.round((Date.now() - t0) / 1000)} s`;
+    await sleep(4000);
+    try { info = JSON.parse(await getRaw(`${req}.json`, 'podglad')); } catch (e) { if (e.status !== 404) throw e; }
+    if (Date.now() - t0 > 300000) throw new Error('Strona nie przyszła w 5 minut. Spróbuj jeszcze raz.');
+  }
+  if (!info.ok) return { info, html: '' };
+  return { info, html: await getRaw(`${req}.html`, 'podglad') };
+}
+
+function viewSimple() {
+  $app.innerHTML = `
+  <div class="card simple">
+    <h1>Nowy kanał RSS</h1>
+    <label>1. Adres strony z listą artykułów</label>
+    <input id="s-url" type="url" placeholder="https://www.przyklad.pl/blog/">
+    <label>2. Wklej 2–3 tytuły wpisów, które widzisz na tej stronie (każdy w nowej linii)</label>
+    <textarea id="s-titles" rows="4" placeholder="Rażąco niska cena&#10;Rada radzi&#10;Nauka a zamówienia publiczne"></textarea>
+    <div class="actions" style="margin-top:12px"><button class="primary big" id="s-go">Znajdź wpisy</button></div>
+    <p id="s-prog" class="small muted">Wystarczą same tytuły, kreator sam znajdzie linki, daty i opisy. Pobranie strony trwa zwykle około minuty.</p>
+  </div>
+  <div class="card" id="s-res" hidden></div>
+  <p class="small muted">Inne sposoby: <a href="#/nowy">klikanie w podglądzie</a> · <a href="#/nowy?reczny">selektory ręcznie</a> · <a href="#/nowy?rss">filtr istniejącego RSS</a> · <a href="#/nowy?zmiany">obserwowanie zmian na stronach</a></p>`;
+  document.getElementById('s-go').onclick = runSimple;
+}
+
+async function runSimple() {
+  const url = document.getElementById('s-url').value.trim();
+  const titles = document.getElementById('s-titles').value.split('\n').map((t) => t.replace(/^\s*\d+[.)]\s*/, '').trim()).filter(Boolean);
+  const prog = document.getElementById('s-prog');
+  const res = document.getElementById('s-res');
+  if (!/^https?:\/\//.test(url)) { toast('Podaj pełny adres zaczynający się od https://'); return; }
+  if (!titles.length) { toast('Wklej przynajmniej jeden tytuł wpisu ze strony.'); return; }
+  const btn = document.getElementById('s-go'); btn.disabled = true; res.hidden = true;
+  try {
+    let js = false, snap, r, doc;
+    for (;;) {
+      snap = await fetchSnapshot(url, js, prog);
+      if (!snap.info.ok) {
+        const blocked = /403|401|429/.test(snap.info.error || '');
+        throw new Error(blocked
+          ? `Ta strona blokuje serwery GitHuba (${snap.info.error.split(':')[0]}). Taki kanał trzeba ustawić z pobieraniem z telefonu – napisz do Claude'a w czacie.`
+          : `Nie udało się pobrać strony: ${snap.info.error}`);
+      }
+      doc = new DOMParser().parseFromString(snap.html, 'text/html');
+      r = RKAuto.detect(doc, titles);
+      if (r.ok || js) break;
+      js = true;   // tytułów nie ma w HTML – może strona ładuje wpisy JavaScriptem
+    }
+    if (!r.ok) throw new Error('Nie znalazłem na tej stronie żadnego z podanych tytułów. Sprawdź adres i czy tytuły są skopiowane dokładnie.');
+    const base = snap.info.final_url || url;
+    const feed = { ...emptyFeed(), url, js, type: 'xpath', item: r.item, fields: r.fields, name: (snap.info.title || '').split(/\s\|\s/)[0].trim().slice(0, 80) };
+    const items = selectAll(doc, feed.item, 'xpath').filter((n) => n.nodeType === 1).map((it) => {
+      const o = {}; FIELDS.forEach(([k]) => (o[k] = fieldValue(it, feed.fields[k], 'xpath', k, base))); return o;
+    }).filter((o) => o.title || o.link);
+    const got = new Set(items.map((o) => RKAuto.norm(o.title)));
+    const lost = titles.filter((t) => ![...got].some((g) => g.includes(RKAuto.norm(t))));
+    const has = (k) => items.some((o) => o[k]);
+    prog.innerHTML = `Gotowe${js ? ' (strona wymagała przeglądarki)' : ''}. Sprawdź listę poniżej i kliknij „Utwórz kanał”.`;
+    res.hidden = false;
+    res.innerHTML = `
+      <h2>Znalazłem ${items.length} wpisów</h2>
+      <p class="small">${['Tytuł', has('link') && 'link', has('date') ? 'data' : null, has('description') && 'opis', has('image') && 'obrazek'].filter(Boolean).join(' · ')}${has('date') ? '' : ' · <span class="muted">strona nie podaje dat – nowy wpis dostanie datę wykrycia</span>'}</p>
+      ${lost.length ? `<p class="err-text">Tych tytułów nie ma na liście: ${lost.map(esc).join(', ')}. Jeśli to ważne wpisy, użyj klikania w podglądzie.</p>` : ''}
+      ${snap.info.feeds?.length ? `<p class="small muted">Strona ma też własny RSS (${esc(snap.info.feeds[0].url)}). Jeśli Twój czytnik go nie czyta, ten kanał go zastąpi.</p>` : ''}
+      <div class="preview-items">${items.slice(0, 12).map((o) => `<div class="pi"><b>${esc(o.title || '(bez tytułu)')}</b>
+        ${o.date ? `<div class="meta">📅 ${esc(o.date)}</div>` : ''}${o.description ? `<div>${esc(o.description.slice(0, 140))}</div>` : ''}
+        <div class="meta">${esc(o.link || '— brak linku —')}</div></div>`).join('')}${items.length > 12 ? `<p class="small muted">…i ${items.length - 12} więcej</p>` : ''}</div>
+      <label>Nazwa kanału</label><input id="s-name" type="text" value="${esc(feed.name)}">
+      <label>Sprawdzaj</label><select id="s-int">${INTERVALS.map(([v, n]) => `<option value="${v}" ${v === 60 ? 'selected' : ''}>${n}</option>`).join('')}</select>
+      <div class="actions" style="margin-top:14px">
+        <button class="primary big" id="s-save">Utwórz kanał</button>
+        <button id="s-adv">Popraw w trybie zaawansowanym</button>
+      </div>
+      <p id="w-savemsg" class="small"></p>`;
+    document.getElementById('s-save').onclick = () => {
+      feed.name = document.getElementById('s-name').value.trim() || feed.name || 'Mój kanał';
+      feed.interval_min = +document.getElementById('s-int').value;
+      let id = slug(feed.name) || 'kanal', n = 2;
+      while (S.cfg.feeds.some((x) => x.id === id)) id = `${slug(feed.name)}-${n++}`;
+      feed.id = id;
+      W = { feed, edit: false };
+      persist(feed);
+    };
+    document.getElementById('s-adv').onclick = () => {
+      feed.name = document.getElementById('s-name').value.trim() || feed.name;
+      DRAFT = feed; location.hash = '#/nowy?reczny';
+    };
+  } catch (e) {
+    prog.innerHTML = `<span class="err-text">${esc(e.message)}</span>`;
+  } finally { btn.disabled = false; }
+}
 
 function emptyFeed() {
   return { id: '', name: '', url: '', js: false, type: 'css', item: '', fields: {}, include: [], exclude: [], max_items: 30, interval_min: 60, enabled: true };
@@ -406,7 +508,8 @@ function viewWizard(editId) {
   const q = location.hash.split('?')[1] || '';
   const existing = editId ? S.cfg.feeds.find((f) => f.id === editId) : null;
   if (editId && !existing) { $app.innerHTML = '<div class="card">Nie ma takiego kanału.</div>'; return; }
-  const feed = existing ? JSON.parse(JSON.stringify(existing)) : emptyFeed();
+  const feed = existing ? JSON.parse(JSON.stringify(existing)) : (DRAFT || emptyFeed());
+  DRAFT = null;
   if (!existing && q === 'rss') { feed.source = 'rss'; feed.urls = []; delete feed.item; delete feed.fields; delete feed.type; }
   if (!existing && q === 'zmiany') { feed.source = 'zmiany'; feed.urls = []; feed.prefix = ''; feed.content = 'main'; feed.interval_min = 120; delete feed.item; delete feed.fields; delete feed.type; }
   W = { feed, edit: !!existing, manual: q === 'reczny' || !!existing, doc: null, base: feed.url, mode: 'item', cands: [], candIdx: 0, info: null };
