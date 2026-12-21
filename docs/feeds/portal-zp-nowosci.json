@@ -2,7 +2,7 @@
  "version": "https://jsonfeed.org/version/1.1",
  "title": "Portal ZP – Nowości",
  "home_page_url": "https://www.portalzp.pl/nowosci-6",
- "feed_url": null,
+ "feed_url": "https://michalkiso-cloud.github.io/rss-kreator/feeds/portal-zp-nowosci.json",
  "description": "",
  "items": [
   {

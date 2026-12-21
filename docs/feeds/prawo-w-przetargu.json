@@ -2,7 +2,7 @@
  "version": "https://jsonfeed.org/version/1.1",
  "title": "Prawo w przetargu – baza wiedzy",
  "home_page_url": "https://cms.prawowprzetargu.pl/feed/",
- "feed_url": null,
+ "feed_url": "https://michalkiso-cloud.github.io/rss-kreator/feeds/prawo-w-przetargu.json",
  "description": "",
  "items": [
   {

@@ -2,7 +2,7 @@
  "version": "https://jsonfeed.org/version/1.1",
  "title": "UZP – repozytorium wiedzy (spis treści i wszystkie podstrony)",
  "home_page_url": "https://www.gov.pl/web/uzp/spis-tresci",
- "feed_url": null,
+ "feed_url": "https://michalkiso-cloud.github.io/rss-kreator/feeds/uzp-repozytorium.json",
  "description": "",
  "items": [
   {

@@ -5,8 +5,9 @@
     <link>https://www.gov.pl/web/uzp/aktualnosci</link>
     <description>Kanał z https://www.gov.pl/web/uzp/aktualnosci</description>
     <language>pl</language>
-    <lastBuildDate>Mon, 21 Dec 2026 10:16:29 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:21:50 +0000</lastBuildDate>
     <generator>RSS Kreator</generator>
+    <atom:link href="https://michalkiso-cloud.github.io/rss-kreator/feeds/uzp-zmiany.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Rozpoczęto obserwowanie 3 stron</title>
       <link>https://www.gov.pl/web/uzp/aktualnosci#start-202612210943</link>

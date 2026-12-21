@@ -2,7 +2,7 @@
  "version": "https://jsonfeed.org/version/1.1",
  "title": "Blog o PZP",
  "home_page_url": "https://blogopzp.pl/blog",
- "feed_url": null,
+ "feed_url": "https://michalkiso-cloud.github.io/rss-kreator/feeds/blog-o-pzp.json",
  "description": "",
  "items": [
   {

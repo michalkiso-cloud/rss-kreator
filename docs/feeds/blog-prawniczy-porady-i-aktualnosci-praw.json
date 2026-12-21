@@ -2,7 +2,7 @@
  "version": "https://jsonfeed.org/version/1.1",
  "title": "Blog prawniczy – porady i aktualności prawne - Votum Legal Halaś, Konieczny i Wspólnicy",
  "home_page_url": "https://halasiwspolnicy.pl/blog/",
- "feed_url": null,
+ "feed_url": "https://michalkiso-cloud.github.io/rss-kreator/feeds/blog-prawniczy-porady-i-aktualnosci-praw.json",
  "description": "",
  "items": [
   {

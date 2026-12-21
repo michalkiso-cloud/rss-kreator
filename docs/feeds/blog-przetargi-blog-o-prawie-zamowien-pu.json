@@ -2,7 +2,7 @@
  "version": "https://jsonfeed.org/version/1.1",
  "title": "Blog Przetargi - Blog o prawie zamówień publicznych",
  "home_page_url": "https://www.blogprzetargi.pl/",
- "feed_url": null,
+ "feed_url": "https://michalkiso-cloud.github.io/rss-kreator/feeds/blog-przetargi-blog-o-prawie-zamowien-pu.json",
  "description": "",
  "items": [
   {

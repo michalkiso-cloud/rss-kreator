@@ -2,7 +2,7 @@
  "version": "https://jsonfeed.org/version/1.1",
  "title": "Serwis Zamówienia publiczne - informacje: samorządy, administracja, regiony - st",
  "home_page_url": "https://www.portalsamorzadowy.pl/finanse/podserwis/serwis-zamowienia-publiczne,659,14.html",
- "feed_url": null,
+ "feed_url": "https://michalkiso-cloud.github.io/rss-kreator/feeds/serwis-zamowienia-publiczne-informacje-s.json",
  "description": "",
  "items": [
   {

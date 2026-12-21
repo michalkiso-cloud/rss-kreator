@@ -2,7 +2,7 @@
  "version": "https://jsonfeed.org/version/1.1",
  "title": "Kancelaria JMGJ",
  "home_page_url": "https://jmgj.pl/wiedza-i-aktualnosci/",
- "feed_url": null,
+ "feed_url": "https://michalkiso-cloud.github.io/rss-kreator/feeds/kancelaria-jmgj.json",
  "description": "",
  "items": [
   {
