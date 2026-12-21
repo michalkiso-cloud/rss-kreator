@@ -14,5 +14,6 @@
     <outline type="rss" text="Prawo w przetargu – baza wiedzy" title="Prawo w przetargu – baza wiedzy" xmlUrl="/feeds/prawo-w-przetargu.xml" htmlUrl="https://cms.prawowprzetargu.pl/feed/"/>
     <outline type="rss" text="Blog prawniczy – porady i aktualności prawne - Votum Legal Halaś, Konieczny i Wspólnicy" title="Blog prawniczy – porady i aktualności prawne - Votum Legal Halaś, Konieczny i Wspólnicy" xmlUrl="/feeds/blog-prawniczy-porady-i-aktualnosci-praw.xml" htmlUrl="https://halasiwspolnicy.pl/blog/"/>
     <outline type="rss" text="Publikacje naukowe DZP - zdobywaj wiedzę z zaufanych źródeł! - DZP" title="Publikacje naukowe DZP - zdobywaj wiedzę z zaufanych źródeł! - DZP" xmlUrl="/feeds/publikacje-naukowe-dzp-zdobywaj-wiedze-z.xml" htmlUrl="https://www.dzp.pl/publikacje/publikacje-naukowe"/>
+    <outline type="rss" text="Koba Consulting – Publikujemy" title="Koba Consulting – Publikujemy" xmlUrl="/feeds/koba-publikujemy.xml" htmlUrl="https://www.koba-consulting.pl/publikujemy"/>
   </body>
 </opml>

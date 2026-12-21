@@ -95,7 +95,19 @@
    "errors_in_row": 0,
    "last_run": "2026-12-21T10:43:06Z",
    "duration_s": 0.7
+  },
+  "koba-publikujemy": {
+   "state": "ok",
+   "error": "",
+   "found": 65,
+   "after_filters": 65,
+   "new": 30,
+   "items": 30,
+   "last_new": "2026-12-21T10:50:52Z",
+   "errors_in_row": 0,
+   "last_run": "2026-12-21T10:50:52Z",
+   "duration_s": 0.8
   }
  },
- "updated": "2026-12-21T10:43:07Z"
+ "updated": "2026-12-21T10:50:53Z"
 }
