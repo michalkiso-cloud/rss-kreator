@@ -153,6 +153,33 @@
       "max_items": 50,
       "interval_min": 720,
       "enabled": true
+    },
+    {
+      "id": "kancelaria-jmgj",
+      "name": "Kancelaria JMGJ",
+      "url": "https://jmgj.pl/wiedza-i-aktualnosci/",
+      "js": false,
+      "type": "css",
+      "item": "article.type-post",
+      "fields": {
+        "title": {
+          "sel": "h3.elementor-post__title",
+          "attr": ""
+        },
+        "link": {
+          "sel": "a",
+          "attr": "href"
+        },
+        "date": {
+          "sel": "div.elementor-post__meta-data",
+          "attr": ""
+        }
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 60,
+      "enabled": true
     }
   ]
 }
