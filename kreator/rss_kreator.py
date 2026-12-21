@@ -423,7 +423,11 @@ def build(only: str | None, force: bool, runner: str = "github") -> int:
             total = len(fresh)
             fresh = [i for i in fresh if match_filters(i, feed)]
             if total == 0:
-                raise RuntimeError("Selektor nie znalazł żadnego wpisu – strona mogła zmienić wygląd.")
+                if feed.get("source") == "rss":
+                    raise RuntimeError("Kanał nie zwrócił żadnych wpisów – serwer mógł dostać stronę weryfikacji "
+                                       "(antybot) zamiast RSS. Spróbuj opcji „pobieraj z telefonu”.")
+                raise RuntimeError("Selektor nie znalazł żadnego wpisu – strona mogła zmienić wygląd "
+                                   "albo pokazać weryfikację (antybot).")
             if runner == "telefon":
                 for i in fresh:
                     i["description"], i["image"] = "", ""

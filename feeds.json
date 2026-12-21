@@ -113,7 +113,8 @@
       "exclude": [],
       "max_items": 50,
       "interval_min": 60,
-      "enabled": true
+      "enabled": true,
+      "runner": "telefon"
     }
   ]
 }
