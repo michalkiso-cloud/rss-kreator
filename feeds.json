@@ -277,6 +277,41 @@
       "max_items": 30,
       "interval_min": 720,
       "enabled": true
+    },
+    {
+      "id": "asystent-przetargow-blog",
+      "name": "Asystent Przetargów – Blog",
+      "url": "https://asystentprzetargow.pl/blog/",
+      "js": false,
+      "type": "css",
+      "item": "a.post-card",
+      "fields": {
+        "title": {
+          "sel": "span.font-display",
+          "attr": ""
+        },
+        "link": {
+          "sel": "",
+          "attr": "href"
+        },
+        "date": {
+          "sel": "time",
+          "attr": "datetime"
+        },
+        "description": {
+          "sel": "span.leading-relaxed.text-pine-800",
+          "attr": ""
+        },
+        "image": {
+          "sel": "img.object-cover",
+          "attr": "src"
+        }
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 60,
+      "enabled": true
     }
   ]
 }
