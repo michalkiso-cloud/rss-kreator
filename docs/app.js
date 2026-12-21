@@ -289,7 +289,7 @@ async function viewHome() {
         <div class="actions">
           <span class="small muted">Ostatnie odświeżenie: ${ago(S.status.updated)}${S.status.phoneUpdated ? ` · telefon: ${ago(S.status.phoneUpdated)}` : ''}</span>
           <button id="run-all">⟳ Odśwież wszystkie</button>
-          <a class="btn" href="${esc(pagesUrl())}/feeds.opml" target="_blank" rel="noopener" title="Plik do importu wszystkich kanałów w czytniku">OPML</a>
+          <button id="opml" title="Pobierz plik do importu wszystkich kanałów w czytniku (np. NewsBlur: Import → Upload OPML)">⬇ OPML</button>
         </div>
       </div>
       ${feeds.length ? `<table><thead><tr><th>Kanał</th><th>Stan</th><th>Wpisy</th><th>Sprawdzono</th><th></th></tr></thead><tbody>${rows}</tbody></table>`
@@ -306,7 +306,21 @@ async function viewHome() {
   document.getElementById('run-all').onclick = async () => {
     try { await dispatch('feeds.yml', { only: '', force: 'true' }); toast('Uruchomiono odświeżanie. Wyniki za 1–2 minuty.'); pollStatus(); } catch (e) { toast(e.message); }
   };
+  document.getElementById('opml').onclick = downloadOpml;
   $app.querySelectorAll('tr[data-id] button').forEach((b) => (b.onclick = () => feedAction(b.closest('tr').dataset.id, b.dataset.a)));
+}
+
+function downloadOpml() {
+  const x = (v) => esc(v).replace(/\n/g, ' ');
+  const rows = S.cfg.feeds.filter((f) => f.enabled !== false).map((f) =>
+    `    <outline type="rss" text="${x(f.name || f.id)}" title="${x(f.name || f.id)}" xmlUrl="${x(feedUrl(f.id))}" htmlUrl="${x(f.url || (f.urls || [])[0] || '')}"/>`).join('\n');
+  const opml = `<?xml version="1.0" encoding="utf-8"?>\n<opml version="2.0">\n  <head>\n    <title>RSS Kreator – moje kanały</title>\n    <dateCreated>${new Date().toUTCString()}</dateCreated>\n  </head>\n  <body>\n${rows}\n  </body>\n</opml>\n`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([opml], { type: 'text/x-opml' }));
+  a.download = 'rss-kreator.opml';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  toast('Pobrano rss-kreator.opml – w NewsBlur: Import → Upload OPML.', 6000);
 }
 
 async function feedAction(id, a) {

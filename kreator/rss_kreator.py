@@ -478,8 +478,14 @@ def merge(feed: dict, fresh: list[dict]) -> tuple[list[dict], int]:
 
 
 def pages_base() -> str:
+    """Pełny adres strony na GitHub Pages – potrzebny w OPML i linkach „self” (czytniki nie znają adresów względnych)."""
     cfg = load_config()
-    return cfg.get("settings", {}).get("pages_url", "").rstrip("/")
+    url = cfg.get("settings", {}).get("pages_url", "").rstrip("/")
+    if url:
+        return url
+    repo = os.environ.get("GITHUB_REPOSITORY", "michalkiso-cloud/rss-kreator")
+    owner, name = repo.split("/", 1)
+    return f"https://{owner.lower()}.github.io/{name}"
 
 
 def write_feed(feed: dict, items: list[dict]) -> None:
