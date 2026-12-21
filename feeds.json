@@ -102,21 +102,6 @@
       "enabled": true
     },
     {
-      "id": "noweprzetargi",
-      "name": "NowePrzetargi.pl",
-      "source": "rss",
-      "url": "https://noweprzetargi.pl/feed/",
-      "urls": [
-        "https://noweprzetargi.pl/feed/"
-      ],
-      "include": [],
-      "exclude": [],
-      "max_items": 50,
-      "interval_min": 720,
-      "enabled": true,
-      "runner": "telefon"
-    },
-    {
       "id": "uzp-zmiany",
       "name": "UZP – aktualności, informacje, wydarzenia",
       "source": "zmiany",

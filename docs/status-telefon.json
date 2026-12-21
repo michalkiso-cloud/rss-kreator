@@ -11,13 +11,6 @@
    "errors_in_row": 0,
    "last_run": "2026-12-21T12:40:11Z",
    "duration_s": 0.4
-  },
-  "noweprzetargi": {
-   "state": "błąd",
-   "error": "RuntimeError: Kanał nie zwrócił żadnych wpisów – serwer mógł dostać stronę weryfikacji (antybot) zamiast RSS. Odpowiedź: HTTP 200, text/html, „Weryfikacja · noweprzetargi.pl”.",
-   "errors_in_row": 2,
-   "last_run": "2026-12-21T12:40:12Z",
-   "duration_s": 0.4
   }
  },
  "updated": "2026-12-21T12:40:13Z"
