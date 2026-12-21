@@ -1,0 +1,37 @@
+name: Test proxy — Jina Reader
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sprawdź Jina Reader dla wprzetargach.pl
+        run: |
+          python - <<'PY'
+          import requests
+
+          urls = [
+              "https://r.jina.ai/https://www.wprzetargach.pl/robots.txt",
+              "https://r.jina.ai/https://www.wprzetargach.pl/sitemap.xml",
+              "https://r.jina.ai/https://www.wprzetargach.pl/kategorie",
+          ]
+
+          for url in urls:
+              print("\n" + "=" * 65)
+              print("URL:", url)
+              try:
+                  r = requests.get(url, timeout=90, headers={"Accept": "text/plain"})
+                  print("HTTP:", r.status_code)
+                  print("Adres końcowy:", r.url)
+                  print("Content-Type:", r.headers.get("Content-Type"))
+                  print("Długość:", len(r.content))
+                  print("Początek odpowiedzi:")
+                  print(r.text[:1200])
+              except Exception as e:
+                  print("BŁĄD:", repr(e))
+          PY
