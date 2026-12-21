@@ -225,6 +225,15 @@ def parse_date(s: str) -> dt.datetime | None:
     return d
 
 
+def tidy_item(it: dict, feed: dict) -> dict:
+    """Porządki: spacja po kropce sklejonej z kolejnym zdaniem, przepisanie linków (link_rewrite)."""
+    it["title"] = re.sub(r"([.?!])([A-ZĄĆĘŁŃÓŚŹŻ])", r"\1 \2", it.get("title", ""))
+    for rule in feed.get("link_rewrite") or []:
+        if it.get("link"):
+            it["link"] = re.sub(rule["from"], rule["to"], it["link"])
+    return it
+
+
 def match_filters(item: dict, feed: dict) -> bool:
     hay = f"{item.get('title', '')} {item.get('description', '')}".lower()
     inc = [w.lower() for w in feed.get("include", []) if w.strip()]
@@ -564,6 +573,7 @@ def build(only: str | None, force: bool, runner: str = "github") -> int:
             fresh = (extract_rss(feed) if src == "rss" else extract_changes(feed) if src == "zmiany"
                      else extract_html(feed))
             total = len(fresh)
+            fresh = [tidy_item(i, feed) for i in fresh]
             fresh = [i for i in fresh if match_filters(i, feed)]
             if total == 0 and src != "zmiany":
                 if feed.get("source") == "rss":

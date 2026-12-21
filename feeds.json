@@ -180,6 +180,26 @@
       "max_items": 30,
       "interval_min": 720,
       "enabled": true
+    },
+    {
+      "id": "prawo-w-przetargu",
+      "name": "Prawo w przetargu – baza wiedzy",
+      "source": "rss",
+      "url": "https://cms.prawowprzetargu.pl/feed/",
+      "urls": [
+        "https://cms.prawowprzetargu.pl/feed/"
+      ],
+      "link_rewrite": [
+        {
+          "from": "^https://cms\\.prawowprzetargu\\.pl/\\d{4}/\\d{2}/\\d{2}/([^/]+)/?$",
+          "to": "https://www.prawowprzetargu.pl/pl/database/\\1/"
+        }
+      ],
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 60,
+      "enabled": true
     }
   ]
 }
