@@ -66,16 +66,32 @@ _session.headers.update({
 })
 
 
-def fetch(url: str, js: bool = False) -> tuple[bytes, str]:
-    """Zwraca (treść, końcowy URL)."""
+def to_text(content: bytes, header_ct: str = "") -> str:
+    """Bajty -> tekst: kodowanie z nagłówka HTTP, potem z <meta>, potem UTF-8, na końcu ISO-8859-2."""
+    m = re.search(r"charset=[\"']?([\w-]+)", header_ct or "", re.I)
+    cands = [m.group(1)] if m else []
+    m = re.search(rb"<meta[^>]+charset=[\"']?([\w-]+)", content[:8192], re.I)
+    if m:
+        cands.append(m.group(1).decode("ascii", "ignore"))
+    cands += ["utf-8"]
+    for enc in cands:
+        try:
+            return content.decode(enc)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return content.decode("iso-8859-2", errors="replace")
+
+
+def fetch(url: str, js: bool = False) -> tuple[str, str]:
+    """Zwraca (treść jako tekst, końcowy URL)."""
     if js:
         return fetch_js(url)
     r = _session.get(url, timeout=TIMEOUT)
     r.raise_for_status()
-    return r.content, r.url
+    return to_text(r.content, r.headers.get("content-type", "")), r.url
 
 
-def fetch_js(url: str) -> tuple[bytes, str]:
+def fetch_js(url: str) -> tuple[str, str]:
     from playwright.sync_api import sync_playwright  # instalowane tylko gdy potrzebne
 
     with sync_playwright() as p:
@@ -85,12 +101,12 @@ def fetch_js(url: str) -> tuple[bytes, str]:
         page.wait_for_timeout(1500)
         content, final = page.content(), page.url
         b.close()
-    return content.encode("utf-8"), final
+    return content, final
 
 
-def parse_html(content: bytes, base_url: str):
-    doc = lhtml.fromstring(content, base_url=base_url)
-    return doc
+def parse_html(content: str, base_url: str):
+    content = re.sub(r"^\s*<\?xml[^>]*\?>", "", content)
+    return lhtml.fromstring(content, base_url=base_url)
 
 
 # ---------------------------------------------------------------- wyciąganie
@@ -260,6 +276,102 @@ def extract_rss(feed: dict) -> list[dict]:
     return items
 
 
+# ---------------------------------------------------------------- monitor zmian na stronach
+
+STATE_DIR = ROOT / "stan"
+BLOCK_TAGS = ("p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "div", "tr", "td", "th", "dt", "dd", "br",
+              "section", "article", "header", "footer", "blockquote", "pre", "table", "ul", "ol")
+
+
+def page_lines(root) -> list[str]:
+    import copy
+    r = copy.deepcopy(root)
+    for el in r.iter():
+        if not isinstance(el.tag, str):
+            continue
+        if el.tag in BLOCK_TAGS:
+            el.tail = "\n" + (el.tail or "")
+            el.text = "\n" + (el.text or "")
+        else:
+            el.tail = " " + (el.tail or "")
+    out = []
+    for line in r.text_content().split("\n"):
+        line = re.sub(r"\s+", " ", line).strip()
+        if line and (not out or out[-1] != line):
+            out.append(line)
+    return out
+
+
+def extract_changes(feed: dict) -> list[dict]:
+    """Obserwuje listę stron: zgłasza nowe linki (nowe podstrony) i zmiany treści."""
+    STATE_DIR.mkdir(exist_ok=True)
+    state_p = STATE_DIR / f"{feed['id']}.json"
+    try:
+        state = json.loads(state_p.read_text("utf-8"))
+    except Exception:
+        state = {}
+    pages = state.setdefault("pages", {})
+    first_run = not pages
+    prefix = feed.get("prefix") or ""
+    content_sel = feed.get("content") or "main"
+    stamp = now().strftime("%Y%m%d%H%M")
+    items, errors = [], []
+    for url in feed.get("urls") or [feed["url"]]:
+        try:
+            text, final = fetch(url, feed.get("js", False))
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{url}: {e}")
+            continue
+        doc = parse_html(text, final)
+        root = (CSSSelector(content_sel)(doc) or doc.xpath("//body") or [doc])[0]
+        t = doc.find(".//title")
+        title = text_of(t).split(" - ")[0] if t is not None else url
+        lines = page_lines(root)
+        links = {}
+        for a in root.xpath(".//a[@href]"):
+            href = urljoin(final, a.get("href")).split("#")[0]
+            if urlparse(href).scheme not in ("http", "https") or (prefix and not href.startswith(prefix)):
+                continue
+            lt = text_of(a)
+            if len(lt) >= 4:
+                links.setdefault(href, lt)
+        h = hashlib.sha1("\n".join(lines).encode("utf-8")).hexdigest()
+        old = pages.get(url)
+        if old:
+            new_links = [x for x in links if x not in old.get("links", {})]
+            for x in new_links:
+                items.append({"title": links[x], "link": x, "date": "", "image": "",
+                              "description": f"Nowa pozycja na stronie: {title}"})
+            if h != old.get("hash"):
+                before, after = set(old.get("lines", [])), set(lines)
+                skip = {links[x] for x in new_links}
+                added = [l for l in lines if l not in before and not any(k in l for k in skip)]
+                removed = [l for l in old.get("lines", []) if l not in after]
+                if added or removed:
+                    parts = []
+                    if added:
+                        parts.append("DODANO: " + " | ".join(added[:10]))
+                    if removed:
+                        parts.append("USUNIĘTO: " + " | ".join(removed[:10]))
+                    items.append({"title": f"Zmiana na stronie: {title}", "link": f"{url}#zmiana-{stamp}",
+                                  "date": "", "image": "", "description": " ".join(parts)[:1500]})
+        pages[url] = {"title": title, "hash": h, "lines": lines[:3000], "links": links, "checked": iso(now())}
+        time.sleep(1)
+    for u in list(pages):
+        if u not in (feed.get("urls") or [feed["url"]]):
+            pages.pop(u)
+    state_p.write_text(json.dumps(state, ensure_ascii=False, indent=0), "utf-8")
+    if errors and len(errors) == len(feed.get("urls") or [1]):
+        raise RuntimeError("Żadna strona się nie pobrała: " + "; ".join(errors)[:400])
+    if first_run:
+        items.append({"title": f"Rozpoczęto obserwowanie {len(pages)} stron", "link": f"{feed['url']}#start-{stamp}",
+                      "date": "", "image": "", "description": "Od teraz każda nowa podstrona i zmiana treści "
+                      "na obserwowanych stronach pojawi się w tym kanale."})
+    for e in errors:
+        print(f"[uwaga] {feed['id']}: {e}", file=sys.stderr)
+    return items
+
+
 # ---------------------------------------------------------------- wyjście
 
 def item_id(it: dict) -> str:
@@ -419,10 +531,12 @@ def build(only: str | None, force: bool, runner: str = "github") -> int:
         t0 = time.time()
         was_ok = st.get("state") in (None, "ok")
         try:
-            fresh = extract_rss(feed) if feed.get("source") == "rss" else extract_html(feed)
+            src = feed.get("source")
+            fresh = (extract_rss(feed) if src == "rss" else extract_changes(feed) if src == "zmiany"
+                     else extract_html(feed))
             total = len(fresh)
             fresh = [i for i in fresh if match_filters(i, feed)]
-            if total == 0:
+            if total == 0 and src != "zmiany":
                 if feed.get("source") == "rss":
                     raise RuntimeError("Kanał nie zwrócił żadnych wpisów – serwer mógł dostać stronę weryfikacji "
                                        "(antybot) zamiast RSS. Spróbuj opcji „pobieraj z telefonu”.")
@@ -458,6 +572,9 @@ def build(only: str | None, force: bool, runner: str = "github") -> int:
         # pliki kanałów skasowanych z konfiguracji
         for p in FEEDS_DIR.glob("*.*") if FEEDS_DIR.exists() else []:
             if p.suffix in (".xml", ".json") and p.stem not in all_ids:
+                p.unlink()
+        for p in STATE_DIR.glob("*.json") if STATE_DIR.exists() else []:
+            if p.stem not in all_ids:
                 p.unlink()
     status["updated"] = iso(now())
     status_path.parent.mkdir(parents=True, exist_ok=True)

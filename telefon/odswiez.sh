@@ -22,7 +22,7 @@ cd "$DIR" || exit 1
 for i in 1 2 3; do
   git fetch -q --depth=1 origin main && git reset -q --hard origin/main || { sleep 20; continue; }
   python kreator/rss_kreator.py build --runner telefon
-  git add docs/feeds docs/status-telefon.json
+  git add docs/feeds docs/status-telefon.json; [ -d stan ] && git add stan
   if git diff --cached --quiet; then echo "Bez zmian"; break; fi
   git commit -q -m "Kanały z telefonu: odświeżenie"
   if git push -q origin HEAD:main; then echo "Wysłano"; break; fi

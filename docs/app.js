@@ -255,7 +255,7 @@ async function viewHome() {
       : s.state === 'ok' ? '<span class="badge ok">działa</span>'
         : s.state === 'błąd' ? '<span class="badge err">błąd</span>' : '<span class="badge off">czeka</span>';
     return `<tr data-id="${esc(f.id)}">
-      <td><b>${esc(f.name || f.id)}</b> ${f.source === 'rss' ? '<span class="badge off">filtr RSS</span>' : ''}${f.runner === 'telefon' ? ' <span class="badge off" title="Pobierany z telefonu (Termux)">📱 telefon</span>' : ''}<br>
+      <td><b>${esc(f.name || f.id)}</b> ${f.source === 'rss' ? '<span class="badge off">filtr RSS</span>' : ''}${f.source === 'zmiany' ? `<span class="badge off">zmiany · ${(f.urls || []).length} str.</span>` : ''}${f.runner === 'telefon' ? ' <span class="badge off" title="Pobierany z telefonu (Termux)">📱 telefon</span>' : ''}<br>
         <a class="small" href="${esc(f.url || (f.urls || [])[0])}" target="_blank" rel="noopener">${esc((f.url || (f.urls || [])[0] || '').replace(/^https?:\/\//, '').slice(0, 60))}</a>
         ${s.error ? `<div class="err-text">${esc(s.error)}</div>` : ''}</td>
       <td>${badge}${s.new ? ` <span class="badge new">+${s.new} nowe</span>` : ''}</td>
@@ -278,6 +278,7 @@ async function viewHome() {
         <a class="btn primary big" href="#/nowy">Wykryj kanał</a>
         <a class="btn big" href="#/nowy?reczny">Ustaw ręcznie</a>
         <a class="btn big" href="#/nowy?rss">Filtruj istniejący RSS</a>
+        <a class="btn big" href="#/nowy?zmiany">Obserwuj zmiany na stronach</a>
       </div>
     </section>
     <section class="card">
@@ -407,8 +408,10 @@ function viewWizard(editId) {
   if (editId && !existing) { $app.innerHTML = '<div class="card">Nie ma takiego kanału.</div>'; return; }
   const feed = existing ? JSON.parse(JSON.stringify(existing)) : emptyFeed();
   if (!existing && q === 'rss') { feed.source = 'rss'; feed.urls = []; delete feed.item; delete feed.fields; delete feed.type; }
+  if (!existing && q === 'zmiany') { feed.source = 'zmiany'; feed.urls = []; feed.prefix = ''; feed.content = 'main'; feed.interval_min = 120; delete feed.item; delete feed.fields; delete feed.type; }
   W = { feed, edit: !!existing, manual: q === 'reczny' || !!existing, doc: null, base: feed.url, mode: 'item', cands: [], candIdx: 0, info: null };
   if (feed.source === 'rss') return renderRssWizard();
+  if (feed.source === 'zmiany') return renderChangesWizard();
   renderWizard();
 }
 
@@ -752,6 +755,52 @@ function saveFeed() {
   if (!f.item) { msg.innerHTML = '<span class="err-text">Wskaż, co jest wpisem (selektor „Wpis”).</span>'; return; }
   if (!f.name) { msg.innerHTML = '<span class="err-text">Nadaj kanałowi nazwę.</span>'; return; }
   persist(f);
+}
+
+/* ---------- obserwowanie zmian na stronach */
+function renderChangesWizard() {
+  const f = W.feed;
+  $app.innerHTML = `
+  <div class="card" style="max-width:820px">
+    <h1>${W.edit ? `Edycja: ${esc(f.name)}` : 'Obserwuj zmiany na stronach'}</h1>
+    <p class="muted">Kanał sprawdza podane strony i dodaje wpis, gdy pojawi się na nich <b>nowy link</b> (np. nowa aktualność, nowa podstrona)
+      albo gdy <b>zmieni się treść</b> (wpis pokazuje, co dodano i co usunięto). Najlepiej podać strony-spisy: aktualności, komunikaty, spis treści.</p>
+    <label>Obserwowane strony (każda w osobnej linii)</label>
+    <textarea id="c-urls" style="min-height:160px" placeholder="https://www.gov.pl/web/uzp/aktualnosci">${esc((f.urls || []).join('\n'))}</textarea>
+    <label>Zgłaszaj tylko linki zaczynające się od</label>
+    <input id="c-prefix" type="url" value="${esc(f.prefix || '')}" placeholder="np. https://www.gov.pl/web/uzp/ (puste = wszystkie)">
+    <p class="small muted">Dzięki temu nie trafią do kanału linki do innych serwisów, menu portalu itp.</p>
+    <label>Część strony do porównywania (selektor CSS)</label>
+    <input id="c-content" type="text" value="${esc(f.content || 'main')}" placeholder="main">
+    <p class="small muted">Domyślnie <code>main</code> – główna treść bez menu i stopki. Gdy strona nie ma &lt;main&gt;, sprawdzana jest cała.</p>
+    <label>Nazwa</label><input id="w-name" type="text" value="${esc(f.name)}">
+    <label>Identyfikator (adres pliku)</label><input id="w-id" type="text" value="${esc(f.id)}" ${W.edit ? 'disabled' : ''} placeholder="z nazwy">
+    <label>Tylko wpisy zawierające (po przecinku)</label><input id="w-inc" type="text" value="${esc((f.include || []).join(', '))}">
+    <label>Pomijaj wpisy zawierające</label><input id="w-exc" type="text" value="${esc((f.exclude || []).join(', '))}">
+    <div class="grid2">
+      <div><label>Maks. wpisów z jednego sprawdzenia</label><input id="w-max" type="number" min="1" max="100" value="${f.max_items || 30}"></div>
+      <div><label>Sprawdzaj</label><select id="w-int">${INTERVALS.map(([v, n]) => `<option value="${v}" ${+f.interval_min === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    </div>
+    <label class="inline" style="margin-top:10px"><input id="w-phone" type="checkbox" ${f.runner === 'telefon' ? 'checked' : ''}> pobieraj z telefonu</label>
+    <p class="small muted">Pierwsze sprawdzenie tylko zapamiętuje stan stron. Wpisy pojawią się od następnej zmiany.</p>
+    <div class="actions" style="margin-top:14px"><button class="primary" id="w-save">Zapisz kanał</button><a class="btn" href="#/">Anuluj</a></div>
+    <p id="w-savemsg" class="small"></p>
+  </div>`;
+  document.getElementById('w-name').oninput = (e) => { if (!W.edit && !W.idTouched) document.getElementById('w-id').value = slug(e.target.value); };
+  document.getElementById('w-id').oninput = () => (W.idTouched = true);
+  document.getElementById('w-save').onclick = () => {
+    f.urls = document.getElementById('c-urls').value.split('\n').map((x) => x.trim()).filter(Boolean);
+    f.prefix = document.getElementById('c-prefix').value.trim();
+    f.content = document.getElementById('c-content').value.trim() || 'main';
+    readCommon(f);
+    if (document.getElementById('w-phone').checked) f.runner = 'telefon'; else delete f.runner;
+    const msg = document.getElementById('w-savemsg');
+    if (!f.urls.length || !f.urls.every((u) => /^https?:\/\//.test(u))) { msg.innerHTML = '<span class="err-text">Podaj co najmniej jeden pełny adres strony.</span>'; return; }
+    if (f.urls.length > 60) { msg.innerHTML = '<span class="err-text">Maksymalnie 60 stron w jednym kanale.</span>'; return; }
+    if (!f.name) { msg.innerHTML = '<span class="err-text">Nadaj kanałowi nazwę.</span>'; return; }
+    f.source = 'zmiany'; f.url = f.urls[0];
+    persist(f);
+  };
 }
 
 /* ---------- kanał-filtr z istniejących RSS */
