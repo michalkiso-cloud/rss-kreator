@@ -59,7 +59,19 @@
    "errors_in_row": 0,
    "last_run": "2026-12-21T10:14:58Z",
    "duration_s": 2.3
+  },
+  "prawo-w-przetargu": {
+   "state": "ok",
+   "error": "",
+   "found": 10,
+   "after_filters": 10,
+   "new": 10,
+   "items": 10,
+   "last_new": "2026-12-21T10:17:37Z",
+   "errors_in_row": 0,
+   "last_run": "2026-12-21T10:17:37Z",
+   "duration_s": 2.1
   }
  },
- "updated": "2026-12-21T10:16:30Z"
+ "updated": "2026-12-21T10:17:38Z"
 }
