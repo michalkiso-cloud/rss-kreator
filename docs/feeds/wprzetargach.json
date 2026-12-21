@@ -1,0 +1,137 @@
+{
+ "version": "https://jsonfeed.org/version/1.1",
+ "title": "wPrzetargach.pl – artykuły",
+ "home_page_url": "https://www.wprzetargach.pl/kategorie",
+ "feed_url": null,
+ "description": "",
+ "items": [
+  {
+   "id": "b1f88c771171473c",
+   "url": "https://www.wprzetargach.pl/uzupelnianie-przedmiotowych-srodkow-dowodowych-w-postepowaniu-o-udzielenie-zamowienia",
+   "title": "Uzupełnianie przedmiotowych środków dowodowych w postępowaniu o udzielenie zamówienia",
+   "content_text": "",
+   "date_published": "2026-12-21T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "2cd343a4b15631eb",
+   "url": "https://www.wprzetargach.pl/zlozenie-zamawiajacemu-w-postepowaniu-przez-jednego-z-wykonawcow-pisma-wskazujacego-na-wadliwosci",
+   "title": "Złożenie zamawiającemu w postępowaniu przez jednego z wykonawców pisma wskazującego na wadliwości oferty innego wykonawcy",
+   "content_text": "",
+   "date_published": "2026-12-21T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "6dfba8a15d3fa18d",
+   "url": "https://www.wprzetargach.pl/ocena-podmiotu-udostepniajacego-zasoby-w-procedurze-odwroconej",
+   "title": "Ocena podmiotu udostępniającego zasoby w „procedurze odwróconej”",
+   "content_text": "",
+   "date_published": "2026-12-21T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "ba4f87f7ed538073",
+   "url": "https://www.wprzetargach.pl/powazne-naruszenie-obowiazkow-zawodowych-przy-dokonywaniu-napraw-gwarancyjnych",
+   "title": "Poważne naruszenie obowiązków zawodowych przy dokonywaniu napraw gwarancyjnych",
+   "content_text": "",
+   "date_published": "2026-12-21T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "684a6674254c5b2a",
+   "url": "https://www.wprzetargach.pl/kiedy-wykonawca-w-sposob-zawiniony-powaznie-narusza-obowiazki-zawodowe",
+   "title": "Kiedy wykonawca w sposób zawiniony poważnie narusza obowiązki zawodowe",
+   "content_text": "",
+   "date_published": "2026-12-21T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "a328c0aa5ae44dfe",
+   "url": "https://www.wprzetargach.pl/wartosc-gospodarcza-wyliczenia-ceny-w-zastrzezonej-informacji-0",
+   "title": "Wartość gospodarcza wyliczenia ceny w zastrzeżonej informacji",
+   "content_text": "",
+   "date_published": "2026-12-18T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "4f2e73f01960a918",
+   "url": "https://www.wprzetargach.pl/czy-w-ramach-oceny-ofert-dopuszczalna-jest-ocena-posiadania-certyfikatow-jakosciowych-iso",
+   "title": "Czy w ramach oceny ofert dopuszczalna jest ocena posiadania certyfikatów jakościowych ISO",
+   "content_text": "",
+   "date_published": "2026-12-18T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "039af48a0b524ae6",
+   "url": "https://www.wprzetargach.pl/poprawienie-w-ofercie-ceny-ofertowej-po-zlozeniu-wyjasnien-przez-wykonawce-i-zlozenie-przez",
+   "title": "Poprawienie w ofercie ceny ofertowej po złożeniu wyjaśnień przez wykonawcę i złożenie przez wykonawcę w toku wyjaśnień poprawionego formularza ofertowego",
+   "content_text": "",
+   "date_published": "2026-12-18T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "c2fbdef84707a459",
+   "url": "https://www.wprzetargach.pl/kto-ustala-i-kto-moze-ustalac-prawidlowa-stawke-podatku-vat-w-postepowaniu",
+   "title": "Kto ustala i kto może ustalać prawidłową stawkę podatku VAT w postępowaniu",
+   "content_text": "",
+   "date_published": "2026-12-18T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "19ff2828b0fe16d3",
+   "url": "https://www.wprzetargach.pl/znaczenie-wskazania-w-ofercie-konkretnych-modeli-zaoferowanych-urzadzen",
+   "title": "Znaczenie wskazania w ofercie konkretnych modeli zaoferowanych urządzeń",
+   "content_text": "",
+   "date_published": "2026-12-18T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "290947cf9358a3e7",
+   "url": "https://www.wprzetargach.pl/jak-korzystac-z-opcji-w-zamowieniach-publicznych",
+   "title": "Jak korzystać z opcji w zamówieniach publicznych",
+   "content_text": "",
+   "date_published": "2026-12-17T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "02665a0bcb4131f9",
+   "url": "https://www.wprzetargach.pl/czynnosci-ktore-maja-i-czynnosci-ktore-nie-maja-cech-stosunku-pracy",
+   "title": "Czynności, które mają i czynności, które nie mają cech stosunku pracy",
+   "content_text": "",
+   "date_published": "2026-12-17T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "b514a68cc56a8c9b",
+   "url": "https://www.wprzetargach.pl/uniewaznienie-postepowania-gdy-cena-najkorzystniejszej-oferty-lub-oferta-z-najnizsza-cena",
+   "title": "Unieważnienie postępowania, gdy cena najkorzystniejszej oferty lub oferta z najniższą ceną przewyższa kwotę, którą zamawiający zamierza przeznaczyć na sfinansowanie zamówienia",
+   "content_text": "",
+   "date_published": "2026-12-16T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "a9b41de461f35b05",
+   "url": "https://www.wprzetargach.pl/poprawienie-omylki-w-kwocie-jaka-zamawiajacy-zamierza-przeznaczyc-na-sfinansowanie-zamowienia",
+   "title": "Poprawienie omyłki w kwocie, jaką zamawiający zamierza przeznaczyć na sfinansowanie zamówienia",
+   "content_text": "",
+   "date_published": "2026-12-16T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "2b108be15622fe06",
+   "url": "https://www.wprzetargach.pl/krajowa-izba-odwolawcza-z-historycznym-rekordem-w-tym-roku-juz-ponad-6000-odwolan",
+   "title": "Krajowa Izba Odwoławcza z historycznym rekordem. W tym roku już ponad 6000 odwołań",
+   "content_text": "",
+   "date_published": "2026-12-15T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  },
+  {
+   "id": "b56cc09b53c1c8d8",
+   "url": "https://www.wprzetargach.pl/wlasnie-tego-wykonawca-musi-wymagac-od-zamawiajacego",
+   "title": "Właśnie tego wykonawca musi wymagać od zamawiającego",
+   "content_text": "",
+   "date_published": "2026-12-15T00:00:00Z",
+   "_first_seen": "2026-12-21T08:50:50Z"
+  }
+ ]
+}
