@@ -146,15 +146,15 @@
   },
   "publikacje-sebastian-pietrzyk-adwokat-ek": {
    "state": "błąd",
-   "error": "RuntimeError: Selektor nie znalazł żadnego wpisu – strona mogła zmienić wygląd albo pokazać weryfikację (antybot).",
+   "error": "RuntimeError: Selektor nie znalazł żadnego wpisu – strona mogła zmienić wygląd albo pokazać weryfikację (antybot). Tytuł pobranej strony: „Proszę czekać…”, 11981 znaków.",
    "found": 11,
    "after_filters": 11,
    "new": 0,
    "items": 11,
    "last_new": "2026-12-21T11:49:55Z",
-   "errors_in_row": 2,
-   "last_run": "2026-12-21T16:37:21Z",
-   "duration_s": 0.7
+   "errors_in_row": 3,
+   "last_run": "2026-12-21T16:40:53Z",
+   "duration_s": 0.8
   },
   "blog-o-pzp": {
    "state": "ok",
@@ -193,5 +193,5 @@
    "duration_s": 0.3
   }
  },
- "updated": "2026-12-21T16:37:22Z"
+ "updated": "2026-12-21T16:40:54Z"
 }
