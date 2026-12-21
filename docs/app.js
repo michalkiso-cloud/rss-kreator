@@ -254,7 +254,9 @@ async function viewHome() {
     const s = st[f.id] || {};
     const badge = f.enabled === false ? '<span class="badge off">wyłączony</span>'
       : s.state === 'ok' ? '<span class="badge ok">działa</span>'
-        : s.state === 'błąd' ? '<span class="badge err">błąd</span>' : '<span class="badge off">czeka</span>';
+        : s.state === 'błąd' ? ((s.errors_in_row || 1) < 3
+          ? `<span class="badge off" title="Chwilowy problem – kanał spróbuje ponownie w ciągu godziny; wpisy zostają">chwilowy błąd ${s.errors_in_row || 1}/3</span>`
+          : '<span class="badge err">błąd</span>') : '<span class="badge off">czeka</span>';
     return `<tr data-id="${esc(f.id)}">
       <td><b>${esc(f.name || f.id)}</b> ${f.source === 'rss' ? '<span class="badge off">filtr RSS</span>' : ''}${f.source === 'zmiany' ? `<span class="badge off">zmiany · ${(f.urls || []).length} str.</span>` : ''}${f.runner === 'telefon' ? ' <span class="badge off" title="Pobierany z telefonu (Termux)">📱 telefon</span>' : ''}<br>
         <a class="small" href="${esc(f.url || (f.urls || [])[0])}" target="_blank" rel="noopener">${esc((f.url || (f.urls || [])[0] || '').replace(/^https?:\/\//, '').slice(0, 60))}</a>

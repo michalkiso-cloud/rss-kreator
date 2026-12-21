@@ -569,11 +569,16 @@ def load_status(path: Path = STATUS) -> dict:
     return {"feeds": {}}
 
 
+ALERT_AFTER = 3
+
+
 def is_due(feed: dict, st: dict) -> bool:
     last = parse_iso(st.get("last_run"))
     if not last:
         return True
     interval = int(feed.get("interval_min") or 60)
+    if st.get("state") == "błąd":
+        interval = min(interval, 60)   # po błędzie ponów najpóźniej za godzinę
     return (now() - last).total_seconds() >= interval * 60 - 300
 
 
@@ -602,7 +607,6 @@ def build(only: str | None, force: bool, runner: str = "github") -> int:
             feed = {**feed, "fields": {k: v for k, v in (feed.get("fields") or {}).items()
                                        if k in ("title", "link", "date")}}
         t0 = time.time()
-        was_ok = st.get("state") in (None, "ok")
         try:
             src = feed.get("source")
             fresh = (extract_rss(feed) if src == "rss" else extract_changes(feed) if src == "zmiany"
@@ -632,7 +636,9 @@ def build(only: str | None, force: bool, runner: str = "github") -> int:
             st.update(state="błąd", error=f"{type(e).__name__}: {e}"[:500])
             st["errors_in_row"] = st.get("errors_in_row", 0) + 1
             print(f"[BŁĄD] {fid}: {e}", file=sys.stderr)
-            if was_ok:
+            # pojedyncze potknięcie (chwilowa weryfikacja, „429”, przerwa serwera) nie jest awarią:
+            # e-mail dopiero przy ALERT_AFTER nieudanych próbach z rzędu; stare wpisy zostają w kanale
+            if st["errors_in_row"] == ALERT_AFTER:
                 newly_broken.append(fid)
         else:
             st["errors_in_row"] = 0
@@ -658,7 +664,7 @@ def build(only: str | None, force: bool, runner: str = "github") -> int:
     if runner == "github":
         write_opml(cfg)
     if newly_broken and runner == "github":
-        # nieudane uruchomienie = e-mail od GitHuba; tylko przy zmianie stanu ok -> błąd
+        # nieudane uruchomienie = e-mail od GitHuba; raz, przy ALERT_AFTER-tym błędzie z rzędu
         print(f"::error::Przestały działać kanały: {', '.join(newly_broken)}")
         return 1
     return 0
