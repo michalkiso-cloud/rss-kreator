@@ -1,12 +1,19 @@
 <?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
-    <title>UZP (gov.pl) – nowości i zmiany na stronie</title>
-    <link>https://www.gov.pl/web/uzp</link>
-    <description>Kanał z https://www.gov.pl/web/uzp</description>
+    <title>UZP – aktualności, informacje, wydarzenia</title>
+    <link>https://www.gov.pl/web/uzp/aktualnosci</link>
+    <description>Kanał z https://www.gov.pl/web/uzp/aktualnosci</description>
     <language>pl</language>
-    <lastBuildDate>Mon, 21 Dec 2026 09:25:33 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 09:43:54 +0000</lastBuildDate>
     <generator>RSS Kreator</generator>
+    <item>
+      <title>Rozpoczęto obserwowanie 3 stron</title>
+      <link>https://www.gov.pl/web/uzp/aktualnosci#start-202612210943</link>
+      <guid isPermaLink="false">75eac0034579e854</guid>
+      <pubDate>Mon, 21 Dec 2026 09:43:54 +0000</pubDate>
+      <description>Od teraz każda nowa podstrona i zmiana treści na obserwowanych stronach pojawi się w tym kanale.</description>
+    </item>
     <item>
       <title>Rozpoczęto obserwowanie 15 stron</title>
       <link>https://www.gov.pl/web/uzp#start-202612210923</link>
