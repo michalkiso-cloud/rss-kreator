@@ -15,5 +15,6 @@
     <outline type="rss" text="Blog prawniczy – porady i aktualności prawne - Votum Legal Halaś, Konieczny i Wspólnicy" title="Blog prawniczy – porady i aktualności prawne - Votum Legal Halaś, Konieczny i Wspólnicy" xmlUrl="/feeds/blog-prawniczy-porady-i-aktualnosci-praw.xml" htmlUrl="https://halasiwspolnicy.pl/blog/"/>
     <outline type="rss" text="Publikacje naukowe DZP - zdobywaj wiedzę z zaufanych źródeł! - DZP" title="Publikacje naukowe DZP - zdobywaj wiedzę z zaufanych źródeł! - DZP" xmlUrl="/feeds/publikacje-naukowe-dzp-zdobywaj-wiedze-z.xml" htmlUrl="https://www.dzp.pl/publikacje/publikacje-naukowe"/>
     <outline type="rss" text="Koba Consulting – Publikujemy" title="Koba Consulting – Publikujemy" xmlUrl="/feeds/koba-publikujemy.xml" htmlUrl="https://www.koba-consulting.pl/publikujemy"/>
+    <outline type="rss" text="Asystent Przetargów – Blog" title="Asystent Przetargów – Blog" xmlUrl="/feeds/asystent-przetargow-blog.xml" htmlUrl="https://asystentprzetargow.pl/blog/"/>
   </body>
 </opml>
