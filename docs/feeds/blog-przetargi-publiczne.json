@@ -1,0 +1,90 @@
+{
+ "version": "https://jsonfeed.org/version/1.1",
+ "title": "Blog - Przetargi Publiczne",
+ "home_page_url": "https://szkolenia.przetargipubliczne.pl/blog/",
+ "feed_url": null,
+ "description": "",
+ "items": [
+  {
+   "id": "b6845f5db73c630a",
+   "url": "https://szkolenia.przetargipubliczne.pl/blog/zamowienia-publiczne-na-systemy-ai/",
+   "title": "Zamówienia publiczne na systemy AI",
+   "content_text": "16.11.2026",
+   "date_published": "2026-11-15T23:00:00Z",
+   "_first_seen": "2026-12-21T07:59:32Z",
+   "image": "https://szkolenia.przetargipubliczne.pl/wp-content/uploads/sites/4/2026/11/Zamowienia-na-systemy-AI-600x386.webp"
+  },
+  {
+   "id": "32eed9f01aa84b39",
+   "url": "https://szkolenia.przetargipubliczne.pl/blog/jak-bedzie-przebiegac-certyfikacja-wykonawcow/",
+   "title": "Jak będzie przebiegać certyfikacja wykonawców?",
+   "content_text": "08.10.2026",
+   "date_published": "2026-10-07T22:00:00Z",
+   "_first_seen": "2026-12-21T07:59:32Z",
+   "image": "https://szkolenia.przetargipubliczne.pl/wp-content/uploads/sites/4/2026/10/Jak-bedzie-przebiegac-certyfikacja-wykonawcow-600x386.webp"
+  },
+  {
+   "id": "f713c4e6a8b3244c",
+   "url": "https://szkolenia.przetargipubliczne.pl/blog/nieterminowa-publikacja-ogloszenia-jako-naruszenie-dfp/",
+   "title": "Nieterminowa publikacja ogłoszenia jako naruszenie dfp",
+   "content_text": "17.09.2026",
+   "date_published": "2026-09-16T22:00:00Z",
+   "_first_seen": "2026-12-21T07:59:32Z",
+   "image": "https://szkolenia.przetargipubliczne.pl/wp-content/uploads/sites/4/2026/09/Nieterminowa-publikacja-ogloszenia-jako-naruszenie-dfp-600x386.webp"
+  },
+  {
+   "id": "3d4da610bd11a784",
+   "url": "https://szkolenia.przetargipubliczne.pl/blog/dostawy-dla-szpitali-a-prawo-opcji/",
+   "title": "Dostawy dla szpitali a prawo opcji",
+   "content_text": "27.07.2026",
+   "date_published": "2026-07-26T22:00:00Z",
+   "_first_seen": "2026-12-21T07:59:32Z",
+   "image": "https://szkolenia.przetargipubliczne.pl/wp-content/uploads/sites/4/2026/07/Dostawy-dla-szpitali-a-prawo-opcji_2-600x386.webp"
+  },
+  {
+   "id": "0cd6c27a110f75d9",
+   "url": "https://szkolenia.przetargipubliczne.pl/blog/zmiana-tresci-swz-po-wniesieniu-odwolania/",
+   "title": "Zmiana treści SWZ po wniesieniu odwołania",
+   "content_text": "17.06.2026",
+   "date_published": "2026-06-16T22:00:00Z",
+   "_first_seen": "2026-12-21T07:59:32Z",
+   "image": "https://szkolenia.przetargipubliczne.pl/wp-content/uploads/sites/4/2026/06/Zmiana-tresci-SWZ-po-wniesieniu-odwolania-600x386.webp"
+  },
+  {
+   "id": "a00c15b3903c9b6c",
+   "url": "https://szkolenia.przetargipubliczne.pl/blog/konsorcjum-a-potencjal-podmiotu-trzeciego/",
+   "title": "Konsorcjum a potencjał podmiotu trzeciego",
+   "content_text": "20.05.2026",
+   "date_published": "2026-05-19T22:00:00Z",
+   "_first_seen": "2026-12-21T07:59:32Z",
+   "image": "https://szkolenia.przetargipubliczne.pl/wp-content/uploads/sites/4/2026/05/Konsorcjum-a-potencjal-podmiotu-trzeciego-600x386.webp"
+  },
+  {
+   "id": "b4fd0982fb301de6",
+   "url": "https://szkolenia.przetargipubliczne.pl/blog/techniczne-i-organizacyjne-wymagania-zdalnych-rozpraw-przed-kio/",
+   "title": "Techniczne i organizacyjne wymagania zdalnych rozpraw przed KIO",
+   "content_text": "20.04.2026",
+   "date_published": "2026-04-19T22:00:00Z",
+   "_first_seen": "2026-12-21T07:59:32Z",
+   "image": "https://szkolenia.przetargipubliczne.pl/wp-content/uploads/sites/4/2026/04/Techniczne-i-organizacyjne-wymagania-zdalnych-rozpraw-przed-KIO--600x386.webp"
+  },
+  {
+   "id": "8b739c5bf4e13d39",
+   "url": "https://szkolenia.przetargipubliczne.pl/blog/rezygnacja-z-postepowania-po-otwarciu-ofert/",
+   "title": "Rezygnacja z postępowania po otwarciu ofert",
+   "content_text": "31.03.2026",
+   "date_published": "2026-03-30T22:00:00Z",
+   "_first_seen": "2026-12-21T07:59:32Z",
+   "image": "https://szkolenia.przetargipubliczne.pl/wp-content/uploads/sites/4/2026/04/Rezygnacja-z-postepowania-po-otwarciu-ofert-600x386.webp"
+  },
+  {
+   "id": "0962a58f53b9340e",
+   "url": "https://szkolenia.przetargipubliczne.pl/blog/pelnomocnictwo-w-postepowaniu-publicznym/",
+   "title": "Pełnomocnictwo w postępowaniu publicznym",
+   "content_text": "27.02.2026",
+   "date_published": "2026-02-26T23:00:00Z",
+   "_first_seen": "2026-12-21T07:59:32Z",
+   "image": "https://szkolenia.przetargipubliczne.pl/wp-content/uploads/sites/4/2026/02/Pelnomocnictwo-w-postepowaniu-publicznym-600x386.webp"
+  }
+ ]
+}
