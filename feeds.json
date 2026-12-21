@@ -118,27 +118,40 @@
     },
     {
       "id": "uzp-zmiany",
-      "name": "UZP (gov.pl) – nowości i zmiany na stronie",
+      "name": "UZP – aktualności, informacje, wydarzenia",
       "source": "zmiany",
-      "url": "https://www.gov.pl/web/uzp",
+      "url": "https://www.gov.pl/web/uzp/aktualnosci",
       "urls": [
-        "https://www.gov.pl/web/uzp",
         "https://www.gov.pl/web/uzp/aktualnosci",
         "https://www.gov.pl/web/uzp/informacje",
-        "https://www.gov.pl/web/uzp/wydarzenia",
-        "https://www.gov.pl/web/uzp/krajowa-izba-odwolawcza",
-        "https://www.gov.pl/web/uzp/spis-tresci",
-        "https://www.gov.pl/web/uzp/informacje-o-uzp",
-        "https://www.gov.pl/web/uzp/biuletyn-informacji-publicznej",
-        "https://www.gov.pl/web/uzp/platforma-e-zamowienia",
-        "https://www.gov.pl/web/uzp/biuletyn-zamowien-publicznych"
+        "https://www.gov.pl/web/uzp/wydarzenia"
       ],
       "prefix": "https://www.gov.pl/web/uzp/",
-      "content": "main",
+      "content": "article || main",
       "include": [],
       "exclude": [],
       "max_items": 30,
       "interval_min": 120,
+      "enabled": true
+    },
+    {
+      "id": "uzp-repozytorium",
+      "name": "UZP – repozytorium wiedzy (spis treści i wszystkie podstrony)",
+      "source": "zmiany",
+      "url": "https://www.gov.pl/web/uzp/spis-tresci",
+      "urls": [
+        "https://www.gov.pl/web/uzp/spis-tresci"
+      ],
+      "prefix": "https://www.gov.pl/web/uzp/",
+      "content": "article || main",
+      "crawl": {
+        "depth": 8,
+        "max_pages": 800
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 50,
+      "interval_min": 720,
       "enabled": true
     }
   ]

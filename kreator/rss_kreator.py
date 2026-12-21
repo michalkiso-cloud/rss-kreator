@@ -314,16 +314,39 @@ def extract_changes(feed: dict) -> list[dict]:
     first_run = not pages
     prefix = feed.get("prefix") or ""
     content_sel = feed.get("content") or "main"
+    skip_pat = feed.get("skip_urls") or ["/attachment/", "/photo/", "?", ".pdf", ".doc", ".xls", ".zip"]
+    crawl = feed.get("crawl") or {}
+    max_depth = int(crawl.get("depth") or 0)
+    max_pages = int(crawl.get("max_pages") or 500)
     stamp = now().strftime("%Y%m%d%H%M")
     items, errors = [], []
-    for url in feed.get("urls") or [feed["url"]]:
+    start = feed.get("urls") or [feed["url"]]
+    queue = [(u, 0) for u in start]
+    seen_urls: set[str] = set()
+    visited: list[str] = []
+    while queue:
+        url, depth = queue.pop(0)
+        if url in seen_urls:
+            continue
+        seen_urls.add(url)
+        if len(visited) >= max_pages:
+            errors.append(f"osiągnięto limit {max_pages} stron – reszta pominięta")
+            break
+        visited.append(url)
         try:
             text, final = fetch(url, feed.get("js", False))
         except Exception as e:  # noqa: BLE001
             errors.append(f"{url}: {e}")
             continue
         doc = parse_html(text, final)
-        root = (CSSSelector(content_sel)(doc) or doc.xpath("//body") or [doc])[0]
+        root = None
+        for sel in content_sel.split("||"):          # np. "article || main" – pierwszy pasujący
+            found = CSSSelector(sel.strip())(doc) if sel.strip() else []
+            if found:
+                root = found[0]
+                break
+        if root is None:
+            root = (doc.xpath("//body") or [doc])[0]
         t = doc.find(".//title")
         title = text_of(t).split(" - ")[0] if t is not None else url
         lines = page_lines(root)
@@ -335,6 +358,10 @@ def extract_changes(feed: dict) -> list[dict]:
             lt = text_of(a)
             if len(lt) >= 4:
                 links.setdefault(href, lt)
+        if depth < max_depth:
+            for x in links:
+                if x not in seen_urls and not any(pat in x for pat in skip_pat):
+                    queue.append((x, depth + 1))
         h = hashlib.sha1("\n".join(lines).encode("utf-8")).hexdigest()
         old = pages.get(url)
         if old:
@@ -355,13 +382,15 @@ def extract_changes(feed: dict) -> list[dict]:
                         parts.append("USUNIĘTO: " + " | ".join(removed[:10]))
                     items.append({"title": f"Zmiana na stronie: {title}", "link": f"{url}#zmiana-{stamp}",
                                   "date": "", "image": "", "description": " ".join(parts)[:1500]})
-        pages[url] = {"title": title, "hash": h, "lines": lines[:3000], "links": links, "checked": iso(now())}
+        pages[url] = {"title": title, "hash": h, "lines": lines[:1500], "links": links, "depth": depth}
         time.sleep(1)
-    for u in list(pages):
-        if u not in (feed.get("urls") or [feed["url"]]):
-            pages.pop(u)
+    if not any("limit" in e for e in errors):
+        for u in list(pages):
+            if u not in seen_urls:
+                pages.pop(u)
+    print(f"[info] {feed['id']}: sprawdzono {len(visited)} stron")
     state_p.write_text(json.dumps(state, ensure_ascii=False, indent=0), "utf-8")
-    if errors and len(errors) == len(feed.get("urls") or [1]):
+    if errors and len([e for e in errors if "limit" not in e]) >= len(visited):
         raise RuntimeError("Żadna strona się nie pobrała: " + "; ".join(errors)[:400])
     if first_run:
         items.append({"title": f"Rozpoczęto obserwowanie {len(pages)} stron", "link": f"{feed['url']}#start-{stamp}",
