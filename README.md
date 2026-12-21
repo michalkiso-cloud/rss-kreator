@@ -35,3 +35,16 @@ Dopisz kanał do `feeds.json`:
 Kanał-filtr istniejących RSS: `{"id": "...", "name": "...", "source": "rss", "urls": ["https://.../feed/"], "include": ["zamówie"]}`.
 
 Test lokalny: `pip install -r kreator/requirements.txt && python kreator/rss_kreator.py build --force`.
+
+## Kanały pobierane z telefonu (Termux)
+Dla stron, które blokują serwery w chmurze (np. wprzetargach.pl zwraca GitHubowi 403), kanał można
+oznaczyć „pobieraj z telefonu” (`"runner": "telefon"`). GitHub go wtedy pomija, a telefon co godzinę
+pobiera stronę z domowego łącza, buduje kanał (tylko tytuł, link, data – bez treści) i wypycha go do repozytorium.
+Stan tych kanałów: `docs/status-telefon.json`.
+
+Instalacja w Termuxie (potrzebne aplikacje Termux i Termux:API z F-Droid):
+```
+curl -fsSLo instaluj.sh https://raw.githubusercontent.com/michalkiso-cloud/rss-kreator/main/telefon/instaluj.sh && bash instaluj.sh
+```
+Skrypt pyta o token (fine-grained, tylko to repozytorium, *Contents: Read and write*).
+Potem w Androidzie wyłącz optymalizację baterii dla Termux i Termux:API.

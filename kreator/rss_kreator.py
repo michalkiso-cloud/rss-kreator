@@ -30,6 +30,7 @@ CONFIG = ROOT / "feeds.json"
 DOCS = ROOT / "docs"
 FEEDS_DIR = DOCS / "feeds"
 STATUS = DOCS / "status.json"
+STATUS_PHONE = DOCS / "status-telefon.json"   # kanały pobierane z telefonu (Termux)
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0.0.0 Safari/537.36 RSS-Kreator/1.0 (prywatny czytnik RSS)")
@@ -151,6 +152,34 @@ def field_value(item, spec: dict | None, kind: str, field: str, base: str) -> st
 
 
 _dateparser = None
+PL_MONTHS = {"stycz": 1, "lut": 2, "mar": 3, "kwie": 4, "maj": 5, "maj": 5, "czerw": 6, "lip": 7, "sierp": 8,
+             "wrze": 9, "paźdz": 10, "listop": 11, "grud": 12, "jan": 1, "feb": 2, "apr": 4, "may": 5,
+             "jun": 6, "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+
+
+def simple_date(s: str) -> dt.datetime | None:
+    """Najczęstsze formaty bez zewnętrznych bibliotek (ważne na telefonie)."""
+    m = re.search(r"\b(\d{1,2})[.\-/](\d{1,2})[.\-/](\d{4})\b", s)
+    if m:
+        d, mo, y = map(int, m.groups())
+    else:
+        m = re.search(r"\b(\d{4})-(\d{2})-(\d{2})\b", s)
+        if m:
+            y, mo, d = map(int, m.groups())
+        else:
+            m = re.search(r"\b(\d{1,2})\s+([A-Za-ząćęłńóśźż]+)\.?\s+(\d{4})\b", s, re.I)
+            if not m:
+                return None
+            word = m.group(2).lower()
+            mo = next((v for k, v in PL_MONTHS.items() if word.startswith(k)), None)
+            if not mo:
+                return None
+            d, y = int(m.group(1)), int(m.group(3))
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime(y, mo, d, tzinfo=ZoneInfo("Europe/Warsaw"))
+    except Exception:
+        return None
 
 
 def parse_date(s: str) -> dt.datetime | None:
@@ -160,8 +189,14 @@ def parse_date(s: str) -> dt.datetime | None:
     d = parse_iso(s.strip())
     if d:
         return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+    d = simple_date(s)
+    if d:
+        return d
     if _dateparser is None:
-        import dateparser
+        try:
+            import dateparser
+        except ImportError:
+            return None
         _dateparser = dateparser
     settings = {"PREFER_DATES_FROM": "past", "RETURN_AS_TIMEZONE_AWARE": True, "TIMEZONE": "Europe/Warsaw",
                 "DATE_ORDER": "DMY"}
@@ -340,10 +375,10 @@ def load_config() -> dict:
     return json.loads(CONFIG.read_text("utf-8"))
 
 
-def load_status() -> dict:
-    if STATUS.exists():
+def load_status(path: Path = STATUS) -> dict:
+    if path.exists():
         try:
-            return json.loads(STATUS.read_text("utf-8"))
+            return json.loads(path.read_text("utf-8"))
         except Exception:
             pass
     return {"feeds": {}}
@@ -357,14 +392,18 @@ def is_due(feed: dict, st: dict) -> bool:
     return (now() - last).total_seconds() >= interval * 60 - 300
 
 
-def build(only: str | None, force: bool) -> int:
+def runner_of(feed: dict) -> str:
+    return feed.get("runner") or "github"
+
+
+def build(only: str | None, force: bool, runner: str = "github") -> int:
     cfg = load_config()
-    status = load_status()
+    status_path = STATUS if runner == "github" else STATUS_PHONE
+    status = load_status(status_path)
     newly_broken = []
-    known = set()
-    for feed in cfg.get("feeds", []):
+    mine = [f for f in cfg.get("feeds", []) if runner_of(f) == runner]
+    for feed in mine:
         fid = feed["id"]
-        known.add(fid)
         st = status["feeds"].setdefault(fid, {})
         if only and fid != only:
             continue
@@ -373,6 +412,10 @@ def build(only: str | None, force: bool) -> int:
             continue
         if not (force or only) and not is_due(feed, st):
             continue
+        if runner == "telefon":
+            # kanał publiczny: tylko tytuł, link i data – bez przedrukowywania treści
+            feed = {**feed, "fields": {k: v for k, v in (feed.get("fields") or {}).items()
+                                       if k in ("title", "link", "date")}}
         t0 = time.time()
         was_ok = st.get("state") in (None, "ok")
         try:
@@ -381,6 +424,9 @@ def build(only: str | None, force: bool) -> int:
             fresh = [i for i in fresh if match_filters(i, feed)]
             if total == 0:
                 raise RuntimeError("Selektor nie znalazł żadnego wpisu – strona mogła zmienić wygląd.")
+            if runner == "telefon":
+                for i in fresh:
+                    i["description"], i["image"] = "", ""
             items, new = merge(feed, fresh)
             write_feed(feed, items)
             st.update(state="ok", error="", found=total, after_filters=len(fresh), new=new,
@@ -399,17 +445,22 @@ def build(only: str | None, force: bool) -> int:
         st["last_run"] = iso(now())
         st["duration_s"] = round(time.time() - t0, 1)
         time.sleep(1)  # grzecznie wobec serwerów
-    # usuń kanały skasowane z konfiguracji
+    mine_ids = {f["id"] for f in mine}
+    all_ids = {f["id"] for f in cfg.get("feeds", [])}
     for fid in list(status["feeds"]):
-        if fid not in known:
+        if fid not in mine_ids:
             status["feeds"].pop(fid)
-            for ext in ("xml", "json"):
-                (FEEDS_DIR / f"{fid}.{ext}").unlink(missing_ok=True)
+    if runner == "github":
+        # pliki kanałów skasowanych z konfiguracji
+        for p in FEEDS_DIR.glob("*.*") if FEEDS_DIR.exists() else []:
+            if p.suffix in (".xml", ".json") and p.stem not in all_ids:
+                p.unlink()
     status["updated"] = iso(now())
-    STATUS.parent.mkdir(parents=True, exist_ok=True)
-    STATUS.write_text(json.dumps(status, ensure_ascii=False, indent=1), "utf-8")
-    write_opml(cfg)
-    if newly_broken:
+    status_path.parent.mkdir(parents=True, exist_ok=True)
+    status_path.write_text(json.dumps(status, ensure_ascii=False, indent=1), "utf-8")
+    if runner == "github":
+        write_opml(cfg)
+    if newly_broken and runner == "github":
         # nieudane uruchomienie = e-mail od GitHuba; tylko przy zmianie stanu ok -> błąd
         print(f"::error::Przestały działać kanały: {', '.join(newly_broken)}")
         return 1
@@ -665,6 +716,7 @@ def main() -> None:
     b = sub.add_parser("build")
     b.add_argument("--only")
     b.add_argument("--force", action="store_true")
+    b.add_argument("--runner", default="github", choices=["github", "telefon"])
     p = sub.add_parser("preview")
     p.add_argument("--url", required=True)
     p.add_argument("--req", required=True)
@@ -672,7 +724,7 @@ def main() -> None:
     p.add_argument("--out", default="podglad")
     a = ap.parse_args()
     if a.cmd == "build":
-        sys.exit(build(a.only or None, a.force))
+        sys.exit(build(a.only or None, a.force, a.runner))
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", a.req):
         sys.exit("zły identyfikator podglądu")
     preview(a.url, a.req, a.js, Path(a.out))

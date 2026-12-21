@@ -82,6 +82,11 @@ async function loadConfig() {
 }
 async function loadStatus() {
   try { S.status = JSON.parse(await getRaw('docs/status.json')); } catch { S.status = { feeds: {} }; }
+  try {
+    const ph = JSON.parse(await getRaw('docs/status-telefon.json'));
+    Object.assign(S.status.feeds ||= {}, ph.feeds || {});
+    S.status.phoneUpdated = ph.updated;
+  } catch { /* brak kanałów z telefonu */ }
 }
 /* zmiana konfiguracji z ponowieniem, gdy w międzyczasie zmienił ją ktoś inny (np. Actions) */
 async function saveConfig(mutate, message) {
@@ -178,7 +183,7 @@ async function viewHome() {
       : s.state === 'ok' ? '<span class="badge ok">działa</span>'
         : s.state === 'błąd' ? '<span class="badge err">błąd</span>' : '<span class="badge off">czeka</span>';
     return `<tr data-id="${esc(f.id)}">
-      <td><b>${esc(f.name || f.id)}</b> ${f.source === 'rss' ? '<span class="badge off">filtr RSS</span>' : ''}<br>
+      <td><b>${esc(f.name || f.id)}</b> ${f.source === 'rss' ? '<span class="badge off">filtr RSS</span>' : ''}${f.runner === 'telefon' ? ' <span class="badge off" title="Pobierany z telefonu (Termux)">📱 telefon</span>' : ''}<br>
         <a class="small" href="${esc(f.url || (f.urls || [])[0])}" target="_blank" rel="noopener">${esc((f.url || (f.urls || [])[0] || '').replace(/^https?:\/\//, '').slice(0, 60))}</a>
         ${s.error ? `<div class="err-text">${esc(s.error)}</div>` : ''}</td>
       <td>${badge}${s.new ? ` <span class="badge new">+${s.new} nowe</span>` : ''}</td>
@@ -207,7 +212,7 @@ async function viewHome() {
       <div class="actions" style="justify-content:space-between;margin-bottom:8px">
         <h2 style="margin:0">Moje kanały (${feeds.length})</h2>
         <div class="actions">
-          <span class="small muted">Ostatnie odświeżenie: ${ago(S.status.updated)}</span>
+          <span class="small muted">Ostatnie odświeżenie: ${ago(S.status.updated)}${S.status.phoneUpdated ? ` · telefon: ${ago(S.status.phoneUpdated)}` : ''}</span>
           <button id="run-all">⟳ Odśwież wszystkie</button>
           <a class="btn" href="${esc(pagesUrl())}/feeds.opml" target="_blank" rel="noopener" title="Plik do importu wszystkich kanałów w czytniku">OPML</a>
         </div>
@@ -232,6 +237,7 @@ async function viewHome() {
 async function feedAction(id, a) {
   try {
     if (a === 'copy') { await navigator.clipboard.writeText(feedUrl(id)); toast('Skopiowano adres kanału'); return; }
+    if (a === 'run' && S.cfg.feeds.find((x) => x.id === id)?.runner === 'telefon') { toast('Ten kanał odświeża telefon (co godzinę). Ręcznie: bash ~/rss-kreator/telefon/odswiez.sh --pokaz w Termuxie.', 7000); return; }
     if (a === 'run') { await dispatch('feeds.yml', { only: id, force: 'true' }); toast('Odświeżam kanał… (ok. minuty)'); pollStatus(); return; }
     if (a === 'toggle') {
       await saveConfig((c) => { const f = c.feeds.find((x) => x.id === id); f.enabled = f.enabled === false; }, `Przełącz kanał ${id}`);
@@ -342,6 +348,7 @@ function renderWizard() {
     <div class="actions" style="margin-top:10px">
       <input id="w-url" type="url" placeholder="https://adres-strony.pl/aktualnosci" value="${esc(f.url)}" style="flex:1;min-width:280px">
       <label class="inline"><input id="w-js" type="checkbox" ${f.js ? 'checked' : ''}> renderuj JavaScript</label>
+      <label class="inline" title="Dla stron, które blokują serwery GitHuba (błąd 403). Wymaga Termuxa na telefonie."><input id="w-phone" type="checkbox" ${f.runner === 'telefon' ? 'checked' : ''}> pobieraj z telefonu</label>
       <button class="primary" id="w-detect">${W.edit ? 'Wczytaj podgląd' : 'Wykryj'}</button>
     </div>
     <p id="w-progress" class="small muted">Podaj adres strony z listą artykułów (np. blog, aktualności). Pobranie podglądu trwa zwykle 30–60 s, bo robi to serwer GitHuba.</p>
@@ -439,7 +446,11 @@ async function runPreview() {
       if (Date.now() - t0 > 240000) throw new Error('Podgląd nie przyszedł w 4 minuty. Sprawdź zakładkę Actions w repozytorium.');
     }
     W.info = info;
-    if (!info.ok) throw new Error(`Nie udało się pobrać strony: ${info.error}`);
+    if (!info.ok) {
+      const blocked = /403|401|429/.test(info.error || '');
+      throw new Error(`Nie udało się pobrać strony: ${info.error}` + (blocked
+        ? ' — strona blokuje serwery GitHuba. Zaznacz „pobieraj z telefonu” i wpisz selektory ręcznie po prawej (podgląd nie zadziała).' : ''));
+    }
     const html = await getRaw(`${req}.html`, 'podglad');
     W.base = info.final_url || url;
     prog.innerHTML = `Wczytano „${esc(info.title || url)}”. ${f.item ? '' : 'Wybierz podpowiedź po prawej albo kliknij w podglądzie pierwszy wpis z listy.'}`;
@@ -646,9 +657,13 @@ async function persist(f) {
       const i = c.feeds.findIndex((x) => x.id === f.id);
       if (i >= 0) c.feeds[i] = f; else c.feeds.push(f);
     }, `${W.edit ? 'Zmień' : 'Dodaj'} kanał ${f.id}`);
-    await sleep(1500);
-    await dispatch('feeds.yml', { only: f.id, force: 'true' });
-    toast(`Zapisano. Kanał będzie gotowy za ok. minutę: ${feedUrl(f.id)}`, 6000);
+    if (f.runner === 'telefon') {
+      toast(`Zapisano. Kanał odświeży telefon przy najbliższym uruchomieniu (do godziny): ${feedUrl(f.id)}`, 8000);
+    } else {
+      await sleep(1500);
+      await dispatch('feeds.yml', { only: f.id, force: 'true' });
+      toast(`Zapisano. Kanał będzie gotowy za ok. minutę: ${feedUrl(f.id)}`, 6000);
+    }
     location.hash = '#/';
     pollStatus();
   } catch (e) { msg.innerHTML = `<span class="err-text">${esc(e.message)}</span>`; }
@@ -658,6 +673,7 @@ function saveFeed() {
   const f = W.feed;
   f.url = document.getElementById('w-url').value.trim() || f.url;
   f.js = document.getElementById('w-js').checked;
+  if (document.getElementById('w-phone').checked) { f.runner = 'telefon'; f.js = false; } else delete f.runner;
   readCommon(f);
   const msg = document.getElementById('w-savemsg');
   if (!/^https?:\/\//.test(f.url || '')) { msg.innerHTML = '<span class="err-text">Brakuje adresu strony.</span>'; return; }

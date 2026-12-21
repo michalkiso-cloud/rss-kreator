@@ -72,6 +72,34 @@
       "max_items": 30,
       "interval_min": 60,
       "enabled": true
+    },
+    {
+      "id": "wprzetargach",
+      "name": "wPrzetargach.pl – artykuły",
+      "url": "https://www.wprzetargach.pl/kategorie",
+      "runner": "telefon",
+      "js": false,
+      "type": "css",
+      "item": "article",
+      "fields": {
+        "title": {
+          "sel": "h2",
+          "attr": ""
+        },
+        "link": {
+          "sel": "h2 a",
+          "attr": "href"
+        },
+        "date": {
+          "sel": "time",
+          "attr": "datetime"
+        }
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 60,
+      "enabled": true
     }
   ]
 }
