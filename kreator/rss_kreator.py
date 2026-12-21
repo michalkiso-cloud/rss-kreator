@@ -275,6 +275,9 @@ def extract_page(feed: dict) -> list[dict]:
         if not it["title"] and not it["link"]:
             continue
         items.append(it)
+    if not items:
+        t = doc.xpath("string(//title)")
+        FEED_DIAG[feed["url"]] = f"Tytuł pobranej strony: „{text_of(t)[:80]}”, {len(content)} znaków."
     return items
 
 
@@ -620,8 +623,10 @@ def build(only: str | None, force: bool, runner: str = "github") -> int:
                     raise RuntimeError("Kanał nie zwrócił żadnych wpisów – serwer mógł dostać stronę weryfikacji "
                                        "(antybot) zamiast RSS" + (f". Odpowiedź: {diag}" if diag else "") +
                                        ("." if runner == "telefon" else ". Spróbuj opcji „pobieraj z telefonu”."))
+                urls = [feed.get("url")] + [p.get("url") for p in feed.get("pages") or []]
+                diag = " ".join(dict.fromkeys(FEED_DIAG[u] for u in urls if u in FEED_DIAG))
                 raise RuntimeError("Selektor nie znalazł żadnego wpisu – strona mogła zmienić wygląd "
-                                   "albo pokazać weryfikację (antybot).")
+                                   "albo pokazać weryfikację (antybot)." + (f" {diag}" if diag else ""))
             if runner == "telefon":
                 for i in fresh:
                     i["description"], i["image"] = "", ""
