@@ -8,5 +8,6 @@
     <outline type="rss" text="Blog - Przetargi Publiczne" title="Blog - Przetargi Publiczne" xmlUrl="/feeds/blog-przetargi-publiczne.xml" htmlUrl="https://szkolenia.przetargipubliczne.pl/blog/"/>
     <outline type="rss" text="wPrzetargach.pl – artykuły" title="wPrzetargach.pl – artykuły" xmlUrl="/feeds/wprzetargach.xml" htmlUrl="https://www.wprzetargach.pl/kategorie"/>
     <outline type="rss" text="NowePrzetargi.pl" title="NowePrzetargi.pl" xmlUrl="/feeds/noweprzetargi.xml" htmlUrl="https://noweprzetargi.pl/feed/"/>
+    <outline type="rss" text="UZP (gov.pl) – nowości i zmiany na stronie" title="UZP (gov.pl) – nowości i zmiany na stronie" xmlUrl="/feeds/uzp-zmiany.xml" htmlUrl="https://www.gov.pl/web/uzp"/>
   </body>
 </opml>

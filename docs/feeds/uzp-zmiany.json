@@ -1,0 +1,17 @@
+{
+ "version": "https://jsonfeed.org/version/1.1",
+ "title": "UZP (gov.pl) – nowości i zmiany na stronie",
+ "home_page_url": "https://www.gov.pl/web/uzp",
+ "feed_url": null,
+ "description": "",
+ "items": [
+  {
+   "id": "0498292825a9ce7d",
+   "url": "https://www.gov.pl/web/uzp#start-202612210923",
+   "title": "Rozpoczęto obserwowanie 15 stron",
+   "content_text": "Od teraz każda nowa podstrona i zmiana treści na obserwowanych stronach pojawi się w tym kanale.",
+   "date_published": "2026-12-21T09:23:53Z",
+   "_first_seen": "2026-12-21T09:23:53Z"
+  }
+ ]
+}

@@ -23,7 +23,19 @@
    "errors_in_row": 0,
    "last_run": "2026-12-21T08:38:35Z",
    "duration_s": 1.6
+  },
+  "uzp-zmiany": {
+   "state": "ok",
+   "error": "",
+   "found": 1,
+   "after_filters": 1,
+   "new": 1,
+   "items": 1,
+   "last_new": "2026-12-21T09:23:53Z",
+   "errors_in_row": 0,
+   "last_run": "2026-12-21T09:23:53Z",
+   "duration_s": 19.0
   }
  },
- "updated": "2026-12-21T09:16:16Z"
+ "updated": "2026-12-21T09:23:54Z"
 }
