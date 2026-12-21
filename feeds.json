@@ -343,6 +343,41 @@
       "max_items": 30,
       "interval_min": 720,
       "enabled": true
+    },
+    {
+      "id": "ziemski-biznes-zp",
+      "name": "Ziemski Biznes – Zamówienia publiczne",
+      "url": "https://ziemskibiznes.pl/category/zamowienia-publiczne/",
+      "js": false,
+      "type": "xpath",
+      "item": "//a[contains(concat(' ',@class,' '),' badge-category ')]/../parent::*[.//h2 or .//h3]",
+      "fields": {
+        "title": {
+          "sel": ".//h2|.//h3",
+          "attr": ""
+        },
+        "link": {
+          "sel": ".//a[h2 or h3]/@href",
+          "attr": ""
+        },
+        "date": {
+          "sel": ".//span[contains(@class,'font-bold')]",
+          "attr": ""
+        },
+        "description": {
+          "sel": ".//p[not(starts-with(normalize-space(),'autor'))]",
+          "attr": ""
+        },
+        "image": {
+          "sel": "..//img[contains(@class,'wp-post-image')]/@src",
+          "attr": ""
+        }
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 60,
+      "enabled": true
     }
   ]
 }
