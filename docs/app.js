@@ -561,8 +561,11 @@ function pick(el) {
     const c = itemCandidates(el);
     if (!c.length) { toast('Nie widzę tu powtarzających się bloków z linkami. Kliknij w inny wpis albo wpisz selektor ręcznie.'); return; }
     // największy blok, który powtarza się prawie tyle razy co najmniejszy
-    let best = 0;
-    c.forEach((x, i) => { if (x.count >= Math.max(2, Math.floor(c[0].count * 0.7))) best = i; });
+    // gołe znaczniki (a, h4, div) łapią zwykle pół strony – zaczynamy od pierwszego bloku z klasą
+    let first = c.findIndex((x) => x.sel.includes('.'));
+    if (first < 0) first = 0;
+    let best = first;
+    c.forEach((x, i) => { if (i > first && x.count >= Math.max(2, Math.floor(c[first].count * 0.7))) best = i; });
     W.cands = c; W.candIdx = best;
     f.type = 'css'; f.item = c[best].sel;
     if (!f.fields || !Object.keys(f.fields).length) f.fields = {};

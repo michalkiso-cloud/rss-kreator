@@ -504,7 +504,7 @@ def suggest(doc, base: str) -> list[dict]:
         mset = set(matched)
         if any(anc in mset for m in matched for anc in m.iterancestors()):
             continue                                   # bloki zagnieżdżone w sobie
-        per = [len(title_links(m)) for m in matched]
+        per = [len({a.get("href") for a in title_links(m)}) for m in matched]   # różne adresy
         valid = [m for m, n in zip(matched, per) if n >= 1]
         if len(valid) < 3:
             continue
