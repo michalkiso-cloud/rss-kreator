@@ -86,3 +86,6 @@ details summary { cursor: pointer; font-weight: 500; }
   .features, .grid3 { grid-template-columns: 1fr; }
   .grid2 { grid-template-columns: 1fr; }
 }
+
+.s-page { border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 12px; margin-top: 12px; }
+.s-page .s-del { padding: 2px 8px; }

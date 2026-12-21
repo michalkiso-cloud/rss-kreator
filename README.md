@@ -7,6 +7,7 @@ Wszystko działa na GitHubie: strona na GitHub Pages, pobieranie stron w GitHub 
 - **Tryb prosty** (`#/prosty`, menu „Nowy kanał”) – wklejasz adres strony i 2–3 tytuły, które na niej
   widzisz. `docs/auto.js` szuka tych tytułów w pobranej stronie i sam ustala wpis, link, datę, opis
   i obrazek (zapisuje selektory XPath). Gdy tytułów nie ma w HTML, sam próbuje jeszcze raz z JavaScriptem.
+  Przycisk „+ dodaj podstronę” łączy kilka stron w jeden kanał (`"pages": [{url, item, fields, …}]` w feeds.json).
 - **Strona** (`docs/`) – kreator w przeglądarce. Zapisuje konfigurację w `feeds.json` przez API GitHuba
   (token trzymany tylko w Twojej przeglądarce).
 - **Podgląd** (`.github/workflows/preview.yml`) – serwer GitHuba pobiera stronę, czyści ją ze skryptów

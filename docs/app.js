@@ -421,57 +421,104 @@ function viewSimple() {
   $app.innerHTML = `
   <div class="card simple">
     <h1>Nowy kanał RSS</h1>
-    <label>1. Adres strony z listą artykułów</label>
-    <input id="s-url" type="url" placeholder="https://www.przyklad.pl/blog/">
-    <label>2. Wklej 2–3 tytuły wpisów, które widzisz na tej stronie (każdy w nowej linii)</label>
-    <textarea id="s-titles" rows="4" placeholder="Rażąco niska cena&#10;Rada radzi&#10;Nauka a zamówienia publiczne"></textarea>
-    <div class="actions" style="margin-top:12px"><button class="primary big" id="s-go">Znajdź wpisy</button></div>
-    <p id="s-prog" class="small muted">Wystarczą same tytuły, kreator sam znajdzie linki, daty i opisy. Pobranie strony trwa zwykle około minuty.</p>
+    <p class="small muted">Wklej adres strony z listą artykułów i 2–3 tytuły, które na niej widzisz. Kreator sam znajdzie linki, daty i opisy.
+      Jeśli wpisy są na kilku podstronach, kliknij „+ dodaj podstronę” – wszystko trafi do jednego kanału.</p>
+    <div id="s-pages"></div>
+    <div class="actions" style="margin-top:12px">
+      <button id="s-add">+ dodaj podstronę</button>
+      <button class="primary big" id="s-go">Znajdź wpisy</button>
+    </div>
+    <p id="s-prog" class="small muted">Pobranie każdej strony trwa zwykle około minuty.</p>
   </div>
   <div class="card" id="s-res" hidden></div>
   <p class="small muted">Inne sposoby: <a href="#/nowy">klikanie w podglądzie</a> · <a href="#/nowy?reczny">selektory ręcznie</a> · <a href="#/nowy?rss">filtr istniejącego RSS</a> · <a href="#/nowy?zmiany">obserwowanie zmian na stronach</a></p>`;
+  addSimplePage();
+  document.getElementById('s-add').onclick = () => addSimplePage();
   document.getElementById('s-go').onclick = runSimple;
 }
 
+function addSimplePage() {
+  const box = document.getElementById('s-pages');
+  const n = box.children.length + 1;
+  const d = document.createElement('div');
+  d.className = 's-page';
+  d.innerHTML = `
+    <div class="actions" style="justify-content:space-between"><b>${n === 1 ? 'Strona' : `Podstrona ${n}`}</b>${n > 1 ? '<button class="s-del" title="Usuń podstronę">✕</button>' : ''}</div>
+    <label>Adres</label>
+    <input class="s-url" type="url" placeholder="https://www.przyklad.pl/blog/">
+    <label>2–3 tytuły wpisów z tej strony (każdy w nowej linii)</label>
+    <textarea class="s-titles" rows="3" placeholder="Rażąco niska cena&#10;Rada radzi"></textarea>
+    <p class="s-stat small"></p>`;
+  box.appendChild(d);
+  d.querySelector('.s-del')?.addEventListener('click', () => {
+    d.remove();
+    [...box.children].forEach((c, i) => (c.querySelector('b').textContent = i ? `Podstrona ${i + 1}` : 'Strona'));
+  });
+}
+
+async function detectPage(url, titles, prog, label) {
+  let js = false, snap, r, doc;
+  for (;;) {
+    snap = await fetchSnapshot(url, js, { set innerHTML(v) { prog.innerHTML = `${label}: ${v}`; } });
+    if (!snap.info.ok) {
+      const blocked = /403|401|429/.test(snap.info.error || '');
+      throw new Error(blocked
+        ? `${label}: strona blokuje serwery GitHuba (${snap.info.error.split(':')[0]}). Taki kanał trzeba ustawić z pobieraniem z telefonu – napisz do Claude'a w czacie.`
+        : `${label}: nie udało się pobrać strony (${snap.info.error}).`);
+    }
+    doc = new DOMParser().parseFromString(snap.html, 'text/html');
+    r = RKAuto.detect(doc, titles);
+    if (r.ok || js) break;
+    js = true;   // tytułów nie ma w HTML – może strona ładuje wpisy JavaScriptem
+  }
+  if (!r.ok) throw new Error(`${label}: nie znalazłem żadnego z podanych tytułów. Sprawdź adres i czy tytuły są skopiowane dokładnie.`);
+  const base = snap.info.final_url || url;
+  const page = { url, js, type: 'xpath', item: r.item, fields: r.fields };
+  const items = selectAll(doc, page.item, 'xpath').filter((n) => n.nodeType === 1).map((it) => {
+    const o = {}; FIELDS.forEach(([k]) => (o[k] = fieldValue(it, page.fields[k], 'xpath', k, base))); return o;
+  }).filter((o) => o.title || o.link);
+  const got = items.map((o) => RKAuto.norm(o.title));
+  const lost = titles.filter((t) => !got.some((g) => g.includes(RKAuto.norm(t))));
+  return { page, items, lost, info: snap.info };
+}
+
 async function runSimple() {
-  const url = document.getElementById('s-url').value.trim();
-  const titles = document.getElementById('s-titles').value.split('\n').map((t) => t.replace(/^\s*\d+[.)]\s*/, '').trim()).filter(Boolean);
   const prog = document.getElementById('s-prog');
   const res = document.getElementById('s-res');
-  if (!/^https?:\/\//.test(url)) { toast('Podaj pełny adres zaczynający się od https://'); return; }
-  if (!titles.length) { toast('Wklej przynajmniej jeden tytuł wpisu ze strony.'); return; }
+  const blocks = [...document.querySelectorAll('.s-page')].map((d) => ({
+    d, url: d.querySelector('.s-url').value.trim(),
+    titles: d.querySelector('.s-titles').value.split('\n').map((t) => t.replace(/^\s*\d+[.)]\s*/, '').trim()).filter(Boolean),
+  })).filter((b) => b.url || b.titles.length);
+  if (!blocks.length) { toast('Wklej adres strony i kilka tytułów.'); return; }
+  for (const b of blocks) {
+    if (!/^https?:\/\//.test(b.url)) { toast('Każdy adres musi zaczynać się od https://'); return; }
+    if (!b.titles.length) { toast(`Dodaj przynajmniej jeden tytuł dla ${b.url}`); return; }
+  }
   const btn = document.getElementById('s-go'); btn.disabled = true; res.hidden = true;
   try {
-    let js = false, snap, r, doc;
-    for (;;) {
-      snap = await fetchSnapshot(url, js, prog);
-      if (!snap.info.ok) {
-        const blocked = /403|401|429/.test(snap.info.error || '');
-        throw new Error(blocked
-          ? `Ta strona blokuje serwery GitHuba (${snap.info.error.split(':')[0]}). Taki kanał trzeba ustawić z pobieraniem z telefonu – napisz do Claude'a w czacie.`
-          : `Nie udało się pobrać strony: ${snap.info.error}`);
-      }
-      doc = new DOMParser().parseFromString(snap.html, 'text/html');
-      r = RKAuto.detect(doc, titles);
-      if (r.ok || js) break;
-      js = true;   // tytułów nie ma w HTML – może strona ładuje wpisy JavaScriptem
+    const results = [];
+    for (const [i, b] of blocks.entries()) {
+      const label = blocks.length > 1 ? (i ? `Podstrona ${i + 1}` : 'Strona') : 'Strona';
+      const r = await detectPage(b.url, b.titles, prog, label);
+      b.d.querySelector('.s-stat').innerHTML = `✓ ${r.items.length} wpisów${r.lost.length ? ` · <span class="err-text">brak: ${r.lost.map(esc).join(', ')}</span>` : ''}`;
+      results.push(r);
     }
-    if (!r.ok) throw new Error('Nie znalazłem na tej stronie żadnego z podanych tytułów. Sprawdź adres i czy tytuły są skopiowane dokładnie.');
-    const base = snap.info.final_url || url;
-    const feed = { ...emptyFeed(), url, js, type: 'xpath', item: r.item, fields: r.fields, name: (snap.info.title || '').split(/\s\|\s/)[0].trim().slice(0, 80) };
-    const items = selectAll(doc, feed.item, 'xpath').filter((n) => n.nodeType === 1).map((it) => {
-      const o = {}; FIELDS.forEach(([k]) => (o[k] = fieldValue(it, feed.fields[k], 'xpath', k, base))); return o;
-    }).filter((o) => o.title || o.link);
-    const got = new Set(items.map((o) => RKAuto.norm(o.title)));
-    const lost = titles.filter((t) => ![...got].some((g) => g.includes(RKAuto.norm(t))));
+    const first = results[0];
+    const feed = { ...emptyFeed(), url: first.page.url, js: first.page.js, type: 'xpath', item: first.page.item, fields: first.page.fields,
+      name: (first.info.title || '').split(/\s\|\s/)[0].trim().slice(0, 80) };
+    if (results.length > 1) { feed.pages = results.map((r) => r.page); feed.max_items = Math.min(100, 30 * results.length); }
+    const seen = new Set();
+    const items = results.flatMap((r) => r.items).filter((o) => !seen.has(o.link || o.title) && seen.add(o.link || o.title));
+    const lost = results.flatMap((r) => r.lost);
     const has = (k) => items.some((o) => o[k]);
-    prog.innerHTML = `Gotowe${js ? ' (strona wymagała przeglądarki)' : ''}. Sprawdź listę poniżej i kliknij „Utwórz kanał”.`;
+    const own = results.flatMap((r) => r.info.feeds || []);
+    prog.innerHTML = 'Gotowe. Sprawdź listę poniżej i kliknij „Utwórz kanał”.';
     res.hidden = false;
     res.innerHTML = `
-      <h2>Znalazłem ${items.length} wpisów</h2>
+      <h2>Znalazłem ${items.length} wpisów${results.length > 1 ? ` na ${results.length} stronach` : ''}</h2>
       <p class="small">${['Tytuł', has('link') && 'link', has('date') ? 'data' : null, has('description') && 'opis', has('image') && 'obrazek'].filter(Boolean).join(' · ')}${has('date') ? '' : ' · <span class="muted">strona nie podaje dat – nowy wpis dostanie datę wykrycia</span>'}</p>
       ${lost.length ? `<p class="err-text">Tych tytułów nie ma na liście: ${lost.map(esc).join(', ')}. Jeśli to ważne wpisy, użyj klikania w podglądzie.</p>` : ''}
-      ${snap.info.feeds?.length ? `<p class="small muted">Strona ma też własny RSS (${esc(snap.info.feeds[0].url)}). Jeśli Twój czytnik go nie czyta, ten kanał go zastąpi.</p>` : ''}
+      ${own.length ? `<p class="small muted">Strona ma też własny RSS (${esc(own[0].url)}). Jeśli Twój czytnik go nie czyta, ten kanał go zastąpi.</p>` : ''}
       <div class="preview-items">${items.slice(0, 12).map((o) => `<div class="pi"><b>${esc(o.title || '(bez tytułu)')}</b>
         ${o.date ? `<div class="meta">📅 ${esc(o.date)}</div>` : ''}${o.description ? `<div>${esc(o.description.slice(0, 140))}</div>` : ''}
         <div class="meta">${esc(o.link || '— brak linku —')}</div></div>`).join('')}${items.length > 12 ? `<p class="small muted">…i ${items.length - 12} więcej</p>` : ''}</div>
@@ -479,7 +526,7 @@ async function runSimple() {
       <label>Sprawdzaj</label><select id="s-int">${INTERVALS.map(([v, n]) => `<option value="${v}" ${v === 60 ? 'selected' : ''}>${n}</option>`).join('')}</select>
       <div class="actions" style="margin-top:14px">
         <button class="primary big" id="s-save">Utwórz kanał</button>
-        <button id="s-adv">Popraw w trybie zaawansowanym</button>
+        ${results.length === 1 ? '<button id="s-adv">Popraw w trybie zaawansowanym</button>' : ''}
       </div>
       <p id="w-savemsg" class="small"></p>`;
     document.getElementById('s-save').onclick = () => {
@@ -491,10 +538,8 @@ async function runSimple() {
       W = { feed, edit: false };
       persist(feed);
     };
-    document.getElementById('s-adv').onclick = () => {
-      feed.name = document.getElementById('s-name').value.trim() || feed.name;
-      DRAFT = feed; location.hash = '#/nowy?reczny';
-    };
+    const adv = document.getElementById('s-adv');
+    if (adv) adv.onclick = () => { feed.name = document.getElementById('s-name').value.trim() || feed.name; DRAFT = feed; location.hash = '#/nowy?reczny'; };
   } catch (e) {
     prog.innerHTML = `<span class="err-text">${esc(e.message)}</span>`;
   } finally { btn.disabled = false; }
@@ -529,6 +574,7 @@ function renderWizard() {
       <label class="inline" title="Dla stron, które blokują serwery GitHuba (błąd 403). Wymaga Termuxa na telefonie."><input id="w-phone" type="checkbox" ${f.runner === 'telefon' ? 'checked' : ''}> pobieraj z telefonu</label>
       <button class="primary" id="w-detect">${W.edit ? 'Wczytaj podgląd' : 'Wykryj'}</button>
     </div>
+    ${f.pages ? `<p class="hint small">Ten kanał zbiera wpisy z ${f.pages.length} podstron (${f.pages.map((x) => esc(x.url)).join(', ')}). Tu zmienisz nazwę, filtry i częstotliwość; podstrony najprościej ustawić od nowa w „Nowy kanał”.</p>` : ''}
     <p id="w-progress" class="small muted">Podaj adres strony z listą artykułów (np. blog, aktualności). Pobranie podglądu trwa zwykle 30–60 s, bo robi to serwer GitHuba.</p>
   </div>
   <div class="wizard">
