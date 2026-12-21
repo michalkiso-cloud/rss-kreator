@@ -4,7 +4,6 @@
     <title>RSS Kreator – moje kanały</title>
   </head>
   <body>
-    <outline type="rss" text="JMGJ – kancelaria ZP (wpisy)" title="JMGJ – kancelaria ZP (wpisy)" xmlUrl="/feeds/jmgj-blog.xml" htmlUrl="https://jmgj.pl"/>
-    <outline type="rss" text="Blogi ZP – połączone kanały" title="Blogi ZP – połączone kanały" xmlUrl="/feeds/zp-blogi-filtr.xml" htmlUrl="https://stowarzyszeniepzp.pl/feed/"/>
+    <outline type="rss" text="Portal ZP – Nowości" title="Portal ZP – Nowości" xmlUrl="/feeds/portal-zp-nowosci.xml" htmlUrl="https://www.portalzp.pl/nowosci-6"/>
   </body>
 </opml>

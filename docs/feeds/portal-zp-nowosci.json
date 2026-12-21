@@ -1,0 +1,99 @@
+{
+ "version": "https://jsonfeed.org/version/1.1",
+ "title": "Portal ZP – Nowości",
+ "home_page_url": "https://www.portalzp.pl/nowosci-6",
+ "feed_url": null,
+ "description": "",
+ "items": [
+  {
+   "id": "99aefa277a084f20",
+   "url": "https://www.portalzp.pl/nowosci/remont-zabytku-z-gminnej-ewidencji-czy-zamawiajacy-musi-stosowac-poziomy-zdolnosci-66880.html",
+   "title": "Remont zabytku z gminnej ewidencji – czy zamawiający musi stosować poziomy zdolności?",
+   "content_text": "Od 1 stycznia 2027 r. zamawiający będą co do zasady zobowiązani do stosowania ustandaryzowanych poziomów zdolności wykonawców przy określaniu warunków udziału w postępowaniach na roboty budowlane. Jak jednak postąpić w przypadku remontu budynku wpisanego do rejestru zabytków lub objętego ochroną konserwatorską? Sam fakt objęcia obiektu taką ochroną nie wyłącza automatycznie obowiązku stosowania całego rozporządzenia. Sprawdź na konkretnym przykładzie, kiedy zamawiający może odstąpić od stosowania ustandaryzowanych poziomów zdolności i jak uzasadnić tę decyzję w SWZ.",
+   "date_published": "2026-12-20T23:00:00Z",
+   "_first_seen": "2026-12-21T07:53:09Z",
+   "image": "https://www.portalzp.pl/appFiles/site_9/images/indexDocsListThumbs/2mE98A7dXUJZcw1.jpeg"
+  },
+  {
+   "id": "21258fa8cd82344d",
+   "url": "https://www.portalzp.pl/nowosci/poziomy-zdolnosci-wykonawcow-robot-budowlanych-czy-mozna-pominac-czesc-parametrow-kodu-66879.html",
+   "title": "Poziomy zdolności wykonawców robót budowlanych – czy można pominąć część parametrów kodu?",
+   "content_text": "Od 1 stycznia 2027 r. zamawiający będą stosować ustandaryzowane poziomy zdolności przy określaniu odpowiednich warunków udziału w postępowaniach na roboty budowlane. Czy konstruując kod poziomu zdolności osób skierowanych do realizacji zamówienia, trzeba uwzględnić wszystkie cechy kwalifikacji zawodowych wskazane w rozporządzeniu? Co w sytuacji, gdy zamawiający wymaga posiadania określonych uprawnień budowlanych, ale nie chce stawiać dodatkowych wymagań dotyczących doświadczenia zawodowego? Sprawdź, jak w takim przypadku skonstruować kod poziomu zdolności.",
+   "date_published": "2026-12-17T23:00:00Z",
+   "_first_seen": "2026-12-21T07:53:09Z",
+   "image": "https://www.portalzp.pl/appFiles/site_9/images/indexDocsListThumbs/H9caJEXUW7LvIdZ.jpeg"
+  },
+  {
+   "id": "aab1061298aa0a52",
+   "url": "https://www.portalzp.pl/nowosci/celem-profesjonalnego-wykonawcy-jest-zlozenie-oferty-bez-omylek-66873.html",
+   "title": "Celem profesjonalnego wykonawcy jest złożenie oferty bez omyłek",
+   "content_text": "Poprawa przez zamawiającego popełnionych przez wykonawcę w ofercie błędów jest możliwa, jeżeli nie spowoduje istotnych zmian w treści oferty oraz jeżeli ma na celu doprowadzenie do zgodności oferty z dokumentami zamówienia.",
+   "date_published": "2026-12-14T23:00:00Z",
+   "_first_seen": "2026-12-21T07:53:09Z",
+   "image": "https://www.portalzp.pl/appFiles/site_9/images/indexDocsListThumbs/IDC7gNh2HzUZ9wL.jpeg"
+  },
+  {
+   "id": "48c2cb211f07695d",
+   "url": "https://www.portalzp.pl/nowosci/kiedy-mozna-podwyzszyc-wynagrodzenie-wykonawcy-uzp-wyjasnia-3-podstawy-prawne-zmiany-umowy-66872.html",
+   "title": "Kiedy można podwyższyć wynagrodzenie wykonawcy? UZP wyjaśnia 3 podstawy prawne zmiany umowy",
+   "content_text": "Czy zamawiający może podwyższyć wynagrodzenie wykonawcy, jeżeli umowa nie zawiera odpowiednich klauzul przeglądowych? Czy można dodatkowo podwyższyć wynagrodzenie wykonawcy, jeżeli przewidziane w umowie klauzule waloryzacyjne okazują się niewystarczające? Czy przepisy dotyczące zmian małej wartości pozwalają zwiększyć wynagrodzenie bez zmiany zakresu świadczenia? Urząd Zamówień Publicznych w opinii prawnej dotyczącej stosowania art. 455 ust. 1 pkt 1 i 4 oraz art. 455 ust. 2 ustawy Pzp wyjaśnia, w jakich okolicznościach dopuszczalna jest modyfikacja umowy w sprawie zamówienia publicznego. Szczególną uwagę poświęca zmianom wysokości wynagrodzenia wykonawcy, wzajemnym relacjom między poszczególnymi podstawami prawnymi zmiany umowy oraz ograniczeniom w ich stosowaniu. Sprawdź najważniejsze wnioski płynące ze stanowiska UZP.",
+   "date_published": "2026-12-14T23:00:00Z",
+   "_first_seen": "2026-12-21T07:53:09Z",
+   "image": "https://www.portalzp.pl/appFiles/site_9/images/indexDocsListThumbs/OUgjXvR94idhwy1.jpeg"
+  },
+  {
+   "id": "066118046a2f0bbb",
+   "url": "https://www.portalzp.pl/nowosci/kio-wydaje-orzeczenia-w-postaci-elektronicznej-sprawdz-najwazniejsze-informacje-66870.html",
+   "title": "KIO wydaje orzeczenia w postaci elektronicznej – sprawdź najważniejsze informacje",
+   "content_text": "Krajowa Izba Odwoławcza rozpoczęła wydawanie orzeczeń w postaci elektronicznej – poinformował Urząd Zamówień Publicznych. Zmiany dotyczą sposobu sporządzania, podpisywania i doręczania orzeczeń. Zamawiający i wykonawcy powinni zwrócić szczególną uwagę na nowe zasady doręczania dokumentów oraz ustalania daty, od której biegnie termin na wniesienie skargi do sądu.",
+   "date_published": "2026-12-13T23:00:00Z",
+   "_first_seen": "2026-12-21T07:53:09Z",
+   "image": "https://www.portalzp.pl/appFiles/site_9/images/indexDocsListThumbs/lxqOIyM7046YfnT.jpeg"
+  },
+  {
+   "id": "7c079742757fe20f",
+   "url": "https://www.portalzp.pl/nowosci/kio-2026-orzeczenia-ktore-warto-znac-przed-kolejnym-postepowaniem.-nowe-szkolenie-w-akademii-portalu-zp-66868.html",
+   "title": "KIO 2026 – orzeczenia, które warto znać przed kolejnym postępowaniem. Nowe szkolenie w Akademii Portalu ZP",
+   "content_text": "Sama znajomość przepisów Pzp nie zawsze wystarcza, aby podjąć właściwą decyzję w postępowaniu. To właśnie orzecznictwo Krajowej Izby Odwoławczej często wskazuje, jak interpretować przepisy i stosować je w praktyce. W najnowszym szkoleniu Akademii Portalu ZP omawiamy wybrane, szczególnie istotne orzeczenia KIO z 2026 roku oraz ich praktyczne znaczenie dla zamawiających i wykonawców.",
+   "date_published": "2026-12-10T23:00:00Z",
+   "_first_seen": "2026-12-21T07:53:09Z",
+   "image": "https://www.portalzp.pl/appFiles/site_9/images/indexDocsListThumbs/OWdz5xahXNKP7BA.jpeg"
+  },
+  {
+   "id": "8fc3aa9fb80cc7c4",
+   "url": "https://www.portalzp.pl/nowosci/informacje-wielokrotnie-wykorzystane-na-potrzeby-postepowan-nie-zawsze-stanowia-tajemnice-przedsiebiorstwa-66867.html",
+   "title": "Informacje wielokrotnie wykorzystane na potrzeby postępowań nie zawsze stanowią tajemnicę przedsiębiorstwa",
+   "content_text": "Informacje mające charakter wielorazowy, które nie zostały opracowane wyłącznie na potrzeby jednego postępowania, lecz należą do opracowanego zbioru informacji o świadczonych przez wykonawcę usługach nie uzasadniają zastrzeżenia jako tajemnica przedsiębiorstwa.",
+   "date_published": "2026-12-10T23:00:00Z",
+   "_first_seen": "2026-12-21T07:53:09Z",
+   "image": "https://www.portalzp.pl/appFiles/site_9/images/indexDocsListThumbs/XcBO3qaVCHeoJ4s.jpeg"
+  },
+  {
+   "id": "56e5265a2209cc47",
+   "url": "https://www.portalzp.pl/nowosci/najczestsze-pytania-z-poradni-portalu-zp-w-2026-roku-zapraszamy-na-bezplatny-webinar-66866.html",
+   "title": "Najczęstsze pytania z Poradni Portalu ZP w 2026 roku – zapraszamy na bezpłatny webinar!",
+   "content_text": "Jakie problemy sprawiały zamawiającym i wykonawcom najwięcej trudności w 2026 roku? O co najczęściej pytali naszych ekspertów? Jak stosować przepisy Pzp w sytuacjach, w których sama znajomość ustawy nie wystarcza? Na zakończenie roku przygotowaliśmy specjalny webinar, podczas którego omówimy rzeczywiste, powtarzające się problemy zgłaszane przez użytkowników Poradni Portalu ZP.",
+   "date_published": "2026-12-09T23:00:00Z",
+   "_first_seen": "2026-12-21T07:53:09Z",
+   "image": "https://www.portalzp.pl/appFiles/site_9/images/indexDocsListThumbs/CYOaAcQJ5brfoR4.jpeg"
+  },
+  {
+   "id": "2c2fb948b8c94562",
+   "url": "https://www.portalzp.pl/nowosci/przewleklosc-w-przygotowaniu-postepowania-o-zamowienie-publiczne-ma-swoje-konsekwencje-w-praktyce-66859.html",
+   "title": "Przewlekłość w przygotowaniu postępowania o zamówienie publiczne ma swoje konsekwencje w praktyce",
+   "content_text": "Opóźnienia w realizacji przedsięwzięcia wynikły z działań zamawiającego przed wszczęciem postępowania, spowodowanych brakiem wyobraźni co do następczych negatywnych efektów zwłoki przy uruchomieniu procedury przetargowej, które zamawiający jako podmiot profesjonalny, powinien był przewidzieć.",
+   "date_published": "2026-12-06T23:00:00Z",
+   "_first_seen": "2026-12-21T07:53:09Z",
+   "image": "https://www.portalzp.pl/appFiles/site_9/images/indexDocsListThumbs/HF6sxDw04huv5a2.jpeg"
+  },
+  {
+   "id": "9f5afe99d66c11fd",
+   "url": "https://www.portalzp.pl/nowosci/uplywajacy-termin-wykorzystania-dofinansowania-unijnego-moze-nie-stanowic-dostatecznej-podstawy-do-uchylenia-zakazu-zawarcia-umowy-66856.html",
+   "title": "Upływający termin wykorzystania dofinansowania unijnego może nie stanowić dostatecznej podstawy do uchylenia zakazu zawarcia umowy",
+   "content_text": "Ryzyko utraty dofinansowania unijnego, jako podstawa wniosku o uchylenie zakazu zawarcia umowy przed rozpoznaniem odwołania, musi być należycie udokumentowane.",
+   "date_published": "2026-12-02T23:00:00Z",
+   "_first_seen": "2026-12-21T07:53:09Z",
+   "image": "https://www.portalzp.pl/appFiles/site_9/images/indexDocsListThumbs/c7VM59ma4NfkBtF.jpeg"
+  }
+ ]
+}
