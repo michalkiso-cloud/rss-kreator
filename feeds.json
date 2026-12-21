@@ -223,6 +223,33 @@
       "max_items": 30,
       "interval_min": 720,
       "enabled": true
+    },
+    {
+      "id": "publikacje-naukowe-dzp-zdobywaj-wiedze-z",
+      "name": "Publikacje naukowe DZP - zdobywaj wiedzę z zaufanych źródeł! - DZP",
+      "url": "https://www.dzp.pl/publikacje/publikacje-naukowe",
+      "js": false,
+      "type": "css",
+      "item": "article.article-item.border-b.border-b-black",
+      "fields": {
+        "link": {
+          "sel": "a",
+          "attr": "href"
+        },
+        "title": {
+          "sel": "a",
+          "attr": ""
+        },
+        "description": {
+          "sel": "p",
+          "attr": ""
+        }
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 720,
+      "enabled": true
     }
   ]
 }
