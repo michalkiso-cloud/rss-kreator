@@ -2,7 +2,7 @@
  "version": "https://jsonfeed.org/version/1.1",
  "title": "wPrzetargach.pl – artykuły",
  "home_page_url": "https://www.wprzetargach.pl/kategorie",
- "feed_url": null,
+ "feed_url": "https://michalkiso-cloud.github.io/rss-kreator/feeds/wprzetargach.json",
  "description": "",
  "items": [
   {
