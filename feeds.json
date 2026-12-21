@@ -436,6 +436,33 @@
       "max_items": 30,
       "interval_min": 60,
       "enabled": true
+    },
+    {
+      "id": "serwis-zamowienia-publiczne-informacje-s",
+      "name": "Serwis Zamówienia publiczne - informacje: samorządy, administracja, regiony - st",
+      "url": "https://www.portalsamorzadowy.pl/finanse/podserwis/serwis-zamowienia-publiczne,659,14.html",
+      "js": false,
+      "type": "xpath",
+      "item": "//h3/parent::*/parent::*/parent::*/parent::div[contains(concat(' ',normalize-space(@class),' '),' grid-item ')]",
+      "fields": {
+        "title": {
+          "sel": "descendant-or-self::h3",
+          "attr": ""
+        },
+        "link": {
+          "sel": "descendant-or-self::h3/ancestor-or-self::a[@href][1]/@href",
+          "attr": ""
+        },
+        "image": {
+          "sel": "descendant::img[@src][1]/@src",
+          "attr": ""
+        }
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 720,
+      "enabled": true
     }
   ]
 }
