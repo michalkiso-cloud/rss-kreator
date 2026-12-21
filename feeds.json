@@ -4,33 +4,6 @@
   },
   "feeds": [
     {
-      "id": "portalzp",
-      "name": "Portal ZP – top tematy",
-      "url": "https://www.portalzp.pl",
-      "js": false,
-      "type": "css",
-      "item": "div[class^='nf-'][class$='-top-news']",
-      "fields": {
-        "title": {
-          "sel": "h4",
-          "attr": ""
-        },
-        "link": {
-          "sel": "a",
-          "attr": "href"
-        },
-        "date": {
-          "sel": "span.nf-date",
-          "attr": ""
-        }
-      },
-      "include": [],
-      "exclude": [],
-      "max_items": 30,
-      "interval_min": 120,
-      "enabled": true
-    },
-    {
       "id": "jmgj-blog",
       "name": "JMGJ – kancelaria ZP (wpisy)",
       "url": "https://jmgj.pl",
