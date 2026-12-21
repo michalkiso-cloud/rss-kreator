@@ -1,0 +1,129 @@
+{
+ "version": "https://jsonfeed.org/version/1.1",
+ "title": "Blog o PZP",
+ "home_page_url": "https://blogopzp.pl/blog",
+ "feed_url": null,
+ "description": "",
+ "items": [
+  {
+   "id": "43310027f1ec9ce0",
+   "url": "https://blogopzp.pl/cgblog/co-w-sytuacji-gdy-problem-jednego-wykonawcy-dotyczy-nie-kodow-zrodlowych-lecz-zamknietego-rozwiazania-techcznego",
+   "title": "Co w sytuacji, gdy problem jednego wykonawcy dotyczy nie kodów źródłowych, lecz zamkniętego rozwiązania technicznego?",
+   "content_text": "",
+   "date_published": "2026-12-07T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  },
+  {
+   "id": "d66cdc05cdf17d02",
+   "url": "https://blogopzp.pl/cgblog/co-zrobic-gdy-zamawiajacy-kodow-zrodlowych-nie-ma-analiza-orzecznictwa-krajowej-izby-odwolawczej",
+   "title": "Co zrobić gdy zamawiający kodów źródłowych nie ma – analiza orzecznictwa Krajowej Izby Odwoławczej",
+   "content_text": "",
+   "date_published": "2026-11-22T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  },
+  {
+   "id": "5dd31182cd16a38d",
+   "url": "https://blogopzp.pl/cgblog/rownowaznosc-w-OPZ-checklista-dla-zamawiajacego-na-podstawie-rekomendacji-UZP",
+   "title": "Równoważność w OPZ – checklista dla zamawiającego na podstawie rekomendacji UZP",
+   "content_text": "",
+   "date_published": "2026-11-01T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  },
+  {
+   "id": "9c62bd60b39fea24",
+   "url": "https://blogopzp.pl/cgblog/termin-rozpoczecia-realizacji-zamowienia-gdzie-konczy-sie-potrzeba-zamawiajacego-a-zaczyna-ograniczenie-konkurencji",
+   "title": "Termin rozpoczęcia realizacji zamówienia – gdzie kończy się potrzeba zamawiającego, a zaczyna ograniczenie konkurencji?",
+   "content_text": "",
+   "date_published": "2026-10-12T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  },
+  {
+   "id": "31bb85a17552b0c9",
+   "url": "https://blogopzp.pl/cgblog/kiedy-dopuszczenie-produktow-rownowaznych-jest-tylko-pozorne",
+   "title": "Kiedy dopuszczenie produktów równoważnych jest tylko pozorne?",
+   "content_text": "",
+   "date_published": "2026-09-27T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  },
+  {
+   "id": "5d4496de9d8f2b59",
+   "url": "https://blogopzp.pl/cgblog/czym-jest-vendo-lock-in-i-dlaczego-jest-problemem-w-zamowieniach-publicznych",
+   "title": "Czym jest vendor lock – in i dlaczego jest problemem w zamówieniach publicznych?",
+   "content_text": "",
+   "date_published": "2026-09-20T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  },
+  {
+   "id": "c6a3625937fcb403",
+   "url": "https://blogopzp.pl/cgblog/przeniesienie-autorskich-praw-majatkowych-do-oprogramowania-nie-oznacza-automatycznie-przekazania-kodow-zrodlowych",
+   "title": "Przeniesienie autorskich praw majątkowych do oprogramowania nie oznacza automatycznie przekazania kodów źródłowych",
+   "content_text": "",
+   "date_published": "2026-09-14T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  },
+  {
+   "id": "97e903ad45678cb3",
+   "url": "https://blogopzp.pl/cgblog/czy-zamawiajacy-moze-przerzucic-na-wykonawce-cala-odpowiedzialnosc-za-integracje-systemu-z-istniejaca-insfrastruktura",
+   "title": "Czy zamawiający może przerzucić na wykonawcę całą odpowiedzialność za integrację systemu z istniejącą infrastrukturą?",
+   "content_text": "",
+   "date_published": "2026-09-05T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  },
+  {
+   "id": "7552175443c85fe2",
+   "url": "https://blogopzp.pl/cgblog/blad-zamawiajacego-w-opisie-przedmiotu-zamowienia-czy-wykonawca-musi-ponosic-jego-skutki",
+   "title": "Błąd zamawiającego w opisie przedmiotu zamówienia – czy wykonawca musi ponosić jego skutki?",
+   "content_text": "",
+   "date_published": "2026-08-10T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  },
+  {
+   "id": "ac475c0b7765ac2a",
+   "url": "https://blogopzp.pl/cgblog/czy-zamawiajacy-moze-ograniczyc-sprzet-IT-do-producentow-wskazanych-w-raporcie-firmy-Gartner",
+   "title": "Czy zamawiający może ograniczyć sprzęt IT do producentów wskazanych w raporcie firmy Gartner?",
+   "content_text": "",
+   "date_published": "2026-07-30T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  },
+  {
+   "id": "8003e3ec036154ea",
+   "url": "https://blogopzp.pl/cgblog/jak-interpretowac-tresc-oferty-3-zasady-wynikajace-z-orzecznictwa-KIO",
+   "title": "Jak interpretować treść oferty? 3 zasady wynikające z orzecznictwa KIO",
+   "content_text": "",
+   "date_published": "2026-07-19T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  },
+  {
+   "id": "e813f49b827df60d",
+   "url": "https://blogopzp.pl/blog/czy-zamawiajacy-moze-wymagac-rozwiazan-zwiekszajacych-koszt-oferty",
+   "title": "Czy zamawiający może wymagać rozwiązań zwiększających koszt oferty?",
+   "content_text": "",
+   "date_published": "2026-07-12T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  },
+  {
+   "id": "a0ac0ef8cf700847",
+   "url": "https://blogopzp.pl/blog/Bledny-numer-katalogowy-w-ofercie-czy-zamawiajacy-moze-go-poprawic",
+   "title": "Błędny numer katalogowy w ofercie – czy zamawiający może go poprawić?",
+   "content_text": "",
+   "date_published": "2026-07-05T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  },
+  {
+   "id": "641e9c28f167ca8b",
+   "url": "https://blogopzp.pl/blog/czy-wykonawca-moze-wykazac-zgodnosc-oferty-z-SWZ-oferujac-dodatkowe-moduly-lub-funkcjonalnosci",
+   "title": "Czy wykonawca może wykazać zgodność oferty z SWZ, oferując dodatkowe moduły lub funkcjonalności?",
+   "content_text": "",
+   "date_published": "2026-06-28T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  },
+  {
+   "id": "3b1f121e4fdc7d05",
+   "url": "https://blogopzp.pl/blog/czy-zamawiajacy-moze-zawezic-konkurencje-w-zamowieniu-it-powolujac-sie-na-cyberbezpieczenstwo",
+   "title": "Czy zamawiający może zawęzić konkurencję w zamówieniu IT, powołując się na cyberbezpieczeństwo?",
+   "content_text": "",
+   "date_published": "2026-05-27T00:00:00Z",
+   "_first_seen": "2026-12-21T11:52:55Z"
+  }
+ ]
+}

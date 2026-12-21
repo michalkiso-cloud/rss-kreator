@@ -19,5 +19,6 @@
     <outline type="rss" text="Blog Przetargi - Blog o prawie zamówień publicznych" title="Blog Przetargi - Blog o prawie zamówień publicznych" xmlUrl="/feeds/blog-przetargi-blog-o-prawie-zamowien-pu.xml" htmlUrl="https://www.blogprzetargi.pl/"/>
     <outline type="rss" text="Ziemski Biznes – Zamówienia publiczne" title="Ziemski Biznes – Zamówienia publiczne" xmlUrl="/feeds/ziemski-biznes-zp.xml" htmlUrl="https://ziemskibiznes.pl/category/zamowienia-publiczne/"/>
     <outline type="rss" text="Publikacje - Sebastian Pietrzyk, Adwokat, ekspert PZP" title="Publikacje - Sebastian Pietrzyk, Adwokat, ekspert PZP" xmlUrl="/feeds/publikacje-sebastian-pietrzyk-adwokat-ek.xml" htmlUrl="https://sebastianpietrzyk.pl/publikacje-pzp/"/>
+    <outline type="rss" text="Blog o PZP" title="Blog o PZP" xmlUrl="/feeds/blog-o-pzp.xml" htmlUrl="https://blogopzp.pl/blog"/>
   </body>
 </opml>
