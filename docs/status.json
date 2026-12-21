@@ -89,13 +89,13 @@
    "error": "",
    "found": 18,
    "after_filters": 18,
-   "new": 18,
+   "new": 0,
    "items": 18,
    "last_new": "2026-12-21T10:42:03Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-21T10:42:03Z",
-   "duration_s": 0.8
+   "last_run": "2026-12-21T10:43:06Z",
+   "duration_s": 0.7
   }
  },
- "updated": "2026-12-21T10:42:04Z"
+ "updated": "2026-12-21T10:43:07Z"
 }
