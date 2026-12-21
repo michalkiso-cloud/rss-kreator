@@ -200,6 +200,29 @@
       "max_items": 30,
       "interval_min": 60,
       "enabled": true
+    },
+    {
+      "id": "blog-prawniczy-porady-i-aktualnosci-praw",
+      "name": "Blog prawniczy – porady i aktualności prawne - Votum Legal Halaś, Konieczny i Wspólnicy",
+      "url": "https://halasiwspolnicy.pl/blog/",
+      "js": false,
+      "type": "css",
+      "item": "h2.elementor-heading-title.elementor-size-default",
+      "fields": {
+        "link": {
+          "sel": "a",
+          "attr": "href"
+        },
+        "title": {
+          "sel": "a",
+          "attr": ""
+        }
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 720,
+      "enabled": true
     }
   ]
 }
