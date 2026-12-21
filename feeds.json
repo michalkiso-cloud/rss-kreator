@@ -312,6 +312,37 @@
       "max_items": 30,
       "interval_min": 60,
       "enabled": true
+    },
+    {
+      "id": "blog-przetargi-blog-o-prawie-zamowien-pu",
+      "name": "Blog Przetargi - Blog o prawie zamówień publicznych",
+      "url": "https://www.blogprzetargi.pl/",
+      "js": false,
+      "type": "css",
+      "item": "article.col-sm-12",
+      "fields": {
+        "title": {
+          "sel": "h2",
+          "attr": ""
+        },
+        "link": {
+          "sel": "h2 a",
+          "attr": "href"
+        },
+        "description": {
+          "sel": "p",
+          "attr": ""
+        },
+        "image": {
+          "sel": "img.img-responsive",
+          "attr": "src"
+        }
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 720,
+      "enabled": true
     }
   ]
 }
