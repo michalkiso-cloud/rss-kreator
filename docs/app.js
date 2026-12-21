@@ -113,6 +113,7 @@ async function route() {
   if (!S.token && h !== 'ustawienia') { location.hash = '#/ustawienia'; return; }
   try {
     if (h === 'ustawienia') return viewSettings();
+    if (h === 'telefon') return viewPhone();
     if (!S.cfg) await loadConfig();
     if (h === 'nowy') return viewWizard(null);
     if (h.startsWith('edytuj/')) return viewWizard(decodeURIComponent(h.slice(7)));
@@ -170,6 +171,77 @@ function viewSettings() {
   };
   const lo = document.getElementById('s-logout');
   if (lo) lo.onclick = () => { localStorage.removeItem('rk_token'); S.token = ''; viewSettings(); };
+}
+
+/* ------------------------------------------------------------ telefon (Termux) */
+const INSTALL_CMD = 'curl -fsSLo instaluj.sh https://raw.githubusercontent.com/michalkiso-cloud/rss-kreator/main/telefon/instaluj.sh && bash instaluj.sh';
+const CMDS = {
+  install: INSTALL_CMD,
+  run: 'bash ~/rss-kreator/telefon/odswiez.sh --pokaz',
+  log: 'tail -n 40 ~/rss-kreator-log.txt',
+  jobs: 'termux-job-scheduler --pending',
+  cancel: 'termux-job-scheduler --cancel --job-id 4242',
+};
+const cmdBox = (k) => `<div class="actions" style="margin:6px 0 10px"><code class="feedurl" style="flex:1;padding:8px 10px">${esc(CMDS[k])}</code><button data-cmd="${k}">📋 Kopiuj</button></div>`;
+
+async function viewPhone() {
+  try { if (!S.cfg) await loadConfig(); await loadStatus(); } catch { /* bez tokenu też pokaż instrukcję */ }
+  const phoneFeeds = (S.cfg?.feeds || []).filter((f) => f.runner === 'telefon');
+  const st = S.status?.feeds || {};
+  const last = S.status?.phoneUpdated;
+  const stale = !last || (Date.now() - new Date(last).getTime()) > 3 * 3600 * 1000;
+  $app.innerHTML = `
+  <div class="card" style="max-width:900px">
+    <h1>📱 Telefon (Termux)</h1>
+    <p class="muted">Niektóre strony (np. wprzetargach.pl) blokują serwery GitHuba. Takie kanały pobiera Twój telefon z domowego łącza,
+      raz na godzinę, i wysyła gotowy kanał do repozytorium. Do kanału trafia tylko tytuł, link i data.</p>
+    <div class="${stale ? 'hint' : 'card'}" style="margin:12px 0">
+      <b>Stan:</b> ostatnie odświeżenie z telefonu: <b>${ago(last)}</b>
+      ${stale ? '<br><span class="err-text">Telefon nie odświeżał kanałów od ponad 3 godzin (albo jeszcze nigdy). Sprawdź punkt „Coś nie działa” poniżej.</span>' : ''}
+      ${phoneFeeds.length ? `<ul class="small" style="margin:8px 0 0">${phoneFeeds.map((f) => `<li>${esc(f.name || f.id)} — ${st[f.id]?.state === 'ok' ? '<span class="badge ok">działa</span>' : st[f.id]?.state === 'błąd' ? `<span class="badge err">błąd</span> <span class="err-text">${esc(st[f.id].error)}</span>` : '<span class="badge off">czeka</span>'} <span class="muted">(${ago(st[f.id]?.last_run)})</span></li>`).join('')}</ul>`
+    : '<p class="small muted">Nie masz jeszcze kanałów „z telefonu”. Zaznacz „pobieraj z telefonu” przy tworzeniu kanału.</p>'}
+    </div>
+
+    <h2>Instalacja na nowym telefonie</h2>
+    <ol>
+      <li>Zainstaluj z <a href="https://f-droid.org/packages/com.termux/" target="_blank" rel="noopener">F-Droid</a> dwie aplikacje:
+        <b>Termux</b> i <a href="https://f-droid.org/packages/com.termux.api/" target="_blank" rel="noopener"><b>Termux:API</b></a>.
+        (Wersje z Google Play są przestarzałe – nie używaj ich.)</li>
+      <li>Zrób token dla telefonu:
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a>
+        → nazwa <i>RSS Kreator – telefon</i> → <i>Only select repositories</i>: <code>rss-kreator</code>
+        → <i>Add permissions</i>: <b>Contents – Read and write</b> → <i>Generate token</i> → skopiuj.
+        Możesz też użyć tego samego tokenu co na tej stronie.</li>
+      <li>Otwórz Termux, wklej to polecenie i naciśnij Enter:${cmdBox('install')}
+        Instalacja trwa kilka minut. Gdy poprosi o token – wklej go (znaków nie widać, to normalne) i Enter.</li>
+      <li>Wyłącz oszczędzanie baterii: <i>Ustawienia Androida → Aplikacje → Termux</i> (i <i>Termux:API</i>) → <i>Bateria</i> → <b>Bez ograniczeń</b>.
+        Bez tego Android usypia Termuxa i kanały przestają się odświeżać.</li>
+      <li>Gotowe. Na końcu instalacja sama odświeży kanały – „Stan” na tej stronie pokaże „przed chwilą”.</li>
+    </ol>
+
+    <h2>Gdy zmieniasz telefon</h2>
+    <ol>
+      <li>Na nowym telefonie zrób kroki 1–4 z instalacji powyżej.</li>
+      <li>Na starym telefonie (jeśli jeszcze go masz) wyłącz odświeżanie:${cmdBox('cancel')}
+        albo po prostu odinstaluj Termux.</li>
+      <li>Jeśli stary telefon miał osobny token – usuń go w
+        <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a>
+        (przycisk <i>Delete</i>). Tak samo gdy telefon zgubisz.</li>
+    </ol>
+    <p class="small muted">Dwa telefony naraz nie zepsują kanałów, ale niepotrzebnie pobierają stronę dwa razy.</p>
+
+    <h2>Coś nie działa</h2>
+    <ul>
+      <li>Odśwież ręcznie i zobacz, co się dzieje:${cmdBox('run')}</li>
+      <li>Ostatnie wpisy z dziennika:${cmdBox('log')}</li>
+      <li>Czy zadanie co godzinę jest zaplanowane (powinno być widać <i>4242</i>):${cmdBox('jobs')}
+        Jeśli nie ma – uruchom ponownie polecenie instalacyjne (nic nie zepsuje, zapyta tylko znowu o token).</li>
+      <li>Błąd przy wysyłaniu (<i>Authentication failed</i>, 403) = token wygasł albo został usunięty. Zrób nowy i uruchom instalację ponownie.</li>
+    </ul>
+  </div>`;
+  $app.querySelectorAll('[data-cmd]').forEach((b) => (b.onclick = async () => {
+    await navigator.clipboard.writeText(CMDS[b.dataset.cmd]); toast('Skopiowano polecenie');
+  }));
 }
 
 /* ------------------------------------------------------------ lista kanałów */
