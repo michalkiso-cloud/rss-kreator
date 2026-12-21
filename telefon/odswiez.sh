@@ -1,10 +1,22 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # Odświeża kanały oznaczone w kreatorze jako „pobieraj z telefonu” i wypycha je na GitHuba.
+# Całość w { } – bash wczytuje skrypt w całości, więc aktualizacja pliku przez git w trakcie nie szkodzi.
+{
 DIR="$HOME/rss-kreator"
 LOG="$HOME/rss-kreator-log.txt"
+LOCK="$HOME/.rss-kreator.lock"
 if [ "$1" != "--pokaz" ]; then
   exec >>"$LOG" 2>&1
 fi
+# tylko jedno uruchomienie naraz (np. ręczne + automatyczne)
+if ! mkdir "$LOCK" 2>/dev/null; then
+  if [ -n "$(find "$LOCK" -mmin +20 2>/dev/null)" ]; then
+    rm -rf "$LOCK"; mkdir "$LOCK"
+  else
+    echo "== $(date '+%Y-%m-%d %H:%M:%S') już trwa inne odświeżanie – pomijam"; exit 0
+  fi
+fi
+trap 'rm -rf "$LOCK"' EXIT
 echo "== $(date '+%Y-%m-%d %H:%M:%S')"
 cd "$DIR" || exit 1
 for i in 1 2 3; do
@@ -20,3 +32,4 @@ done
 # dziennik nie rośnie w nieskończoność
 [ -f "$LOG" ] && tail -n 400 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"
 exit 0
+}
