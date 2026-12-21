@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>RSS Kreator – moje kanały</title>
+  </head>
+  <body>
+    <outline type="rss" text="Portal ZP – top tematy" title="Portal ZP – top tematy" xmlUrl="https://michalkiso-cloud.github.io/rss-kreator/feeds/portalzp.xml" htmlUrl="https://www.portalzp.pl"/>
+    <outline type="rss" text="JMGJ – kancelaria ZP (wpisy)" title="JMGJ – kancelaria ZP (wpisy)" xmlUrl="https://michalkiso-cloud.github.io/rss-kreator/feeds/jmgj-blog.xml" htmlUrl="https://jmgj.pl"/>
+    <outline type="rss" text="Blogi ZP – połączone kanały" title="Blogi ZP – połączone kanały" xmlUrl="https://michalkiso-cloud.github.io/rss-kreator/feeds/zp-blogi-filtr.xml" htmlUrl="https://stowarzyszeniepzp.pl/feed/"/>
+  </body>
+</opml>
