@@ -37,6 +37,41 @@
       "max_items": 30,
       "interval_min": 60,
       "enabled": true
+    },
+    {
+      "id": "blog-przetargi-publiczne",
+      "name": "Blog - Przetargi Publiczne",
+      "url": "https://szkolenia.przetargipubliczne.pl/blog/",
+      "js": false,
+      "type": "css",
+      "item": "div.item",
+      "fields": {
+        "link": {
+          "sel": "a",
+          "attr": "href"
+        },
+        "title": {
+          "sel": "span.title",
+          "attr": ""
+        },
+        "date": {
+          "sel": "p.date",
+          "attr": ""
+        },
+        "description": {
+          "sel": "div.content > div.in > p",
+          "attr": ""
+        },
+        "image": {
+          "sel": "img.attachment-medium.size-medium.wp-post-image",
+          "attr": "src"
+        }
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 60,
+      "enabled": true
     }
   ]
 }
