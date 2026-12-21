@@ -83,7 +83,19 @@
    "errors_in_row": 0,
    "last_run": "2026-12-21T10:25:03Z",
    "duration_s": 0.8
+  },
+  "publikacje-naukowe-dzp-zdobywaj-wiedze-z": {
+   "state": "ok",
+   "error": "",
+   "found": 18,
+   "after_filters": 18,
+   "new": 18,
+   "items": 18,
+   "last_new": "2026-12-21T10:42:03Z",
+   "errors_in_row": 0,
+   "last_run": "2026-12-21T10:42:03Z",
+   "duration_s": 0.8
   }
  },
- "updated": "2026-12-21T10:25:04Z"
+ "updated": "2026-12-21T10:42:04Z"
 }
