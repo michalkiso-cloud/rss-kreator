@@ -19,7 +19,7 @@ echo "== 2/5 Biblioteki Pythona"
 pip install --upgrade requests cssselect feedparser
 
 echo "== 3/5 Token GitHub"
-echo "Wklej token (github_pat_…) z uprawnieniem Contents: Read and write dla $REPO."
+echo "Wklej token (github_pat_…) z uprawnieniami Contents: Read and write oraz Actions: Read and write dla $REPO."
 echo "Znaki nie będą widoczne podczas wklejania – to normalne. Potem Enter."
 read -rs TOKEN
 echo

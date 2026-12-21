@@ -31,6 +31,21 @@ for i in 1 2 3; do
   echo "Push odrzucony (ktoś zapisał w międzyczasie) – ponawiam"
   sleep $((i * 10))
 done
+# zapas za zegar GitHuba: poproś GitHuba o zwykłe odświeżenie kanałów (każdy kanał i tak pilnuje swojej częstotliwości).
+# Wymaga w tokenie telefonu uprawnienia „Actions: Read and write”; bez niego GitHub odpowie 403 i nic się nie stanie.
+TOKEN=$(git -C "$DIR" remote get-url origin | sed -n 's#https://[^:]*:\([^@]*\)@.*#\1#p')
+REPO=$(git -C "$DIR" remote get-url origin | sed -n 's#.*github.com/\([^/]*/[^/.]*\).*#\1#p')
+if [ -n "$TOKEN" ] && [ -n "$REPO" ]; then
+  CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+    -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+    "https://api.github.com/repos/$REPO/actions/workflows/feeds.yml/dispatches" \
+    -d '{"ref":"main","inputs":{"only":"","force":"false"}}')
+  case "$CODE" in
+    204) echo "GitHub: uruchomiono odświeżanie kanałów" ;;
+    403) echo "GitHub: token telefonu nie ma uprawnienia Actions (Read and write) – pomijam" ;;
+    *)   echo "GitHub: odpowiedź $CODE przy uruchamianiu odświeżania" ;;
+  esac
+fi
 # dziennik nie rośnie w nieskończoność
 [ -f "$LOG" ] && tail -n 400 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"
 exit 0
