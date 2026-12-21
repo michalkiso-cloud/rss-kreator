@@ -378,6 +378,37 @@
       "max_items": 30,
       "interval_min": 60,
       "enabled": true
+    },
+    {
+      "id": "publikacje-sebastian-pietrzyk-adwokat-ek",
+      "name": "Publikacje - Sebastian Pietrzyk, Adwokat, ekspert PZP",
+      "url": "https://sebastianpietrzyk.pl/publikacje-pzp/",
+      "js": false,
+      "type": "css",
+      "item": "div.item",
+      "fields": {
+        "title": {
+          "sel": "h2.item-title",
+          "attr": ""
+        },
+        "link": {
+          "sel": "div.item-content a",
+          "attr": "href"
+        },
+        "description": {
+          "sel": "p",
+          "attr": ""
+        },
+        "image": {
+          "sel": "img.d-lg-none.item-image",
+          "attr": "src"
+        }
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 720,
+      "enabled": true
     }
   ]
 }
