@@ -71,7 +71,19 @@
    "errors_in_row": 0,
    "last_run": "2026-12-21T10:17:37Z",
    "duration_s": 2.1
+  },
+  "blog-prawniczy-porady-i-aktualnosci-praw": {
+   "state": "ok",
+   "error": "",
+   "found": 12,
+   "after_filters": 12,
+   "new": 12,
+   "items": 12,
+   "last_new": "2026-12-21T10:24:43Z",
+   "errors_in_row": 0,
+   "last_run": "2026-12-21T10:24:43Z",
+   "duration_s": 0.8
   }
  },
- "updated": "2026-12-21T10:17:38Z"
+ "updated": "2026-12-21T10:24:44Z"
 }
