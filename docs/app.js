@@ -257,10 +257,10 @@ async function pollStatus() {
 }
 
 /* ------------------------------------------------------------ silnik wyboru (taki sam jak w Pythonie) */
-const DYNAMIC_CLASS = /\d{3,}|^(active|current|first|last|odd|even|clearfix|hover|selected)$|[A-Za-z]+-[a-f0-9]{5,}$|^rk-/;
+const DYNAMIC_CLASS = /\d{3,}|^(active|current|first|last|odd|even|clearfix|hover|selected)$|[A-Za-z]+-[a-f0-9]{5,}$|^(category|tag|post|format|status|author|elementor-repeater-item)-|^rk-/;
+const goodClasses = (el) => [...el.classList].filter((c) => !DYNAMIC_CLASS.test(c) && /^[A-Za-z_-][\w-]*$/.test(c)).sort();
 function sig(el) {
-  const cls = [...el.classList].filter((c) => !DYNAMIC_CLASS.test(c) && /^[A-Za-z_-][\w-]*$/.test(c)).sort().slice(0, 3);
-  return el.tagName.toLowerCase() + cls.map((c) => '.' + c).join('');
+  return el.tagName.toLowerCase() + goodClasses(el).slice(0, 3).map((c) => '.' + c).join('');
 }
 function selectAll(ctx, sel, type) {
   if (!sel) return [ctx];
@@ -536,12 +536,19 @@ function hasLink(el) { return el.matches('a[href]') || !!el.querySelector('a[hre
 function itemCandidates(el) {
   const out = [];
   for (let cur = el; cur && cur.tagName && !['BODY', 'HTML'].includes(cur.tagName); cur = cur.parentElement) {
-    const s = sig(cur);
-    let m; try { m = [...W.doc.querySelectorAll(s)].filter(hasLink); } catch { continue; }
-    if (m.length < 2 || m.length > 300 || !hasLink(cur)) continue;
-    if (m.some((a) => m.some((b) => a !== b && a.contains(b)))) continue;
-    if (out.length && out[out.length - 1].sel === s) continue;
-    out.push({ sel: s, count: m.length });
+    if (!hasLink(cur)) continue;
+    const tag = cur.tagName.toLowerCase();
+    // pełny podpis i warianty z jedną klasą; wybierz ten, który łapie najwięcej podobnych bloków
+    const variants = [...new Set([sig(cur), ...goodClasses(cur).map((c) => `${tag}.${c}`)])];
+    let best = null;
+    for (const s of variants) {
+      let m; try { m = [...W.doc.querySelectorAll(s)].filter(hasLink); } catch { continue; }
+      if (m.length < 2 || m.length > 300) continue;
+      if (m.some((a) => m.some((b) => a !== b && a.contains(b)))) continue;
+      if (!best || m.length > best.count) best = { sel: s, count: m.length };
+    }
+    if (!best || (out.length && out[out.length - 1].sel === best.sel)) continue;
+    out.push(best);
   }
   return out;
 }

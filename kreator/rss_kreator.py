@@ -31,8 +31,8 @@ DOCS = ROOT / "docs"
 FEEDS_DIR = DOCS / "feeds"
 STATUS = DOCS / "status.json"
 
-UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
-      "Chrome/131.0 Safari/537.36 RSS-Kreator/1.0")
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/131.0.0.0 Safari/537.36 RSS-Kreator/1.0 (prywatny czytnik RSS)")
 TIMEOUT = 30
 MAX_KEEP = 100          # ile wpisów trzymać w kanale (stare + nowe)
 FIELDS = ("title", "link", "date", "description", "image")
@@ -58,7 +58,11 @@ def parse_iso(s: str | None) -> dt.datetime | None:
 # ---------------------------------------------------------------- pobieranie
 
 _session = requests.Session()
-_session.headers.update({"User-Agent": UA, "Accept-Language": "pl,en;q=0.8"})
+_session.headers.update({
+    "User-Agent": UA,
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/rss+xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "pl-PL,pl;q=0.9,en;q=0.7",
+})
 
 
 def fetch(url: str, js: bool = False) -> tuple[bytes, str]:
@@ -450,60 +454,92 @@ def sanitize(doc, base: str) -> str:
     return lhtml.tostring(doc, encoding="unicode", doctype="<!DOCTYPE html>")
 
 
-DYNAMIC_CLASS = re.compile(r"\d{3,}|^(active|current|first|last|odd|even|clearfix|hover|selected)$|[A-Za-z]+-[a-f0-9]{5,}$")
+DYNAMIC_CLASS = re.compile(r"\d{3,}|^(active|current|first|last|odd|even|clearfix|hover|selected)$"
+                           r"|[A-Za-z]+-[a-f0-9]{5,}$|^(category|tag|post|format|status|author|elementor-repeater-item)-")
+
+
+def good_classes(el) -> list[str]:
+    return sorted(c for c in (el.get("class") or "").split() if c and not DYNAMIC_CLASS.search(c)
+                  and re.match(r"^[A-Za-z_-][\w-]*$", c))
 
 
 def sig(el) -> str:
-    cls = [c for c in (el.get("class") or "").split() if c and not DYNAMIC_CLASS.search(c)
-           and re.match(r"^[A-Za-z_-][\w-]*$", c)]
-    return el.tag + "".join("." + c for c in sorted(cls)[:3])
+    return el.tag + "".join("." + c for c in good_classes(el)[:3])
+
+
+NAV_WORDS = re.compile(r"menu|nav|breadcrumb|footer|header|cookie|social|share|pagination|tag", re.I)
+
+
+def title_links(el) -> list:
+    out = []
+    for a in el.xpath("self::a[@href]|.//a[@href]"):
+        if (a.get("href") or "").startswith("#"):
+            continue
+        if len(text_of(a)) >= 15 or a.xpath(".//h1|.//h2|.//h3|.//h4|.//h5"):
+            out.append(a)
+    return out
 
 
 def suggest(doc, base: str) -> list[dict]:
-    """Szuka powtarzających się bloków z linkami (kandydaci na 'wpis')."""
-    scores: dict[str, set] = {}
+    """Szuka powtarzających się bloków, z których każdy ma jeden link-tytuł (kandydaci na 'wpis')."""
+    cands: set[str] = set()
     for a in doc.iter("a"):
-        href, txt = a.get("href") or "", text_of(a)
-        if len(txt) < 15 or not href or href.startswith("#"):
+        if a not in title_links(a):
             continue
         el, depth = a, 0
-        while el is not None and depth < 6:
-            if el.tag in ("body", "html"):
-                break
-            s = sig(el)
-            if s not in ("div", "span", "li", "a", "p") or depth == 0:
-                scores.setdefault(s, set()).add(el)
+        while el is not None and depth < 7 and el.tag not in ("body", "html"):
+            cands.add(sig(el))
+            for c in good_classes(el):
+                cands.add(f"{el.tag}.{c}")
             el = el.getparent()
             depth += 1
     out = []
-    for s, els in scores.items():
+    for s in cands:
         try:
             matched = CSSSelector(s)(doc)
         except Exception:
             continue
-        if len(els) < 3 or len(matched) > 200:
+        if len(matched) < 3 or len(matched) > 300:
             continue
-        # wszystkie dopasowania powinny zawierać link
-        with_link = [m for m in matched if m.xpath("self::a[@href]|.//a[@href]")]
-        if len(with_link) < 3:
+        mset = set(matched)
+        if any(anc in mset for m in matched for anc in m.iterancestors()):
+            continue                                   # bloki zagnieżdżone w sobie
+        per = [len(title_links(m)) for m in matched]
+        valid = [m for m, n in zip(matched, per) if n >= 1]
+        if len(valid) < 3:
             continue
-        nested = sum(1 for m in matched for anc in m.iterancestors() if anc in set(matched))
-        if nested:
-            continue
+        avg_links = sum(per) / len(valid)
+        in_nav = sum(1 for m in valid if NAV_WORDS.search(sig(m)) or
+                     m.xpath("ancestor::nav|ancestor::header|ancestor::footer"))
         titles = []
-        for m in with_link[:5]:
-            h = m.xpath(".//h1|.//h2|.//h3|.//h4")
-            titles.append(text_of(h[0] if h else m)[:100])
-        avg_len = sum(len(text_of(m)) for m in with_link) / len(with_link)
-        score = len(with_link) * (1 + min(avg_len, 400) / 100) * (1.5 if "." in s else 0.6)
-        if s.startswith("a"):
+        for m in valid[:5]:
+            h = m.xpath(".//h1|.//h2|.//h3|.//h4|.//h5")
+            tl = title_links(m)
+            titles.append(text_of(h[0] if h else (max(tl, key=lambda a: len(text_of(a))) if tl else m))[:100])
+        avg_title = sum(len(t) for t in titles) / len(titles)
+        fields = guess_fields(valid)
+        score = len(valid) * (1 + min(avg_title, 120) / 40) * (1 + 0.4 * len(fields))
+        if avg_links > 1.6:
+            score *= 0.15                              # blok z wieloma wpisami = kontener, nie wpis
+        if in_nav > len(valid) / 2:
+            score *= 0.1
+        if s == "a":
+            score *= 0.3
+        elif s.startswith("a."):
+            score *= 0.6
+        if "." not in s:
             score *= 0.7
-        fields = guess_fields(with_link[0])
-        score *= 1 + 0.4 * len(fields)
-        out.append({"item": s, "count": len(with_link), "examples": titles, "score": round(score, 1),
+        out.append({"item": s, "count": len(valid), "examples": titles, "score": round(score, 1),
                     "fields": fields})
     out.sort(key=lambda x: -x["score"])
-    return out[:8]
+    # usuń duplikaty dające te same elementy (np. article.a.b i article.b)
+    uniq, seen = [], set()
+    for o in out:
+        key = (o["count"], tuple(o["examples"][:3]))
+        if key not in seen:
+            seen.add(key)
+            uniq.append(o)
+    return uniq[:8]
 
 
 def rel_selector(item, el) -> str:
@@ -523,33 +559,74 @@ def rel_selector(item, el) -> str:
     return " > ".join(parts)
 
 
-def guess_fields(item) -> dict:
+def coverage(items: list, sel: str) -> int:
+    n = 0
+    for it in items[:20]:
+        try:
+            if CSSSelector(sel)(it) if sel else True:
+                n += 1
+        except Exception:
+            pass
+    return n
+
+
+def best_sel(items: list, el) -> str:
+    """Selektor względny, który działa w jak największej liczbie wpisów (nie tylko w pierwszym)."""
+    item = items[0]
+    if el is item:
+        return ""
+    opts = [rel_selector(item, el), el.tag]
+    cls = good_classes(el)
+    opts += [f"{el.tag}.{c}" for c in cls]
+    scored = []
+    for o in opts:
+        try:
+            found = CSSSelector(o)(item)
+            if not found or found[0] is not el:
+                continue
+        except Exception:
+            continue
+        scored.append((o, coverage(items, o)))
+    if not scored:
+        return opts[0]
+    top = max(n for _, n in scored)
+    # pierwszy (najdokładniejszy) selektor, który działa prawie tak szeroko jak najlepszy
+    for o, n in scored:
+        if n >= 0.8 * top:
+            return o
+    return scored[0][0]
+
+
+def guess_fields(items) -> dict:
+    if not isinstance(items, list):
+        items = [items]
+    item = items[0]
     f = {}
     h = item.xpath(".//h1|.//h2|.//h3|.//h4|.//h5")
-    links = item.xpath("self::a[@href]|.//a[@href]")
+    links = [a for a in item.xpath("self::a[@href]|.//a[@href]") if not (a.get("href") or "").startswith("#")]
     if h:
-        f["title"] = {"sel": rel_selector(item, h[0]), "attr": ""}
-        ha = h[0].xpath(".//a[@href]")
-        if ha:
-            f["link"] = {"sel": rel_selector(item, ha[0]), "attr": "href"}
+        f["title"] = {"sel": best_sel(items, h[0]), "attr": ""}
+        ha = h[0].xpath(".//a[@href]") or h[0].xpath("ancestor::a[@href]")
+        if ha and (ha[0] is item or item in ha[0].iterancestors()):
+            f["link"] = {"sel": best_sel(items, ha[0]), "attr": "href"}
     if "link" not in f and links:
         best = max(links, key=lambda a: len(text_of(a)))
-        f["link"] = {"sel": "" if best is item else rel_selector(item, best), "attr": "href"}
+        f["link"] = {"sel": best_sel(items, best), "attr": "href"}
         if "title" not in f:
-            f["title"] = {"sel": "" if best is item else rel_selector(item, best), "attr": ""}
+            f["title"] = {"sel": best_sel(items, best), "attr": ""}
     t = item.xpath(".//time")
     if t:
-        f["date"] = {"sel": rel_selector(item, t[0]), "attr": "datetime" if t[0].get("datetime") else ""}
+        f["date"] = {"sel": best_sel(items, t[0]), "attr": "datetime" if t[0].get("datetime") else ""}
     else:
         d = item.xpath(".//*[contains(@class,'date') or contains(@class,'data') or contains(@class,'time')]")
         if d:
-            f["date"] = {"sel": rel_selector(item, d[0]), "attr": ""}
+            f["date"] = {"sel": best_sel(items, d[0]), "attr": ""}
     p = item.xpath(".//p")
     if p:
-        f["description"] = {"sel": rel_selector(item, max(p, key=lambda x: len(text_of(x)))), "attr": ""}
+        f["description"] = {"sel": best_sel(items, max(p, key=lambda x: len(text_of(x)))), "attr": ""}
     im = item.xpath(".//img")
     if im:
-        f["image"] = {"sel": rel_selector(item, im[0]), "attr": "src"}
+        f["image"] = {"sel": best_sel(items, im[0]), "attr": "src"}
     return f
 
 
