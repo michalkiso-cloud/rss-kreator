@@ -5,9 +5,16 @@
     <link>https://www.koba-consulting.pl/publikujemy</link>
     <description>Kanał z https://www.koba-consulting.pl/publikujemy</description>
     <language>pl</language>
-    <lastBuildDate>Mon, 21 Dec 2026 12:31:28 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:42:47 +0000</lastBuildDate>
     <generator>RSS Kreator</generator>
     <atom:link href="https://michalkiso-cloud.github.io/rss-kreator/feeds/koba-publikujemy.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Ukierunkowanie na wyniki</title>
+      <link>https://www.koba-consulting.pl/ukierunkowanie-na-wyniki</link>
+      <guid isPermaLink="false">07ab12ed7afe8b40</guid>
+      <pubDate>Mon, 21 Dec 2026 12:42:47 +0000</pubDate>
+      <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/78d607068cd064420401737e12f83bae_Generic.jpg" medium="image"/>
+    </item>
     <item>
       <title>Tajemnica ponad jawnością</title>
       <link>https://www.koba-consulting.pl/tajemnica-ponad-jawnoscia</link>
@@ -44,13 +51,6 @@
       <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/e4c07973dbc8eb2f7380bdedc4201087_Generic.jpg" medium="image"/>
     </item>
     <item>
-      <title>Rada radzi</title>
-      <link>https://www.koba-consulting.pl/rada-radzi</link>
-      <guid isPermaLink="false">e37658489c550820</guid>
-      <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
-      <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/778faba3e3dc8c6c6db24b403da494ae_Generic.jpg" medium="image"/>
-    </item>
-    <item>
       <title>Nauka a zamówienia publiczne</title>
       <link>https://www.koba-consulting.pl/nauka-a-zamowienia-publiczne</link>
       <guid isPermaLink="false">4faee7396b0e04a4</guid>
@@ -84,13 +84,6 @@
       <guid isPermaLink="false">00ac01cae4c39f34</guid>
       <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
       <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/f5207093f4bafcb21c0c017e46b49f6e_Generic.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>W pogoni za zdrowym rozsądkiem, czyli łączenie i dzielenie zamówień wg NIK</title>
-      <link>https://www.koba-consulting.pl/w-pogoni-za-zdrowym-rozsadkiem</link>
-      <guid isPermaLink="false">6748e00890acd282</guid>
-      <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
-      <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/d383d2a7f18b38f50f531c6f6759cc5a_Generic.jpg" medium="image"/>
     </item>
     <item>
       <title>TSUE:KIO - nokaut</title>
@@ -198,13 +191,6 @@
       <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/5fd45095a868b007b05013834dba7a95_Generic.jpg" medium="image"/>
     </item>
     <item>
-      <title>Analiza potrzeb i wymagań</title>
-      <link>https://www.koba-consulting.pl/analiza-potrzeb-i-wymagan</link>
-      <guid isPermaLink="false">8b5dea4c7788c520</guid>
-      <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
-      <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/3a9297ca78720986dccc8a65ce802a33_Generic.jpg" medium="image"/>
-    </item>
-    <item>
       <title>Strategie zakupowe - przewodnik dla zamawiających publicznych</title>
       <link>https://www.koba-consulting.pl/strategie-zakupowe-przewodnik-dla-zamawiajacych-publicznych</link>
       <guid isPermaLink="false">c61464d8d69e8374</guid>
@@ -245,6 +231,27 @@
       <guid isPermaLink="false">df5e753938c1108d</guid>
       <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
       <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/8e5f062e9750688c028aaa3058da9ec4_Generic.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Rada radzi</title>
+      <link>https://www.koba-consulting.pl/rada-radzi</link>
+      <guid isPermaLink="false">e37658489c550820</guid>
+      <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
+      <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/778faba3e3dc8c6c6db24b403da494ae_Generic.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>W pogoni za zdrowym rozsądkiem, czyli łączenie i dzielenie zamówień wg NIK</title>
+      <link>https://www.koba-consulting.pl/w-pogoni-za-zdrowym-rozsadkiem</link>
+      <guid isPermaLink="false">6748e00890acd282</guid>
+      <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
+      <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/d383d2a7f18b38f50f531c6f6759cc5a_Generic.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Analiza potrzeb i wymagań</title>
+      <link>https://www.koba-consulting.pl/analiza-potrzeb-i-wymagan</link>
+      <guid isPermaLink="false">8b5dea4c7788c520</guid>
+      <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
+      <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/3a9297ca78720986dccc8a65ce802a33_Generic.jpg" medium="image"/>
     </item>
   </channel>
 </rss>
