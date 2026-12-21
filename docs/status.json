@@ -1,17 +1,5 @@
 {
  "feeds": {
-  "portalzp": {
-   "state": "ok",
-   "error": "",
-   "found": 17,
-   "after_filters": 17,
-   "new": 17,
-   "items": 17,
-   "last_new": "2026-12-21T07:23:17Z",
-   "errors_in_row": 0,
-   "last_run": "2026-12-21T07:23:17Z",
-   "duration_s": 0.9
-  },
   "jmgj-blog": {
    "state": "ok",
    "error": "",
@@ -37,5 +25,5 @@
    "duration_s": 2.4
   }
  },
- "updated": "2026-12-21T07:23:24Z"
+ "updated": "2026-12-21T07:37:58Z"
 }
