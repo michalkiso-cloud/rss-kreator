@@ -1,0 +1,66 @@
+name: Test dostępu — wprzetargach.pl
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Przygotuj Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Zainstaluj requests
+        run: python -m pip install requests
+
+      - name: Sprawdź dostęp z GitHub Actions
+        run: |
+          python - <<'PY'
+          import requests
+
+          url = "https://www.wprzetargach.pl/kategorie"
+
+          variants = {
+              "UA obecnie używany przez RSS Kreator": (
+                  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                  "AppleWebKit/537.36 (KHTML, like Gecko) "
+                  "Chrome/131.0.0.0 Safari/537.36 "
+                  "RSS-Kreator/1.0 (prywatny czytnik RSS)"
+              ),
+              "UA bez dopisku RSS Kreator": (
+                  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                  "AppleWebKit/537.36 (KHTML, like Gecko) "
+                  "Chrome/131.0.0.0 Safari/537.36"
+              ),
+          }
+
+          for label, ua in variants.items():
+              print("\\n=== " + label + " ===")
+              try:
+                  response = requests.get(
+                      url,
+                      headers={
+                          "User-Agent": ua,
+                          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/rss+xml;q=0.9,*/*;q=0.8",
+                          "Accept-Language": "pl-PL,pl;q=0.9,en;q=0.7",
+                      },
+                      timeout=30,
+                  )
+                  print("HTTP:", response.status_code)
+                  print("Adres końcowy:", response.url)
+                  print("Server:", response.headers.get("Server"))
+                  print("Content-Type:", response.headers.get("Content-Type"))
+                  print("CF-Ray:", response.headers.get("CF-Ray"))
+                  print("Długość odpowiedzi:", len(response.content))
+                  print("Tytuł strony:", response.text.split("<title>", 1)[-1].split("</title>", 1)[0][:200] if "<title>" in response.text else "(brak)")
+                  if response.status_code >= 400:
+                      print("Początek odpowiedzi:", response.text[:500].replace("\\n", " "))
+              except Exception as error:
+                  print("BŁĄD:", repr(error))
+          PY
