@@ -1,0 +1,79 @@
+name: Podgląd strony
+
+# Uruchamiany przez stronę kreatora: pobiera stronę, zapisuje oczyszczoną kopię i podpowiedzi
+# na gałęzi "podglad" (zawsze jeden commit, trzyma 20 ostatnich podglądów).
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Adres strony"
+        required: true
+      req:
+        description: "Identyfikator podglądu"
+        required: true
+      js:
+        description: "Renderuj JavaScript (true/false)"
+        required: false
+        default: "false"
+
+run-name: "Podgląd: ${{ inputs.url }}"
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: kreator/requirements.txt
+
+      - run: pip install -r kreator/requirements.txt
+
+      - name: Przeglądarka (tylko dla stron z JavaScriptem)
+        if: inputs.js == 'true'
+        run: pip install playwright && python -m playwright install --with-deps chromium
+
+      - name: Pobierz stronę
+        env:
+          URL: ${{ inputs.url }}
+          REQ: ${{ inputs.req }}
+          JS: ${{ inputs.js }}
+        run: |
+          ARGS=(--url "$URL" --req "$REQ" --out /tmp/out)
+          [ "$JS" = "true" ] && ARGS+=(--js)
+          python kreator/rss_kreator.py preview "${ARGS[@]}"
+
+      - name: Opublikuj na gałęzi podglad
+        env:
+          REQ: ${{ inputs.req }}
+        run: |
+          git config user.name "rss-kreator[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf /tmp/pg && mkdir -p /tmp/pg
+            if git fetch -q --depth=1 origin podglad 2>/dev/null; then
+              OLD=$(git rev-parse FETCH_HEAD)
+              git archive FETCH_HEAD | tar -x -C /tmp/pg
+            else
+              OLD=""
+            fi
+            # zostaw 20 najnowszych podglądów (identyfikatory rosną z czasem)
+            ls /tmp/pg/*.json 2>/dev/null | sort | head -n -20 | while read -r f; do rm -f "$f" "${f%.json}.html"; done
+            cp /tmp/out/* /tmp/pg/
+            export GIT_INDEX_FILE=/tmp/pg-index
+            rm -f "$GIT_INDEX_FILE"
+            git --work-tree=/tmp/pg add -A
+            TREE=$(git write-tree)
+            COMMIT=$(git commit-tree "$TREE" -m "Podgląd $REQ")
+            unset GIT_INDEX_FILE
+            if git push -q --force-with-lease=refs/heads/podglad:$OLD origin "$COMMIT:refs/heads/podglad"; then exit 0; fi
+            sleep $((i * 3))
+          done
+          exit 1

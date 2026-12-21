@@ -1,0 +1,605 @@
+#!/usr/bin/env python3
+"""RSS Kreator – silnik kanałów.
+
+Polecenia:
+  build   [--only ID] [--force]   odświeża kanały z feeds.json -> docs/feeds/*.xml|json, docs/status.json
+  preview --url URL --req ID [--js] [--out DIR]
+                                   pobiera stronę, zapisuje oczyszczoną kopię (do klikania w kreatorze),
+                                   wykryte kanały RSS i podpowiedzi selektorów
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import email.utils
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+
+import requests
+from lxml import etree, html as lhtml
+from lxml.cssselect import CSSSelector
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = ROOT / "feeds.json"
+DOCS = ROOT / "docs"
+FEEDS_DIR = DOCS / "feeds"
+STATUS = DOCS / "status.json"
+
+UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/131.0 Safari/537.36 RSS-Kreator/1.0")
+TIMEOUT = 30
+MAX_KEEP = 100          # ile wpisów trzymać w kanale (stare + nowe)
+FIELDS = ("title", "link", "date", "description", "image")
+
+
+def now() -> dt.datetime:
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+
+
+def iso(d: dt.datetime) -> str:
+    return d.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def parse_iso(s: str | None) -> dt.datetime | None:
+    if not s:
+        return None
+    try:
+        return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+# ---------------------------------------------------------------- pobieranie
+
+_session = requests.Session()
+_session.headers.update({"User-Agent": UA, "Accept-Language": "pl,en;q=0.8"})
+
+
+def fetch(url: str, js: bool = False) -> tuple[bytes, str]:
+    """Zwraca (treść, końcowy URL)."""
+    if js:
+        return fetch_js(url)
+    r = _session.get(url, timeout=TIMEOUT)
+    r.raise_for_status()
+    return r.content, r.url
+
+
+def fetch_js(url: str) -> tuple[bytes, str]:
+    from playwright.sync_api import sync_playwright  # instalowane tylko gdy potrzebne
+
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        page = b.new_page(user_agent=UA, locale="pl-PL")
+        page.goto(url, wait_until="networkidle", timeout=60_000)
+        page.wait_for_timeout(1500)
+        content, final = page.content(), page.url
+        b.close()
+    return content.encode("utf-8"), final
+
+
+def parse_html(content: bytes, base_url: str):
+    doc = lhtml.fromstring(content, base_url=base_url)
+    return doc
+
+
+# ---------------------------------------------------------------- wyciąganie
+
+def select(node, sel: str, kind: str):
+    if not sel:
+        return [node]
+    if kind == "xpath":
+        res = node.xpath(sel)
+        return [r for r in res]
+    return CSSSelector(sel)(node)
+
+
+def text_of(el) -> str:
+    if isinstance(el, str):
+        return re.sub(r"\s+", " ", el).strip()
+    return re.sub(r"\s+", " ", el.text_content()).strip()
+
+
+def field_value(item, spec: dict | None, kind: str, field: str, base: str) -> str:
+    if not spec:
+        spec = {}
+    sel, attr = spec.get("sel", ""), spec.get("attr", "")
+    if not sel and not attr and field not in ("title", "link"):
+        return ""
+    found = select(item, sel, kind) if sel or attr else []
+    # domyślne zachowanie tytułu/linku, gdy brak selektora
+    if not found and field == "link" and not sel:
+        found = item.xpath("self::a|.//a[@href]")[:1]
+        attr = attr or "href"
+    if not found and field == "title" and not sel:
+        found = item.xpath(".//h1|.//h2|.//h3|.//h4|.//a")[:1]
+    if not found:
+        return ""
+    el = found[0]
+    if isinstance(el, str):            # wynik XPath typu @href / text()
+        val = el.strip()
+    elif attr:
+        val = (el.get(attr) or "").strip()
+    elif field == "link":
+        val = (el.get("href") or "").strip()
+        if not val:
+            a = el.xpath(".//a[@href]")
+            val = a[0].get("href", "") if a else ""
+    elif field == "image":
+        val = (el.get("src") or el.get("data-src") or "").strip()
+        if not val:
+            im = el.xpath(".//img")
+            val = (im[0].get("src") or im[0].get("data-src") or "") if im else ""
+    elif field == "date":
+        val = (el.get("datetime") or text_of(el)).strip()
+    else:
+        val = text_of(el)
+    if field in ("link", "image") and val:
+        val = urljoin(base, val)
+        if urlparse(val).scheme not in ("http", "https"):
+            val = ""
+    return val
+
+
+_dateparser = None
+
+
+def parse_date(s: str) -> dt.datetime | None:
+    global _dateparser
+    if not s:
+        return None
+    d = parse_iso(s.strip())
+    if d:
+        return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+    if _dateparser is None:
+        import dateparser
+        _dateparser = dateparser
+    settings = {"PREFER_DATES_FROM": "past", "RETURN_AS_TIMEZONE_AWARE": True, "TIMEZONE": "Europe/Warsaw",
+                "DATE_ORDER": "DMY"}
+    s = s.strip()[:200]
+    d = _dateparser.parse(s, languages=["pl", "en"], settings=settings)
+    if d is None:
+        from dateparser.search import search_dates
+        found = search_dates(s, languages=["pl", "en"], settings=settings) or []
+        d = found[0][1] if found else None
+    return d
+
+
+def match_filters(item: dict, feed: dict) -> bool:
+    hay = f"{item.get('title', '')} {item.get('description', '')}".lower()
+    inc = [w.lower() for w in feed.get("include", []) if w.strip()]
+    exc = [w.lower() for w in feed.get("exclude", []) if w.strip()]
+    if inc and not any(w in hay for w in inc):
+        return False
+    if any(w in hay for w in exc):
+        return False
+    return True
+
+
+def extract_html(feed: dict) -> list[dict]:
+    content, final = fetch(feed["url"], feed.get("js", False))
+    doc = parse_html(content, final)
+    kind = feed.get("type", "css")
+    items = []
+    for node in select(doc, feed["item"], kind):
+        if isinstance(node, str):
+            continue
+        it = {f: field_value(node, feed.get("fields", {}).get(f), kind, f, final) for f in FIELDS}
+        if not it["title"] and not it["link"]:
+            continue
+        items.append(it)
+    return items
+
+
+def extract_rss(feed: dict) -> list[dict]:
+    import feedparser
+    items = []
+    for url in feed.get("urls") or [feed["url"]]:
+        r = _session.get(url, timeout=TIMEOUT)
+        r.raise_for_status()
+        parsed = feedparser.parse(r.content)
+        for e in parsed.entries:
+            date = ""
+            for key in ("published_parsed", "updated_parsed"):
+                if e.get(key):
+                    date = iso(dt.datetime(*e[key][:6], tzinfo=dt.timezone.utc))
+                    break
+            desc = e.get("summary", "")
+            desc = text_of(lhtml.fromstring(desc)) if desc.strip() else ""
+            image = ""
+            for m in e.get("media_content", []) + e.get("media_thumbnail", []):
+                image = m.get("url", "")
+                break
+            items.append({"title": text_of(e.get("title", "")), "link": e.get("link", ""),
+                          "date": date, "description": desc, "image": image,
+                          "source": parsed.feed.get("title", urlparse(url).netloc)})
+    return items
+
+
+# ---------------------------------------------------------------- wyjście
+
+def item_id(it: dict) -> str:
+    key = it.get("link") or it.get("title", "")
+    return hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
+
+
+def load_previous(fid: str) -> list[dict]:
+    p = FEEDS_DIR / f"{fid}.json"
+    if not p.exists():
+        return []
+    try:
+        return json.loads(p.read_text("utf-8")).get("items", [])
+    except Exception:
+        return []
+
+
+def merge(feed: dict, fresh: list[dict]) -> tuple[list[dict], int]:
+    """Łączy nowe wpisy z poprzednimi (JSON Feed). Zwraca (lista, ile nowych)."""
+    prev = {i["id"]: i for i in load_previous(feed["id"])}
+    t = now()
+    out, new_count, seen = [], 0, set()
+    max_items = int(feed.get("max_items") or 30)
+    for it in fresh[:max_items]:
+        iid = item_id(it)
+        if iid in seen:
+            continue
+        seen.add(iid)
+        old = prev.get(iid)
+        d = parse_date(it.get("date", ""))
+        published = iso(d) if d else (old or {}).get("date_published") or iso(t)
+        if not old:
+            new_count += 1
+        e = {"id": iid, "url": it.get("link") or feed["url"], "title": it.get("title") or "(bez tytułu)",
+             "content_text": it.get("description", ""), "date_published": published,
+             "_first_seen": (old or {}).get("_first_seen", iso(t))}
+        if it.get("image"):
+            e["image"] = it["image"]
+        if it.get("source"):
+            e["_source"] = it["source"]
+        out.append(e)
+    # zachowaj starsze wpisy, których już nie ma na stronie
+    for iid, old in prev.items():
+        if iid not in seen:
+            out.append(old)
+    out.sort(key=lambda e: e.get("date_published", ""), reverse=True)
+    return out[:MAX_KEEP], new_count
+
+
+def pages_base() -> str:
+    cfg = load_config()
+    return cfg.get("settings", {}).get("pages_url", "").rstrip("/")
+
+
+def write_feed(feed: dict, items: list[dict]) -> None:
+    FEEDS_DIR.mkdir(parents=True, exist_ok=True)
+    base = pages_base()
+    fid = feed["id"]
+    jf = {"version": "https://jsonfeed.org/version/1.1", "title": feed.get("name", fid),
+          "home_page_url": feed.get("url"), "feed_url": f"{base}/feeds/{fid}.json" if base else None,
+          "description": feed.get("description", ""), "items": items}
+    (FEEDS_DIR / f"{fid}.json").write_text(json.dumps(jf, ensure_ascii=False, indent=1), "utf-8")
+
+    rss = etree.Element("rss", version="2.0", nsmap={"atom": "http://www.w3.org/2005/Atom",
+                                                     "media": "http://search.yahoo.com/mrss/"})
+    ch = etree.SubElement(rss, "channel")
+    etree.SubElement(ch, "title").text = feed.get("name", fid)
+    etree.SubElement(ch, "link").text = feed.get("url", "")
+    etree.SubElement(ch, "description").text = feed.get("description") or f"Kanał z {feed.get('url', '')}"
+    etree.SubElement(ch, "language").text = feed.get("language", "pl")
+    etree.SubElement(ch, "lastBuildDate").text = email.utils.format_datetime(now())
+    etree.SubElement(ch, "generator").text = "RSS Kreator"
+    if base:
+        etree.SubElement(ch, "{http://www.w3.org/2005/Atom}link", href=f"{base}/feeds/{fid}.xml",
+                         rel="self", type="application/rss+xml")
+    for e in items:
+        it = etree.SubElement(ch, "item")
+        etree.SubElement(it, "title").text = e["title"]
+        etree.SubElement(it, "link").text = e["url"]
+        etree.SubElement(it, "guid", isPermaLink="false").text = e["id"]
+        d = parse_iso(e.get("date_published"))
+        if d:
+            etree.SubElement(it, "pubDate").text = email.utils.format_datetime(d)
+        desc = e.get("content_text", "")
+        if e.get("_source"):
+            desc = f"[{e['_source']}] {desc}"
+        if desc:
+            etree.SubElement(it, "description").text = desc
+        if e.get("image"):
+            etree.SubElement(it, "{http://search.yahoo.com/mrss/}content", url=e["image"], medium="image")
+    (FEEDS_DIR / f"{fid}.xml").write_bytes(etree.tostring(rss, xml_declaration=True, encoding="utf-8",
+                                                          pretty_print=True))
+
+
+def write_opml(cfg: dict) -> None:
+    base = pages_base()
+    opml = etree.Element("opml", version="2.0")
+    head = etree.SubElement(opml, "head")
+    etree.SubElement(head, "title").text = "RSS Kreator – moje kanały"
+    body = etree.SubElement(opml, "body")
+    for f in cfg.get("feeds", []):
+        if f.get("enabled", True):
+            etree.SubElement(body, "outline", type="rss", text=f.get("name", f["id"]),
+                             title=f.get("name", f["id"]), xmlUrl=f"{base}/feeds/{f['id']}.xml",
+                             htmlUrl=f.get("url", ""))
+    (DOCS / "feeds.opml").write_bytes(etree.tostring(opml, xml_declaration=True, encoding="utf-8",
+                                                     pretty_print=True))
+
+
+# ---------------------------------------------------------------- build
+
+def load_config() -> dict:
+    return json.loads(CONFIG.read_text("utf-8"))
+
+
+def load_status() -> dict:
+    if STATUS.exists():
+        try:
+            return json.loads(STATUS.read_text("utf-8"))
+        except Exception:
+            pass
+    return {"feeds": {}}
+
+
+def is_due(feed: dict, st: dict) -> bool:
+    last = parse_iso(st.get("last_run"))
+    if not last:
+        return True
+    interval = int(feed.get("interval_min") or 60)
+    return (now() - last).total_seconds() >= interval * 60 - 300
+
+
+def build(only: str | None, force: bool) -> int:
+    cfg = load_config()
+    status = load_status()
+    newly_broken = []
+    known = set()
+    for feed in cfg.get("feeds", []):
+        fid = feed["id"]
+        known.add(fid)
+        st = status["feeds"].setdefault(fid, {})
+        if only and fid != only:
+            continue
+        if not feed.get("enabled", True):
+            st["state"] = "wyłączony"
+            continue
+        if not (force or only) and not is_due(feed, st):
+            continue
+        t0 = time.time()
+        was_ok = st.get("state") in (None, "ok")
+        try:
+            fresh = extract_rss(feed) if feed.get("source") == "rss" else extract_html(feed)
+            total = len(fresh)
+            fresh = [i for i in fresh if match_filters(i, feed)]
+            if total == 0:
+                raise RuntimeError("Selektor nie znalazł żadnego wpisu – strona mogła zmienić wygląd.")
+            items, new = merge(feed, fresh)
+            write_feed(feed, items)
+            st.update(state="ok", error="", found=total, after_filters=len(fresh), new=new,
+                      items=len(items))
+            if new:
+                st["last_new"] = iso(now())
+            print(f"[ok] {fid}: znaleziono {total}, po filtrach {len(fresh)}, nowe {new}")
+        except Exception as e:  # noqa: BLE001
+            st.update(state="błąd", error=f"{type(e).__name__}: {e}"[:500])
+            st["errors_in_row"] = st.get("errors_in_row", 0) + 1
+            print(f"[BŁĄD] {fid}: {e}", file=sys.stderr)
+            if was_ok:
+                newly_broken.append(fid)
+        else:
+            st["errors_in_row"] = 0
+        st["last_run"] = iso(now())
+        st["duration_s"] = round(time.time() - t0, 1)
+        time.sleep(1)  # grzecznie wobec serwerów
+    # usuń kanały skasowane z konfiguracji
+    for fid in list(status["feeds"]):
+        if fid not in known:
+            status["feeds"].pop(fid)
+            for ext in ("xml", "json"):
+                (FEEDS_DIR / f"{fid}.{ext}").unlink(missing_ok=True)
+    status["updated"] = iso(now())
+    STATUS.parent.mkdir(parents=True, exist_ok=True)
+    STATUS.write_text(json.dumps(status, ensure_ascii=False, indent=1), "utf-8")
+    write_opml(cfg)
+    if newly_broken:
+        # nieudane uruchomienie = e-mail od GitHuba; tylko przy zmianie stanu ok -> błąd
+        print(f"::error::Przestały działać kanały: {', '.join(newly_broken)}")
+        return 1
+    return 0
+
+
+# ---------------------------------------------------------------- preview
+
+UNSAFE_TAGS = ("script", "noscript", "iframe", "object", "embed", "frame", "frameset", "base", "form", "meta")
+
+
+def sanitize(doc, base: str) -> str:
+    for el in list(doc.iter(*UNSAFE_TAGS)):
+        if el.tag == "form":        # formularze zamieniamy na zwykłe bloki (treść zostaje)
+            el.tag = "div"
+            el.attrib.clear()
+            continue
+        el.drop_tree()
+    for el in doc.iter():
+        if not isinstance(el.tag, str):
+            continue
+        for a in list(el.attrib):
+            v = el.attrib[a]
+            if a.lower().startswith("on") or "javascript:" in v.lower().replace(" ", ""):
+                del el.attrib[a]
+        # leniwe obrazki -> pokaż od razu
+        if el.tag == "img" and not el.get("src") and el.get("data-src"):
+            el.set("src", el.get("data-src"))
+        for a in ("href", "src"):
+            if el.get(a):
+                el.set(a, urljoin(base, el.get(a)))
+        if el.get("srcset"):
+            del el.attrib["srcset"]
+    headl = doc.find("head")
+    if headl is None:
+        headl = etree.Element("head")
+        doc.insert(0, headl)
+    b = etree.Element("base", href=base)
+    headl.insert(0, b)
+    m = etree.Element("meta", charset="utf-8")
+    headl.insert(0, m)
+    return lhtml.tostring(doc, encoding="unicode", doctype="<!DOCTYPE html>")
+
+
+DYNAMIC_CLASS = re.compile(r"\d{3,}|^(active|current|first|last|odd|even|clearfix|hover|selected)$|[A-Za-z]+-[a-f0-9]{5,}$")
+
+
+def sig(el) -> str:
+    cls = [c for c in (el.get("class") or "").split() if c and not DYNAMIC_CLASS.search(c)
+           and re.match(r"^[A-Za-z_-][\w-]*$", c)]
+    return el.tag + "".join("." + c for c in sorted(cls)[:3])
+
+
+def suggest(doc, base: str) -> list[dict]:
+    """Szuka powtarzających się bloków z linkami (kandydaci na 'wpis')."""
+    scores: dict[str, set] = {}
+    for a in doc.iter("a"):
+        href, txt = a.get("href") or "", text_of(a)
+        if len(txt) < 15 or not href or href.startswith("#"):
+            continue
+        el, depth = a, 0
+        while el is not None and depth < 6:
+            if el.tag in ("body", "html"):
+                break
+            s = sig(el)
+            if s not in ("div", "span", "li", "a", "p") or depth == 0:
+                scores.setdefault(s, set()).add(el)
+            el = el.getparent()
+            depth += 1
+    out = []
+    for s, els in scores.items():
+        try:
+            matched = CSSSelector(s)(doc)
+        except Exception:
+            continue
+        if len(els) < 3 or len(matched) > 200:
+            continue
+        # wszystkie dopasowania powinny zawierać link
+        with_link = [m for m in matched if m.xpath("self::a[@href]|.//a[@href]")]
+        if len(with_link) < 3:
+            continue
+        nested = sum(1 for m in matched for anc in m.iterancestors() if anc in set(matched))
+        if nested:
+            continue
+        titles = []
+        for m in with_link[:5]:
+            h = m.xpath(".//h1|.//h2|.//h3|.//h4")
+            titles.append(text_of(h[0] if h else m)[:100])
+        avg_len = sum(len(text_of(m)) for m in with_link) / len(with_link)
+        score = len(with_link) * (1 + min(avg_len, 400) / 100) * (1.5 if "." in s else 0.6)
+        if s.startswith("a"):
+            score *= 0.7
+        fields = guess_fields(with_link[0])
+        score *= 1 + 0.4 * len(fields)
+        out.append({"item": s, "count": len(with_link), "examples": titles, "score": round(score, 1),
+                    "fields": fields})
+    out.sort(key=lambda x: -x["score"])
+    return out[:8]
+
+
+def rel_selector(item, el) -> str:
+    parts = []
+    cur = el
+    while cur is not None and cur is not item:
+        parts.append(sig(cur))
+        cur = cur.getparent()
+    parts.reverse()
+    for n in range(1, len(parts) + 1):
+        s = " ".join(parts[-n:])
+        try:
+            if CSSSelector(s)(item)[:1] == [el]:
+                return s
+        except Exception:
+            pass
+    return " > ".join(parts)
+
+
+def guess_fields(item) -> dict:
+    f = {}
+    h = item.xpath(".//h1|.//h2|.//h3|.//h4|.//h5")
+    links = item.xpath("self::a[@href]|.//a[@href]")
+    if h:
+        f["title"] = {"sel": rel_selector(item, h[0]), "attr": ""}
+        ha = h[0].xpath(".//a[@href]")
+        if ha:
+            f["link"] = {"sel": rel_selector(item, ha[0]), "attr": "href"}
+    if "link" not in f and links:
+        best = max(links, key=lambda a: len(text_of(a)))
+        f["link"] = {"sel": "" if best is item else rel_selector(item, best), "attr": "href"}
+        if "title" not in f:
+            f["title"] = {"sel": "" if best is item else rel_selector(item, best), "attr": ""}
+    t = item.xpath(".//time")
+    if t:
+        f["date"] = {"sel": rel_selector(item, t[0]), "attr": "datetime" if t[0].get("datetime") else ""}
+    else:
+        d = item.xpath(".//*[contains(@class,'date') or contains(@class,'data') or contains(@class,'time')]")
+        if d:
+            f["date"] = {"sel": rel_selector(item, d[0]), "attr": ""}
+    p = item.xpath(".//p")
+    if p:
+        f["description"] = {"sel": rel_selector(item, max(p, key=lambda x: len(text_of(x)))), "attr": ""}
+    im = item.xpath(".//img")
+    if im:
+        f["image"] = {"sel": rel_selector(item, im[0]), "attr": "src"}
+    return f
+
+
+def detect_feeds(doc, base: str) -> list[dict]:
+    out = []
+    for l in doc.xpath("//link[@rel='alternate']"):
+        t = (l.get("type") or "").lower()
+        if "rss" in t or "atom" in t or "feed+json" in t:
+            out.append({"title": l.get("title") or "", "url": urljoin(base, l.get("href", "")), "type": t})
+    return out
+
+
+def preview(url: str, req: str, js: bool, outdir: Path) -> None:
+    outdir.mkdir(parents=True, exist_ok=True)
+    info = {"req": req, "url": url, "time": iso(now()), "ok": False}
+    try:
+        content, final = fetch(url, js)
+        doc = parse_html(content, final)
+        info["final_url"] = final
+        info["title"] = text_of(doc.find(".//title")) if doc.find(".//title") is not None else ""
+        info["feeds"] = detect_feeds(doc, final)
+        info["suggestions"] = suggest(doc, final)
+        snap = sanitize(doc, final)
+        (outdir / f"{req}.html").write_text(snap, "utf-8")
+        info["ok"] = True
+        info["size"] = len(snap)
+    except Exception as e:  # noqa: BLE001
+        info["error"] = f"{type(e).__name__}: {e}"[:500]
+    (outdir / f"{req}.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), "utf-8")
+    print(json.dumps({k: v for k, v in info.items() if k != "suggestions"}, ensure_ascii=False))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build")
+    b.add_argument("--only")
+    b.add_argument("--force", action="store_true")
+    p = sub.add_parser("preview")
+    p.add_argument("--url", required=True)
+    p.add_argument("--req", required=True)
+    p.add_argument("--js", action="store_true")
+    p.add_argument("--out", default="podglad")
+    a = ap.parse_args()
+    if a.cmd == "build":
+        sys.exit(build(a.only or None, a.force))
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", a.req):
+        sys.exit("zły identyfikator podglądu")
+    preview(a.url, a.req, a.js, Path(a.out))
+
+
+if __name__ == "__main__":
+    main()

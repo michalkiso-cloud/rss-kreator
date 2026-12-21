@@ -1,0 +1,694 @@
+/* RSS Kreator – interfejs. Działa w przeglądarce, rozmawia tylko z api.github.com.
+   Token (fine-grained, tylko do tego repozytorium) jest trzymany w localStorage tej przeglądarki. */
+'use strict';
+
+const FIELDS = [
+  ['title', 'Tytuł'], ['link', 'Link'], ['date', 'Data'], ['description', 'Opis'], ['image', 'Obrazek'],
+];
+const INTERVALS = [[30, 'co 30 min'], [60, 'co godzinę'], [120, 'co 2 godz.'], [360, 'co 6 godz.'], [720, 'co 12 godz.'], [1440, 'raz dziennie']];
+const DEFAULT_REPO = (() => {
+  const m = location.hostname.match(/^([\w-]+)\.github\.io$/);
+  const p = location.pathname.split('/').filter(Boolean)[0];
+  return m && p ? `${m[1]}/${p}` : 'michalkiso-cloud/rss-kreator';
+})();
+
+const S = {
+  token: localStorage.getItem('rk_token') || '',
+  repo: localStorage.getItem('rk_repo') || DEFAULT_REPO,
+  cfg: null, cfgSha: null, status: null,
+};
+const $app = document.getElementById('app');
+
+/* ------------------------------------------------------------ narzędzia */
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function toast(msg, ms = 3500) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => (t.hidden = true), ms);
+}
+function slug(s) {
+  return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'kanal';
+}
+function ago(isoStr) {
+  if (!isoStr) return '—';
+  const s = (Date.now() - new Date(isoStr).getTime()) / 1000;
+  if (s < 90) return 'przed chwilą';
+  if (s < 3600) return `${Math.round(s / 60)} min temu`;
+  if (s < 86400 * 2) return `${Math.round(s / 3600)} godz. temu`;
+  return new Date(isoStr).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' });
+}
+const b64decode = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
+function b64encode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+const pagesUrl = () => (S.cfg?.settings?.pages_url || `https://${S.repo.split('/')[0]}.github.io/${S.repo.split('/')[1]}`).replace(/\/$/, '');
+const feedUrl = (id, ext = 'xml') => `${pagesUrl()}/feeds/${id}.${ext}`;
+
+/* ------------------------------------------------------------ GitHub API */
+async function api(path, opts = {}) {
+  const r = await fetch(`https://api.github.com${path}`, {
+    ...opts,
+    headers: {
+      Authorization: `Bearer ${S.token}`, Accept: opts.accept || 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}),
+    },
+    cache: 'no-store',
+  });
+  if (!r.ok) {
+    const e = new Error(`GitHub ${r.status}: ${(await r.text()).slice(0, 200)}`);
+    e.status = r.status; throw e;
+  }
+  if (opts.raw) return r.text();
+  return r.status === 204 ? null : r.json();
+}
+const getFile = async (path, ref) => {
+  const d = await api(`/repos/${S.repo}/contents/${path}${ref ? `?ref=${ref}` : ''}`);
+  return { text: b64decode(d.content), sha: d.sha };
+};
+const getRaw = (path, ref) => api(`/repos/${S.repo}/contents/${path}${ref ? `?ref=${ref}` : ''}`, { accept: 'application/vnd.github.raw+json', raw: true });
+const dispatch = (wf, inputs) => api(`/repos/${S.repo}/actions/workflows/${wf}/dispatches`, {
+  method: 'POST', body: JSON.stringify({ ref: 'main', inputs }),
+});
+
+async function loadConfig() {
+  const f = await getFile('feeds.json');
+  S.cfg = JSON.parse(f.text); S.cfgSha = f.sha;
+  S.cfg.feeds ||= []; S.cfg.settings ||= {};
+}
+async function loadStatus() {
+  try { S.status = JSON.parse(await getRaw('docs/status.json')); } catch { S.status = { feeds: {} }; }
+}
+/* zmiana konfiguracji z ponowieniem, gdy w międzyczasie zmienił ją ktoś inny (np. Actions) */
+async function saveConfig(mutate, message) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await loadConfig();
+    mutate(S.cfg);
+    try {
+      const res = await api(`/repos/${S.repo}/contents/feeds.json`, {
+        method: 'PUT',
+        body: JSON.stringify({ message, content: b64encode(JSON.stringify(S.cfg, null, 2) + '\n'), sha: S.cfgSha }),
+      });
+      S.cfgSha = res.content.sha; return;
+    } catch (e) {
+      if (![409, 422].includes(e.status) || attempt === 2) throw e;
+      await sleep(1500);
+    }
+  }
+}
+
+/* ------------------------------------------------------------ router */
+window.addEventListener('hashchange', route);
+async function route() {
+  const h = location.hash.replace(/^#\/?/, '').split('?')[0];
+  if (!S.token && h !== 'ustawienia') { location.hash = '#/ustawienia'; return; }
+  try {
+    if (h === 'ustawienia') return viewSettings();
+    if (!S.cfg) await loadConfig();
+    if (h === 'nowy') return viewWizard(null);
+    if (h.startsWith('edytuj/')) return viewWizard(decodeURIComponent(h.slice(7)));
+    return viewHome();
+  } catch (e) {
+    $app.innerHTML = `<div class="card"><h2>Nie udało się połączyć z GitHubem</h2><p class="err-text">${esc(e.message)}</p>
+      <p>Sprawdź token i nazwę repozytorium w <a href="#/ustawienia">Ustawieniach</a>.</p></div>`;
+  }
+}
+
+/* ------------------------------------------------------------ ustawienia */
+function viewSettings() {
+  $app.innerHTML = `
+  <div class="card" style="max-width:760px">
+    <h1>Ustawienia</h1>
+    <p class="muted">Strona działa w całości w Twojej przeglądarce i zapisuje konfigurację w repozytorium na GitHubie.
+      Potrzebuje tokenu dostępu, który zostaje tylko w tej przeglądarce.</p>
+    <label>Repozytorium</label><input id="s-repo" type="text" value="${esc(S.repo)}">
+    <label>Token GitHub (fine-grained)</label><input id="s-token" type="password" value="${esc(S.token)}" placeholder="github_pat_…">
+    <details style="margin-top:10px"><summary>Jak zrobić token (2 minuty)</summary>
+      <ol class="small">
+        <li>Otwórz <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a>.</li>
+        <li>Nazwa: <i>RSS Kreator</i>, ważność: np. 1 rok.</li>
+        <li><b>Repository access</b>: <i>Only select repositories</i> → <code>${esc(S.repo)}</code>.</li>
+        <li><b>Permissions → Repository</b>: <i>Contents: Read and write</i>, <i>Actions: Read and write</i> (Metadata ustawi się samo).</li>
+        <li>Wygeneruj, skopiuj i wklej tutaj.</li>
+      </ol></details>
+    <label>Adres publikacji kanałów (GitHub Pages)</label>
+    <input id="s-pages" type="url" value="${esc(S.cfg?.settings?.pages_url || '')}" placeholder="${esc(pagesUrl())}">
+    <p class="small muted">Zostaw puste, żeby użyć domyślnego. Pod tym adresem czytnik RSS pobiera kanały.</p>
+    <div class="actions" style="margin-top:14px">
+      <button class="primary" id="s-save">Zapisz i sprawdź</button>
+      ${S.token ? '<button id="s-logout" class="danger">Usuń token z tej przeglądarki</button>' : ''}
+    </div>
+    <p id="s-msg"></p>
+  </div>`;
+  document.getElementById('s-save').onclick = async () => {
+    const msg = document.getElementById('s-msg');
+    S.repo = document.getElementById('s-repo').value.trim();
+    S.token = document.getElementById('s-token').value.trim();
+    msg.innerHTML = '<span class="spinner"></span> Sprawdzam…';
+    try {
+      await api(`/repos/${S.repo}`);
+      localStorage.setItem('rk_repo', S.repo); localStorage.setItem('rk_token', S.token);
+      await loadConfig();
+      const pages = document.getElementById('s-pages').value.trim().replace(/\/$/, '');
+      if (pages !== (S.cfg.settings.pages_url || '')) {
+        await saveConfig((c) => { c.settings.pages_url = pages; }, 'Ustawienia: adres publikacji');
+      }
+      msg.innerHTML = '<span class="badge ok">Połączono</span>';
+      setTimeout(() => (location.hash = '#/'), 600);
+    } catch (e) {
+      msg.innerHTML = `<span class="err-text">${esc(e.message)}</span>`;
+    }
+  };
+  const lo = document.getElementById('s-logout');
+  if (lo) lo.onclick = () => { localStorage.removeItem('rk_token'); S.token = ''; viewSettings(); };
+}
+
+/* ------------------------------------------------------------ lista kanałów */
+async function viewHome() {
+  await loadStatus();
+  const feeds = S.cfg.feeds;
+  const st = S.status.feeds || {};
+  const rows = feeds.map((f) => {
+    const s = st[f.id] || {};
+    const badge = f.enabled === false ? '<span class="badge off">wyłączony</span>'
+      : s.state === 'ok' ? '<span class="badge ok">działa</span>'
+        : s.state === 'błąd' ? '<span class="badge err">błąd</span>' : '<span class="badge off">czeka</span>';
+    return `<tr data-id="${esc(f.id)}">
+      <td><b>${esc(f.name || f.id)}</b> ${f.source === 'rss' ? '<span class="badge off">filtr RSS</span>' : ''}<br>
+        <a class="small" href="${esc(f.url || (f.urls || [])[0])}" target="_blank" rel="noopener">${esc((f.url || (f.urls || [])[0] || '').replace(/^https?:\/\//, '').slice(0, 60))}</a>
+        ${s.error ? `<div class="err-text">${esc(s.error)}</div>` : ''}</td>
+      <td>${badge}${s.new ? ` <span class="badge new">+${s.new} nowe</span>` : ''}</td>
+      <td class="small">${s.items ?? '—'} wpisów<br><span class="muted">na stronie: ${s.found ?? '—'}, po filtrach: ${s.after_filters ?? '—'}</span></td>
+      <td class="small">${ago(s.last_run)}<br><span class="muted">nowy wpis: ${ago(s.last_new)}</span></td>
+      <td><div class="actions">
+        <button data-a="copy" title="Kopiuj adres RSS">📋 RSS</button>
+        <a class="btn" href="${esc(feedUrl(f.id))}" target="_blank" rel="noopener" title="Otwórz kanał">↗</a>
+        <button data-a="run" title="Odśwież teraz">⟳</button>
+        <a class="btn" href="#/edytuj/${encodeURIComponent(f.id)}">Edytuj</a>
+        <button data-a="toggle">${f.enabled === false ? 'Włącz' : 'Wyłącz'}</button>
+        <button data-a="del" class="danger" title="Usuń">✕</button>
+      </div></td></tr>`;
+  }).join('');
+  $app.innerHTML = `
+    <section class="card hero">
+      <h1>Stwórz własny kanał RSS</h1>
+      <p class="muted">Z dowolnej strony, która nie ma RSS, albo z istniejącego kanału z filtrem słów.</p>
+      <div class="actions">
+        <a class="btn primary big" href="#/nowy">Wykryj kanał</a>
+        <a class="btn big" href="#/nowy?reczny">Ustaw ręcznie</a>
+        <a class="btn big" href="#/nowy?rss">Filtruj istniejący RSS</a>
+      </div>
+    </section>
+    <section class="card">
+      <div class="actions" style="justify-content:space-between;margin-bottom:8px">
+        <h2 style="margin:0">Moje kanały (${feeds.length})</h2>
+        <div class="actions">
+          <span class="small muted">Ostatnie odświeżenie: ${ago(S.status.updated)}</span>
+          <button id="run-all">⟳ Odśwież wszystkie</button>
+          <a class="btn" href="${esc(pagesUrl())}/feeds.opml" target="_blank" rel="noopener" title="Plik do importu wszystkich kanałów w czytniku">OPML</a>
+        </div>
+      </div>
+      ${feeds.length ? `<table><thead><tr><th>Kanał</th><th>Stan</th><th>Wpisy</th><th>Sprawdzono</th><th></th></tr></thead><tbody>${rows}</tbody></table>`
+    : '<p class="muted">Nie masz jeszcze kanałów. Kliknij „Wykryj kanał”.</p>'}
+    </section>
+    <section class="features">
+      <div class="card"><b>Bez kodu</b><span class="small muted">Klikasz w podglądzie strony, a kreator sam dobiera selektory.</span></div>
+      <div class="card"><b>Strony z JavaScriptem</b><span class="small muted">Opcja „renderuj JavaScript” wczytuje stronę w prawdziwej przeglądarce.</span></div>
+      <div class="card"><b>Monitoring</b><span class="small muted">Gdy kanał przestanie działać, GitHub wyśle Ci e-mail.</span></div>
+      <div class="card"><b>CSS i XPath</b><span class="small muted">Tryb zaawansowany pozwala wpisać własne selektory.</span></div>
+      <div class="card"><b>Filtry słów</b><span class="small muted">Tylko wpisy z wybranymi słowami, albo bez nich.</span></div>
+      <div class="card"><b>RSS, JSON i OPML</b><span class="small muted">Każdy kanał jest też w JSON Feed; wszystkie razem w pliku OPML.</span></div>
+    </section>`;
+  document.getElementById('run-all').onclick = async () => {
+    try { await dispatch('feeds.yml', { only: '', force: 'true' }); toast('Uruchomiono odświeżanie. Wyniki za 1–2 minuty.'); pollStatus(); } catch (e) { toast(e.message); }
+  };
+  $app.querySelectorAll('tr[data-id] button').forEach((b) => (b.onclick = () => feedAction(b.closest('tr').dataset.id, b.dataset.a)));
+}
+
+async function feedAction(id, a) {
+  try {
+    if (a === 'copy') { await navigator.clipboard.writeText(feedUrl(id)); toast('Skopiowano adres kanału'); return; }
+    if (a === 'run') { await dispatch('feeds.yml', { only: id, force: 'true' }); toast('Odświeżam kanał… (ok. minuty)'); pollStatus(); return; }
+    if (a === 'toggle') {
+      await saveConfig((c) => { const f = c.feeds.find((x) => x.id === id); f.enabled = f.enabled === false; }, `Przełącz kanał ${id}`);
+      return viewHome();
+    }
+    if (a === 'del') {
+      if (!confirm(`Usunąć kanał „${id}”? Czytniki przestaną go dostawać.`)) return;
+      await saveConfig((c) => { c.feeds = c.feeds.filter((x) => x.id !== id); }, `Usuń kanał ${id}`);
+      dispatch('feeds.yml', { only: '', force: 'false' }).catch(() => {});
+      return viewHome();
+    }
+  } catch (e) { toast(e.message, 6000); }
+}
+
+async function pollStatus() {
+  const before = S.status?.updated;
+  for (let i = 0; i < 24; i++) {
+    await sleep(10000);
+    if (location.hash.replace(/^#\/?/, '').split('?')[0] !== '') return;
+    await loadStatus();
+    if (S.status.updated !== before) { await loadConfig(); return viewHome(); }
+  }
+}
+
+/* ------------------------------------------------------------ silnik wyboru (taki sam jak w Pythonie) */
+const DYNAMIC_CLASS = /\d{3,}|^(active|current|first|last|odd|even|clearfix|hover|selected)$|[A-Za-z]+-[a-f0-9]{5,}$|^rk-/;
+function sig(el) {
+  const cls = [...el.classList].filter((c) => !DYNAMIC_CLASS.test(c) && /^[A-Za-z_-][\w-]*$/.test(c)).sort().slice(0, 3);
+  return el.tagName.toLowerCase() + cls.map((c) => '.' + c).join('');
+}
+function selectAll(ctx, sel, type) {
+  if (!sel) return [ctx];
+  try {
+    if (type === 'xpath') {
+      const doc = ctx.ownerDocument || ctx;
+      const r = doc.evaluate(sel, ctx, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+      const out = []; for (let i = 0; i < r.snapshotLength; i++) out.push(r.snapshotItem(i)); return out;
+    }
+    const list = [...ctx.querySelectorAll(sel)];
+    if (ctx.matches && ctx.matches(sel)) list.unshift(ctx);   // lxml liczy też sam element
+    return list;
+  } catch { return []; }
+}
+const textOf = (n) => (n.nodeType === 1 ? n.textContent : n.nodeValue || '').replace(/\s+/g, ' ').trim();
+function absUrl(v, base) {
+  try { const u = new URL(v, base); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch { return ''; }
+}
+function fieldValue(item, spec, type, field, base) {
+  spec ||= {};
+  let { sel = '', attr = '' } = spec;
+  if (!sel && !attr && !['title', 'link'].includes(field)) return '';
+  let found = sel || attr ? selectAll(item, sel, type) : [];
+  if (!found.length && field === 'link' && !sel) { found = item.matches('a') ? [item] : [...item.querySelectorAll('a[href]')].slice(0, 1); attr ||= 'href'; }
+  if (!found.length && field === 'title' && !sel) found = [...item.querySelectorAll('h1,h2,h3,h4,a')].slice(0, 1);
+  if (!found.length) return '';
+  const el = found[0];
+  let val;
+  if (el.nodeType !== 1) val = (el.nodeValue || '').trim();
+  else if (attr) val = (el.getAttribute(attr) || '').trim();
+  else if (field === 'link') val = el.getAttribute('href') || el.querySelector('a[href]')?.getAttribute('href') || '';
+  else if (field === 'image') { const im = el.tagName === 'IMG' ? el : el.querySelector('img'); val = im ? im.getAttribute('src') || im.getAttribute('data-src') || '' : ''; }
+  else if (field === 'date') val = el.getAttribute('datetime') || textOf(el);
+  else val = textOf(el);
+  if (['link', 'image'].includes(field) && val) val = absUrl(val, base);
+  return val;
+}
+function relSelector(item, el) {
+  if (el === item) return '';
+  const parts = [];
+  for (let cur = el; cur && cur !== item; cur = cur.parentElement) parts.unshift(sig(cur));
+  for (let n = 1; n <= parts.length; n++) {
+    const s = parts.slice(-n).join(' ');
+    try { if (selectAll(item, s, 'css')[0] === el) return s; } catch { /* */ }
+  }
+  return parts.join(' > ');
+}
+function passesFilters(it, f) {
+  const hay = `${it.title} ${it.description}`.toLowerCase();
+  const inc = (f.include || []).map((w) => w.toLowerCase()).filter(Boolean);
+  const exc = (f.exclude || []).map((w) => w.toLowerCase()).filter(Boolean);
+  if (inc.length && !inc.some((w) => hay.includes(w))) return false;
+  return !exc.some((w) => hay.includes(w));
+}
+
+/* ------------------------------------------------------------ kreator */
+let W = null;
+
+function emptyFeed() {
+  return { id: '', name: '', url: '', js: false, type: 'css', item: '', fields: {}, include: [], exclude: [], max_items: 30, interval_min: 60, enabled: true };
+}
+
+function viewWizard(editId) {
+  const q = location.hash.split('?')[1] || '';
+  const existing = editId ? S.cfg.feeds.find((f) => f.id === editId) : null;
+  if (editId && !existing) { $app.innerHTML = '<div class="card">Nie ma takiego kanału.</div>'; return; }
+  const feed = existing ? JSON.parse(JSON.stringify(existing)) : emptyFeed();
+  if (!existing && q === 'rss') { feed.source = 'rss'; feed.urls = []; delete feed.item; delete feed.fields; delete feed.type; }
+  W = { feed, edit: !!existing, manual: q === 'reczny' || !!existing, doc: null, base: feed.url, mode: 'item', cands: [], candIdx: 0, info: null };
+  if (feed.source === 'rss') return renderRssWizard();
+  renderWizard();
+}
+
+function renderWizard() {
+  const f = W.feed;
+  $app.innerHTML = `
+  <div class="card">
+    <h1>${W.edit ? `Edycja: ${esc(f.name)}` : 'Nowy kanał ze strony'}</h1>
+    <div class="actions" style="margin-top:10px">
+      <input id="w-url" type="url" placeholder="https://adres-strony.pl/aktualnosci" value="${esc(f.url)}" style="flex:1;min-width:280px">
+      <label class="inline"><input id="w-js" type="checkbox" ${f.js ? 'checked' : ''}> renderuj JavaScript</label>
+      <button class="primary" id="w-detect">${W.edit ? 'Wczytaj podgląd' : 'Wykryj'}</button>
+    </div>
+    <p id="w-progress" class="small muted">Podaj adres strony z listą artykułów (np. blog, aktualności). Pobranie podglądu trwa zwykle 30–60 s, bo robi to serwer GitHuba.</p>
+  </div>
+  <div class="wizard">
+    <div class="picker-wrap">
+      <div class="picker-bar" id="w-bar">
+        <span class="small muted">Klikaj w podglądzie:</span>
+        <button data-mode="item">1. Wpis</button>
+        ${FIELDS.map(([k, n]) => `<button data-mode="${k}">${n}</button>`).join('')}
+        <span class="sep"></span>
+        <button id="w-wider" title="Zaznacz większy blok jako wpis">⤢ większy</button>
+        <button id="w-narrower" title="Zaznacz mniejszy blok">⤡ mniejszy</button>
+      </div>
+      <iframe class="snap" id="w-frame" sandbox="allow-same-origin" title="Podgląd strony"></iframe>
+    </div>
+    <div class="side">
+      <div class="card" id="w-found" hidden></div>
+      <div class="card">
+        <h2>Selektory</h2>
+        <div class="actions small" style="margin-bottom:6px">
+          <label class="inline"><input type="radio" name="w-type" value="css" ${f.type !== 'xpath' ? 'checked' : ''}> CSS</label>
+          <label class="inline"><input type="radio" name="w-type" value="xpath" ${f.type === 'xpath' ? 'checked' : ''}> XPath</label>
+        </div>
+        <div class="field-row"><span>Wpis</span><input id="w-item" type="text" value="${esc(f.item)}" placeholder="article.post"><em class="small muted" id="w-count"></em></div>
+        ${FIELDS.map(([k, n]) => `<div class="field-row"><span>${n}</span><input data-f="${k}" data-p="sel" type="text" value="${esc(f.fields?.[k]?.sel || '')}" placeholder="${k === 'title' || k === 'link' ? 'auto' : '—'}"><input data-f="${k}" data-p="attr" type="text" value="${esc(f.fields?.[k]?.attr || '')}" placeholder="atrybut"></div>`).join('')}
+        <p class="small muted">Pola są względne wobec wpisu. W XPath zaczynaj od kropki, np. <code>.//h2</code>. Atrybut: np. <code>href</code>, <code>src</code>, <code>datetime</code>.</p>
+      </div>
+      <div class="card">
+        <h2>Podgląd kanału <span class="small muted" id="w-pcount"></span></h2>
+        <div class="preview-items" id="w-items"><p class="small muted">Wpisy pojawią się po wczytaniu podglądu i wskazaniu wpisu.</p></div>
+      </div>
+      <div class="card">
+        <h2>Ustawienia kanału</h2>
+        <label>Nazwa</label><input id="w-name" type="text" value="${esc(f.name)}" placeholder="np. Blog kancelarii X – zamówienia">
+        <label>Identyfikator (adres pliku)</label><input id="w-id" type="text" value="${esc(f.id)}" ${W.edit ? 'disabled' : ''} placeholder="z nazwy">
+        <label>Tylko wpisy zawierające (po przecinku)</label><input id="w-inc" type="text" value="${esc((f.include || []).join(', '))}" placeholder="np. KIO, wadium, Pzp">
+        <label>Pomijaj wpisy zawierające</label><input id="w-exc" type="text" value="${esc((f.exclude || []).join(', '))}" placeholder="np. webinar, życzenia">
+        <div class="grid2">
+          <div><label>Maks. wpisów z jednego pobrania</label><input id="w-max" type="number" min="1" max="100" value="${f.max_items || 30}"></div>
+          <div><label>Sprawdzaj</label><select id="w-int">${INTERVALS.map(([v, n]) => `<option value="${v}" ${+f.interval_min === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+        </div>
+        <div class="actions" style="margin-top:14px">
+          <button class="primary" id="w-save">Zapisz kanał</button>
+          <a class="btn" href="#/">Anuluj</a>
+        </div>
+        <p id="w-savemsg" class="small"></p>
+      </div>
+    </div>
+  </div>`;
+
+  document.getElementById('w-detect').onclick = runPreview;
+  document.getElementById('w-bar').querySelectorAll('[data-mode]').forEach((b) => (b.onclick = () => setMode(b.dataset.mode)));
+  document.getElementById('w-wider').onclick = () => shiftCand(1);
+  document.getElementById('w-narrower').onclick = () => shiftCand(-1);
+  document.getElementById('w-item').oninput = (e) => { f.item = e.target.value.trim(); W.cands = []; refresh(); };
+  $app.querySelectorAll('input[data-f]').forEach((inp) => (inp.oninput = () => {
+    const k = inp.dataset.f; f.fields ||= {}; f.fields[k] ||= { sel: '', attr: '' };
+    f.fields[k][inp.dataset.p] = inp.value.trim(); refresh();
+  }));
+  $app.querySelectorAll('input[name=w-type]').forEach((r) => (r.onchange = () => { f.type = r.value; refresh(); }));
+  const listInput = (id, key) => (document.getElementById(id).oninput = (e) => { f[key] = e.target.value.split(',').map((s) => s.trim()).filter(Boolean); refresh(); });
+  listInput('w-inc', 'include'); listInput('w-exc', 'exclude');
+  document.getElementById('w-name').oninput = (e) => {
+    f.name = e.target.value;
+    if (!W.edit && !W.idTouched) document.getElementById('w-id').value = slug(f.name);
+  };
+  document.getElementById('w-id').oninput = () => (W.idTouched = true);
+  document.getElementById('w-save').onclick = saveFeed;
+  setMode('item');
+  if (W.edit && f.url) document.getElementById('w-progress').textContent = 'Kliknij „Wczytaj podgląd”, żeby klikać w stronę. Selektory możesz też zmieniać ręcznie.';
+}
+
+function setMode(m) {
+  W.mode = m;
+  document.querySelectorAll('#w-bar [data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === m));
+}
+
+async function runPreview() {
+  const f = W.feed;
+  const url = document.getElementById('w-url').value.trim();
+  if (!/^https?:\/\//.test(url)) { toast('Podaj pełny adres zaczynający się od https://'); return; }
+  f.url = url; f.js = document.getElementById('w-js').checked;
+  const prog = document.getElementById('w-progress');
+  const btn = document.getElementById('w-detect'); btn.disabled = true;
+  const req = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const t0 = Date.now();
+  try {
+    await dispatch('preview.yml', { url, req, js: f.js ? 'true' : 'false' });
+    let info = null;
+    while (!info) {
+      prog.innerHTML = `<span class="spinner"></span> Serwer GitHuba pobiera stronę… ${Math.round((Date.now() - t0) / 1000)} s`;
+      await sleep(4000);
+      try { info = JSON.parse(await getRaw(`${req}.json`, 'podglad')); } catch (e) { if (e.status !== 404) throw e; }
+      if (Date.now() - t0 > 240000) throw new Error('Podgląd nie przyszedł w 4 minuty. Sprawdź zakładkę Actions w repozytorium.');
+    }
+    W.info = info;
+    if (!info.ok) throw new Error(`Nie udało się pobrać strony: ${info.error}`);
+    const html = await getRaw(`${req}.html`, 'podglad');
+    W.base = info.final_url || url;
+    prog.innerHTML = `Wczytano „${esc(info.title || url)}”. ${f.item ? '' : 'Wybierz podpowiedź po prawej albo kliknij w podglądzie pierwszy wpis z listy.'}`;
+    showFound(info);
+    await loadFrame(html);
+    if (!f.item && info.suggestions?.length && !W.manual) applySuggestion(0);
+  } catch (e) {
+    prog.innerHTML = `<span class="err-text">${esc(e.message)}</span>`;
+  } finally { btn.disabled = false; }
+}
+
+function showFound(info) {
+  const box = document.getElementById('w-found');
+  const feeds = info.feeds || [];
+  const sugg = info.suggestions || [];
+  if (!feeds.length && !sugg.length) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = `
+    ${feeds.length ? `<div class="hint"><b>Ta strona ma już kanał RSS:</b>${feeds.map((x, i) => `<div style="margin-top:6px"><span class="feedurl">${esc(x.url)}</span>
+      <div class="actions" style="margin-top:4px"><button data-copy="${i}">Kopiuj</button><button data-rss="${i}">Filtruj go słowami</button></div></div>`).join('')}
+      <p class="small" style="margin:6px 0 0">Możesz go dodać do czytnika bez kreatora albo zrobić wersję z filtrem.</p></div>` : ''}
+    ${sugg.length ? `<h3>Podpowiedzi: co jest wpisem</h3>${sugg.map((s, i) => `<div class="sugg" data-s="${i}"><code>${esc(s.item)}</code> <span class="small muted">· ${s.count} wpisów</span>
+      <div class="small muted">${esc((s.examples || []).slice(0, 2).join(' · '))}</div></div>`).join('')}` : ''}`;
+  box.querySelectorAll('[data-copy]').forEach((b) => (b.onclick = () => { navigator.clipboard.writeText(feeds[b.dataset.copy].url); toast('Skopiowano'); }));
+  box.querySelectorAll('[data-rss]').forEach((b) => (b.onclick = () => {
+    const x = feeds[b.dataset.rss];
+    W.feed = { ...emptyFeed(), source: 'rss', urls: [x.url], name: W.feed.name || x.title || info.title || '' };
+    delete W.feed.item; delete W.feed.fields; delete W.feed.type; delete W.feed.url;
+    renderRssWizard();
+  }));
+  box.querySelectorAll('[data-s]').forEach((d) => (d.onclick = () => applySuggestion(+d.dataset.s)));
+}
+
+function applySuggestion(i) {
+  const s = W.info.suggestions[i];
+  const f = W.feed;
+  f.type = 'css'; f.item = s.item; f.fields = JSON.parse(JSON.stringify(s.fields || {}));
+  if (!f.name) {
+    f.name = W.info.title || '';
+    const n = document.getElementById('w-name'); if (n) { n.value = f.name; if (!W.edit) document.getElementById('w-id').value = slug(f.name); }
+  }
+  W.cands = [];
+  syncInputs();
+  document.querySelectorAll('.sugg').forEach((d) => d.classList.toggle('sel', +d.dataset.s === i));
+  refresh();
+}
+
+function syncInputs() {
+  const f = W.feed;
+  document.getElementById('w-item').value = f.item || '';
+  $app.querySelectorAll('input[data-f]').forEach((inp) => (inp.value = f.fields?.[inp.dataset.f]?.[inp.dataset.p] || ''));
+  $app.querySelectorAll('input[name=w-type]').forEach((r) => (r.checked = r.value === (f.type || 'css')));
+}
+
+const FRAME_CSS = `
+  .rk-item { outline: 2px dashed #2563eb !important; outline-offset: 2px; background: rgba(37,99,235,.05) !important; }
+  .rk-first { outline: 3px solid #2563eb !important; }
+  .rk-field { outline: 2px solid #16a34a !important; background: rgba(22,163,74,.10) !important; }
+  .rk-hover { outline: 2px solid #f26522 !important; cursor: crosshair !important; }
+  * { cursor: crosshair !important; }`;
+
+function cleanSnapshot(html) {
+  const d = new DOMParser().parseFromString(html, 'text/html');
+  d.querySelectorAll('script,iframe,object,embed,frame,frameset,meta[http-equiv]').forEach((e) => e.remove());
+  d.querySelectorAll('*').forEach((el) => {
+    for (const a of [...el.attributes]) {
+      if (/^on/i.test(a.name) || /javascript:/i.test(a.value.replace(/\s/g, ''))) el.removeAttribute(a.name);
+    }
+  });
+  const st = d.createElement('style'); st.textContent = FRAME_CSS; d.head.appendChild(st);
+  return '<!DOCTYPE html>' + d.documentElement.outerHTML;
+}
+
+function loadFrame(html) {
+  return new Promise((resolve) => {
+    const fr = document.getElementById('w-frame');
+    fr.onload = () => {
+      const doc = fr.contentDocument; W.doc = doc;
+      let last = null;
+      doc.addEventListener('mouseover', (e) => { last?.classList.remove('rk-hover'); last = e.target; last.classList.add('rk-hover'); }, true);
+      doc.addEventListener('mouseout', () => last?.classList.remove('rk-hover'), true);
+      const block = (e) => { e.preventDefault(); e.stopPropagation(); };
+      doc.addEventListener('submit', block, true);
+      doc.addEventListener('auxclick', block, true);
+      doc.addEventListener('click', (e) => { block(e); pick(e.target); }, true);
+      refresh(); resolve();
+    };
+    fr.srcdoc = cleanSnapshot(html);
+  });
+}
+
+function hasLink(el) { return el.matches('a[href]') || !!el.querySelector('a[href]'); }
+
+function itemCandidates(el) {
+  const out = [];
+  for (let cur = el; cur && cur.tagName && !['BODY', 'HTML'].includes(cur.tagName); cur = cur.parentElement) {
+    const s = sig(cur);
+    let m; try { m = [...W.doc.querySelectorAll(s)].filter(hasLink); } catch { continue; }
+    if (m.length < 2 || m.length > 300 || !hasLink(cur)) continue;
+    if (m.some((a) => m.some((b) => a !== b && a.contains(b)))) continue;
+    if (out.length && out[out.length - 1].sel === s) continue;
+    out.push({ sel: s, count: m.length });
+  }
+  return out;
+}
+
+function pick(el) {
+  if (!el || el.nodeType !== 1) return;
+  el.classList.remove('rk-hover');
+  const f = W.feed;
+  if (W.mode === 'item') {
+    const c = itemCandidates(el);
+    if (!c.length) { toast('Nie widzę tu powtarzających się bloków z linkami. Kliknij w inny wpis albo wpisz selektor ręcznie.'); return; }
+    // największy blok, który powtarza się prawie tyle razy co najmniejszy
+    let best = 0;
+    c.forEach((x, i) => { if (x.count >= Math.max(2, Math.floor(c[0].count * 0.7))) best = i; });
+    W.cands = c; W.candIdx = best;
+    f.type = 'css'; f.item = c[best].sel;
+    if (!f.fields || !Object.keys(f.fields).length) f.fields = {};
+    syncInputs(); refresh();
+    toast(`Wpis: ${f.item} (${c[best].count} na stronie). Teraz kliknij Tytuł, Datę itd. — albo zostaw automat.`, 5000);
+    return;
+  }
+  const items = selectAll(W.doc, f.item, f.type).filter((n) => n.nodeType === 1);
+  const item = items.find((it) => it.contains(el));
+  if (!item) { toast('Kliknij w środek któregoś z niebieskich wpisów.'); return; }
+  let target = el, attr = '';
+  if (W.mode === 'link') { target = el.closest('a[href]') && item.contains(el.closest('a[href]')) ? el.closest('a[href]') : el.querySelector('a[href]') || el; attr = 'href'; }
+  if (W.mode === 'image') { target = el.tagName === 'IMG' ? el : el.querySelector('img') || el; attr = 'src'; }
+  if (W.mode === 'date' && target.getAttribute('datetime')) attr = 'datetime';
+  if (f.type === 'xpath') {
+    toast('Klikanie tworzy selektory CSS — przełączam kanał na CSS.');
+    f.type = 'css';
+    const c = itemCandidates(item); f.item = c[0]?.sel || sig(item);
+  }
+  f.fields ||= {};
+  f.fields[W.mode] = { sel: relSelector(item, target), attr };
+  syncInputs(); refresh();
+  const next = { title: 'link', link: 'date', date: 'description', description: 'image' }[W.mode];
+  if (next) setMode(next);
+}
+
+function shiftCand(d) {
+  if (!W.cands.length) { toast('Najpierw kliknij w podglądzie jakiś wpis (tryb „1. Wpis”).'); return; }
+  W.candIdx = Math.min(W.cands.length - 1, Math.max(0, W.candIdx + d));
+  W.feed.item = W.cands[W.candIdx].sel; syncInputs(); refresh();
+}
+
+function refresh() {
+  const f = W.feed;
+  const box = document.getElementById('w-items');
+  const cnt = document.getElementById('w-count');
+  if (!W.doc) { cnt.textContent = ''; return; }
+  W.doc.querySelectorAll('.rk-item,.rk-field,.rk-first').forEach((e) => e.classList.remove('rk-item', 'rk-field', 'rk-first'));
+  if (!f.item) { cnt.textContent = ''; box.innerHTML = '<p class="small muted">Wskaż wpis: kliknij w podglądzie tytuł pierwszego artykułu na liście.</p>'; return; }
+  const items = selectAll(W.doc, f.item, f.type).filter((n) => n.nodeType === 1);
+  cnt.textContent = `${items.length} szt.`;
+  items.forEach((it, i) => it.classList.add('rk-item', ...(i === 0 ? ['rk-first'] : [])));
+  const data = items.map((it) => {
+    const o = {}; FIELDS.forEach(([k]) => (o[k] = fieldValue(it, f.fields?.[k], f.type, k, W.base)));
+    return o;
+  }).filter((o) => o.title || o.link);
+  items.slice(0, 3).forEach((it) => FIELDS.forEach(([k]) => {
+    const sp = f.fields?.[k]; if (!sp?.sel) return;
+    const n = selectAll(it, sp.sel, f.type)[0]; if (n && n.nodeType === 1) n.classList.add('rk-field');
+  }));
+  const pass = data.filter((o) => passesFilters(o, f)).length;
+  document.getElementById('w-pcount').textContent = `· ${pass} z ${data.length}${pass !== data.length ? ' po filtrach' : ''}`;
+  box.innerHTML = data.length ? data.slice(0, 40).map((o) => `<div class="pi ${passesFilters(o, f) ? '' : 'filtered'}">
+      <b>${esc(o.title || '(bez tytułu)')}</b>
+      ${o.date ? `<div class="meta">📅 ${esc(o.date)}</div>` : ''}
+      ${o.description ? `<div>${esc(o.description.slice(0, 160))}</div>` : ''}
+      <div class="meta">${esc(o.link || '— brak linku —')}${o.image ? ' · 🖼' : ''}</div></div>`).join('')
+    : '<p class="err-text">Selektor nic nie znajduje.</p>';
+}
+
+function readCommon(f) {
+  f.name = document.getElementById('w-name').value.trim();
+  if (!W.edit) f.id = slug(document.getElementById('w-id').value.trim() || f.name);
+  f.max_items = Math.min(100, Math.max(1, +document.getElementById('w-max').value || 30));
+  f.interval_min = +document.getElementById('w-int').value;
+  const list = (id) => document.getElementById(id).value.split(',').map((s) => s.trim()).filter(Boolean);
+  f.include = list('w-inc'); f.exclude = list('w-exc');
+}
+
+async function persist(f) {
+  const msg = document.getElementById('w-savemsg');
+  if (!W.edit && S.cfg.feeds.some((x) => x.id === f.id)) { msg.innerHTML = '<span class="err-text">Kanał o takim identyfikatorze już istnieje – zmień go.</span>'; return; }
+  msg.innerHTML = '<span class="spinner"></span> Zapisuję…';
+  // usuń puste pola
+  if (f.fields) for (const k of Object.keys(f.fields)) if (!f.fields[k].sel && !f.fields[k].attr) delete f.fields[k];
+  try {
+    await saveConfig((c) => {
+      const i = c.feeds.findIndex((x) => x.id === f.id);
+      if (i >= 0) c.feeds[i] = f; else c.feeds.push(f);
+    }, `${W.edit ? 'Zmień' : 'Dodaj'} kanał ${f.id}`);
+    await sleep(1500);
+    await dispatch('feeds.yml', { only: f.id, force: 'true' });
+    toast(`Zapisano. Kanał będzie gotowy za ok. minutę: ${feedUrl(f.id)}`, 6000);
+    location.hash = '#/';
+    pollStatus();
+  } catch (e) { msg.innerHTML = `<span class="err-text">${esc(e.message)}</span>`; }
+}
+
+function saveFeed() {
+  const f = W.feed;
+  f.url = document.getElementById('w-url').value.trim() || f.url;
+  f.js = document.getElementById('w-js').checked;
+  readCommon(f);
+  const msg = document.getElementById('w-savemsg');
+  if (!/^https?:\/\//.test(f.url || '')) { msg.innerHTML = '<span class="err-text">Brakuje adresu strony.</span>'; return; }
+  if (!f.item) { msg.innerHTML = '<span class="err-text">Wskaż, co jest wpisem (selektor „Wpis”).</span>'; return; }
+  if (!f.name) { msg.innerHTML = '<span class="err-text">Nadaj kanałowi nazwę.</span>'; return; }
+  persist(f);
+}
+
+/* ---------- kanał-filtr z istniejących RSS */
+function renderRssWizard() {
+  const f = W.feed;
+  $app.innerHTML = `
+  <div class="card" style="max-width:820px">
+    <h1>${W.edit ? `Edycja: ${esc(f.name)}` : 'Filtr istniejących kanałów RSS'}</h1>
+    <p class="muted">Łączy jeden lub kilka kanałów RSS/Atom w jeden i zostawia tylko wpisy z wybranymi słowami. Przydaje się np. dla kancelarii, które piszą o wielu dziedzinach.</p>
+    <label>Adresy kanałów (każdy w osobnej linii)</label>
+    <textarea id="r-urls" placeholder="https://kancelaria.pl/feed/">${esc((f.urls || []).join('\n'))}</textarea>
+    <label>Nazwa</label><input id="w-name" type="text" value="${esc(f.name)}">
+    <label>Identyfikator (adres pliku)</label><input id="w-id" type="text" value="${esc(f.id)}" ${W.edit ? 'disabled' : ''} placeholder="z nazwy">
+    <label>Tylko wpisy zawierające (po przecinku)</label><input id="w-inc" type="text" value="${esc((f.include || []).join(', '))}" placeholder="np. zamówie, Pzp, KIO, przetarg">
+    <p class="small muted">Wystarczy początek słowa: „zamówie” złapie „zamówienia”, „zamówień”, „zamówieniach”.</p>
+    <label>Pomijaj wpisy zawierające</label><input id="w-exc" type="text" value="${esc((f.exclude || []).join(', '))}">
+    <div class="grid2">
+      <div><label>Maks. wpisów z jednego pobrania</label><input id="w-max" type="number" min="1" max="100" value="${f.max_items || 30}"></div>
+      <div><label>Sprawdzaj</label><select id="w-int">${INTERVALS.map(([v, n]) => `<option value="${v}" ${+f.interval_min === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    </div>
+    <div class="actions" style="margin-top:14px"><button class="primary" id="w-save">Zapisz kanał</button><a class="btn" href="#/">Anuluj</a></div>
+    <p id="w-savemsg" class="small"></p>
+  </div>`;
+  document.getElementById('w-name').oninput = (e) => { if (!W.edit && !W.idTouched) document.getElementById('w-id').value = slug(e.target.value); };
+  document.getElementById('w-id').oninput = () => (W.idTouched = true);
+  if (!W.edit && f.name) document.getElementById('w-id').value = slug(f.name);
+  document.getElementById('w-save').onclick = () => {
+    f.urls = document.getElementById('r-urls').value.split('\n').map((s) => s.trim()).filter(Boolean);
+    readCommon(f);
+    const msg = document.getElementById('w-savemsg');
+    if (!f.urls.length || !f.urls.every((u) => /^https?:\/\//.test(u))) { msg.innerHTML = '<span class="err-text">Podaj co najmniej jeden pełny adres kanału.</span>'; return; }
+    if (!f.name) { msg.innerHTML = '<span class="err-text">Nadaj kanałowi nazwę.</span>'; return; }
+    f.source = 'rss'; f.url = f.urls[0];
+    persist(f);
+  };
+}
+
+route();

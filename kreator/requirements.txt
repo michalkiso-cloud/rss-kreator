@@ -1,0 +1,5 @@
+requests>=2.31
+lxml>=5.0
+cssselect>=1.2
+dateparser>=1.2
+feedparser>=6.0
