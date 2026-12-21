@@ -70,7 +70,7 @@
       "include": [],
       "exclude": [],
       "max_items": 30,
-      "interval_min": 60,
+      "interval_min": 720,
       "enabled": true
     },
     {
