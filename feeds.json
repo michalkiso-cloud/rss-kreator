@@ -4,29 +4,6 @@
   },
   "feeds": [
     {
-      "id": "jmgj-blog",
-      "name": "JMGJ – kancelaria ZP (wpisy)",
-      "url": "https://jmgj.pl",
-      "js": false,
-      "type": "css",
-      "item": "h3.elementor-post__title",
-      "fields": {
-        "title": {
-          "sel": "a",
-          "attr": ""
-        },
-        "link": {
-          "sel": "a",
-          "attr": "href"
-        }
-      },
-      "include": [],
-      "exclude": [],
-      "max_items": 30,
-      "interval_min": 360,
-      "enabled": true
-    },
-    {
       "id": "zp-blogi-filtr",
       "name": "Blogi ZP – połączone kanały",
       "source": "rss",
