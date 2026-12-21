@@ -2,5 +2,41 @@
   "settings": {
     "pages_url": ""
   },
-  "feeds": []
+  "feeds": [
+    {
+      "id": "portal-zp-nowosci",
+      "name": "Portal ZP – Nowości",
+      "url": "https://www.portalzp.pl/nowosci-6",
+      "js": false,
+      "type": "css",
+      "item": "div.list-view div.index-item",
+      "fields": {
+        "title": {
+          "sel": "h4",
+          "attr": ""
+        },
+        "link": {
+          "sel": "a",
+          "attr": "href"
+        },
+        "date": {
+          "sel": "li.doc-date",
+          "attr": ""
+        },
+        "description": {
+          "sel": "p.doc-lead-content",
+          "attr": ""
+        },
+        "image": {
+          "sel": "img.doc-main-img.img-responsive",
+          "attr": "src"
+        }
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 60,
+      "enabled": true
+    }
+  ]
 }
