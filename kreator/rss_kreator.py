@@ -278,6 +278,9 @@ def extract_page(feed: dict) -> list[dict]:
     return items
 
 
+FEED_DIAG: dict[str, str] = {}
+
+
 def extract_rss(feed: dict) -> list[dict]:
     import feedparser
     items = []
@@ -285,6 +288,14 @@ def extract_rss(feed: dict) -> list[dict]:
         r = _session.get(url, timeout=TIMEOUT)
         r.raise_for_status()
         parsed = feedparser.parse(r.content)
+        if not parsed.entries:
+            # zapisz, co właściwie przyszło – łatwiej odróżnić antybota od pustego kanału
+            head = r.text[:3000]
+            m = re.search(r"<title[^>]*>(.*?)</title>", head, re.S | re.I)
+            what = text_of(m.group(1))[:80] if m else text_of(re.sub(r"<[^>]+>", " ", head))[:80]
+            print(f"  {url}: HTTP {r.status_code}, {r.headers.get('content-type', '?')}, "
+                  f"{len(r.content)} B, początek: {what!r}")
+            FEED_DIAG[url] = f"HTTP {r.status_code}, {r.headers.get('content-type', '?').split(';')[0]}, „{what}”"
         for e in parsed.entries:
             date = ""
             for key in ("published_parsed", "updated_parsed"):
@@ -601,8 +612,10 @@ def build(only: str | None, force: bool, runner: str = "github") -> int:
             fresh = [i for i in fresh if match_filters(i, feed)]
             if total == 0 and src != "zmiany":
                 if feed.get("source") == "rss":
+                    diag = "; ".join(FEED_DIAG.get(u, "") for u in (feed.get("urls") or [feed.get("url")]) if FEED_DIAG.get(u))
                     raise RuntimeError("Kanał nie zwrócił żadnych wpisów – serwer mógł dostać stronę weryfikacji "
-                                       "(antybot) zamiast RSS. Spróbuj opcji „pobieraj z telefonu”.")
+                                       "(antybot) zamiast RSS" + (f". Odpowiedź: {diag}" if diag else "") +
+                                       ("." if runner == "telefon" else ". Spróbuj opcji „pobieraj z telefonu”."))
                 raise RuntimeError("Selektor nie znalazł żadnego wpisu – strona mogła zmienić wygląd "
                                    "albo pokazać weryfikację (antybot).")
             if runner == "telefon":

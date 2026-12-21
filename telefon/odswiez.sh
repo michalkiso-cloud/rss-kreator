@@ -21,7 +21,9 @@ echo "== $(date '+%Y-%m-%d %H:%M:%S')"
 cd "$DIR" || exit 1
 for i in 1 2 3; do
   git fetch -q --depth=1 origin main && git reset -q --hard origin/main || { sleep 20; continue; }
-  python kreator/rss_kreator.py build --runner telefon
+  # ręczne uruchomienie (--pokaz) odświeża wszystko od razu, automatyczne – według częstotliwości kanału
+  if [ "$1" = "--pokaz" ]; then python kreator/rss_kreator.py build --runner telefon --force
+  else python kreator/rss_kreator.py build --runner telefon; fi
   git add docs/feeds docs/status-telefon.json; [ -d stan ] && git add stan
   if git diff --cached --quiet; then echo "Bez zmian"; break; fi
   git commit -q -m "Kanały z telefonu: odświeżenie"
