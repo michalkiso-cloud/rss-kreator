@@ -23,14 +23,7 @@
    "errors_in_row": 0,
    "last_run": "2026-12-21T08:38:35Z",
    "duration_s": 1.6
-  },
-  "noweprzetargi": {
-   "state": "błąd",
-   "error": "RuntimeError: Selektor nie znalazł żadnego wpisu – strona mogła zmienić wygląd.",
-   "errors_in_row": 2,
-   "last_run": "2026-12-21T09:14:06Z",
-   "duration_s": 0.6
   }
  },
- "updated": "2026-12-21T09:14:07Z"
+ "updated": "2026-12-21T09:16:16Z"
 }
