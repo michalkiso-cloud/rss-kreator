@@ -10,5 +10,6 @@
     <outline type="rss" text="NowePrzetargi.pl" title="NowePrzetargi.pl" xmlUrl="/feeds/noweprzetargi.xml" htmlUrl="https://noweprzetargi.pl/feed/"/>
     <outline type="rss" text="UZP – aktualności, informacje, wydarzenia" title="UZP – aktualności, informacje, wydarzenia" xmlUrl="/feeds/uzp-zmiany.xml" htmlUrl="https://www.gov.pl/web/uzp/aktualnosci"/>
     <outline type="rss" text="UZP – repozytorium wiedzy (spis treści i wszystkie podstrony)" title="UZP – repozytorium wiedzy (spis treści i wszystkie podstrony)" xmlUrl="/feeds/uzp-repozytorium.xml" htmlUrl="https://www.gov.pl/web/uzp/spis-tresci"/>
+    <outline type="rss" text="Kancelaria JMGJ" title="Kancelaria JMGJ" xmlUrl="/feeds/kancelaria-jmgj.xml" htmlUrl="https://jmgj.pl/wiedza-i-aktualnosci/"/>
   </body>
 </opml>

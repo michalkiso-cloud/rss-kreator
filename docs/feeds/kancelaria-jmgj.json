@@ -1,0 +1,89 @@
+{
+ "version": "https://jsonfeed.org/version/1.1",
+ "title": "Kancelaria JMGJ",
+ "home_page_url": "https://jmgj.pl/wiedza-i-aktualnosci/",
+ "feed_url": null,
+ "description": "",
+ "items": [
+  {
+   "id": "0982ec1493540950",
+   "url": "https://jmgj.pl/przystapienie-do-kio-zmiany-pzp-2026/",
+   "title": "Przystąpienie do KIO. Trzy dni i zmienne reguły.",
+   "content_text": "",
+   "date_published": "2026-12-02T00:00:00Z",
+   "_first_seen": "2026-12-21T09:55:50Z"
+  },
+  {
+   "id": "90e12202e2ebfe6f",
+   "url": "https://jmgj.pl/10-lat-jmgj-zmiany-pzp/",
+   "title": "10 lat JMGJ. PZP się zmienia. Zmieniają się też pytania i potrzeby Klientów.",
+   "content_text": "",
+   "date_published": "2026-11-27T00:00:00Z",
+   "_first_seen": "2026-12-21T09:55:50Z"
+  },
+  {
+   "id": "5818fe2649f41980",
+   "url": "https://jmgj.pl/5-problemow-zwiazanych-ze-zmianami-pzp-o-ktore-pytaja-wykonawcy-co-warto-sprawdzic-przed-2027-rokiem/",
+   "title": "5 problemów związanych ze zmianami PZP, o które pytają wykonawcy. Co warto sprawdzić przed 2027 rokiem?",
+   "content_text": "",
+   "date_published": "2026-11-27T00:00:00Z",
+   "_first_seen": "2026-12-21T09:55:50Z"
+  },
+  {
+   "id": "fb52ba8b38db4240",
+   "url": "https://jmgj.pl/zmiany-pzp-2026-2027-pytania-odpowiedzi-faq/",
+   "title": "Zmiany w PZP 2026/2027 – najczęstsze pytania wykonawców i zamawiających [FAQ]",
+   "content_text": "",
+   "date_published": "2026-11-23T00:00:00Z",
+   "_first_seen": "2026-12-21T09:55:50Z"
+  },
+  {
+   "id": "8fbe5e966e76ac70",
+   "url": "https://jmgj.pl/3208-2/",
+   "title": "PZP 2027 dla zamawiających – jak przygotować postępowania? 5 najważniejszych kwestii",
+   "content_text": "",
+   "date_published": "2026-11-13T00:00:00Z",
+   "_first_seen": "2026-12-21T09:55:50Z"
+  },
+  {
+   "id": "0046628feebac4fa",
+   "url": "https://jmgj.pl/pzp-2027-dla-wykonawcow/",
+   "title": "PZP 2027 dla wykonawców. Jak przygotować ofertę i bronić szansy na kontrakt?",
+   "content_text": "",
+   "date_published": "2026-11-12T00:00:00Z",
+   "_first_seen": "2026-12-21T09:55:50Z"
+  },
+  {
+   "id": "2015f2ce40090f1d",
+   "url": "https://jmgj.pl/zmiany-pzp-2027/",
+   "title": "PZP 2026/2027 – najważniejsze obowiązujące i projektowane zmiany. Co powinni wiedzieć wykonawcy i zamawiający",
+   "content_text": "",
+   "date_published": "2026-11-09T00:00:00Z",
+   "_first_seen": "2026-12-21T09:55:50Z"
+  },
+  {
+   "id": "d1135e30f4b702d8",
+   "url": "https://jmgj.pl/tajemnica-przedsiebiorstwa-w-zamowieniach-publicznych/",
+   "title": "Tajemnica przedsiębiorstwa w zamówieniach publicznych – kiedy zastrzeżenie informacji jest skuteczne, a kiedy zamawiający powinien je odtajnić?",
+   "content_text": "",
+   "date_published": "2026-11-06T00:00:00Z",
+   "_first_seen": "2026-12-21T09:55:50Z"
+  },
+  {
+   "id": "4de197a60290179b",
+   "url": "https://jmgj.pl/jak-powstala-jmgj-czyli-o-tym-jak-zamienilysmy-szpilki-na-trampki/",
+   "title": "Jak powstała JMGJ, czyli o tym, jak zamieniłyśmy szpilki na trampki.",
+   "content_text": "",
+   "date_published": "2026-11-04T00:00:00Z",
+   "_first_seen": "2026-12-21T09:55:50Z"
+  },
+  {
+   "id": "d04f41cc92e1f4f3",
+   "url": "https://jmgj.pl/doswiadczenie-w-przetargach-budowlanych-od-2027-roku-co-zmieniaja-nowe-przepisy/",
+   "title": "Doświadczenie w przetargach budowlanych od 2027 roku. Co zmieniają nowe przepisy?",
+   "content_text": "",
+   "date_published": "2026-11-03T00:00:00Z",
+   "_first_seen": "2026-12-21T09:55:50Z"
+  }
+ ]
+}
