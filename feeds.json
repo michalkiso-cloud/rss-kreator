@@ -2,21 +2,5 @@
   "settings": {
     "pages_url": ""
   },
-  "feeds": [
-    {
-      "id": "zp-blogi-filtr",
-      "name": "Blogi ZP – połączone kanały",
-      "source": "rss",
-      "url": "https://stowarzyszeniepzp.pl/feed/",
-      "urls": [
-        "https://stowarzyszeniepzp.pl/feed/",
-        "https://gjw.pl/blog-zamowienia/feed/"
-      ],
-      "include": [],
-      "exclude": [],
-      "max_items": 50,
-      "interval_min": 120,
-      "enabled": true
-    }
-  ]
+  "feeds": []
 }
