@@ -448,6 +448,37 @@
       "max_items": 30,
       "interval_min": 720,
       "enabled": true
+    },
+    {
+      "id": "legia-warszawa-wiadomosci-informacje-zdj",
+      "name": "Legia Warszawa - wiadomości, informacje, zdjęcia",
+      "url": "https://przegladsportowy.onet.pl/legia-warszawa",
+      "js": false,
+      "type": "xpath",
+      "item": "//h3[contains(concat(' ',normalize-space(@class),' '),' ods-m-card-title ')][contains(concat(' ',normalize-space(@class),' '),' ods-m-card-title--dark ')]/parent::*/parent::*/parent::*/parent::div[contains(concat(' ',normalize-space(@class),' '),' ods-c-card-wrapper ')]",
+      "fields": {
+        "title": {
+          "sel": "descendant-or-self::h3[contains(concat(' ',normalize-space(@class),' '),' ods-m-card-title ')][contains(concat(' ',normalize-space(@class),' '),' ods-m-card-title--dark ')]",
+          "attr": ""
+        },
+        "link": {
+          "sel": "descendant-or-self::h3[contains(concat(' ',normalize-space(@class),' '),' ods-m-card-title ')][contains(concat(' ',normalize-space(@class),' '),' ods-m-card-title--dark ')]/ancestor-or-self::a[@href][1]/@href",
+          "attr": ""
+        },
+        "description": {
+          "sel": "descendant-or-self::div[contains(concat(' ',normalize-space(@class),' '),' ods-o-card__lead ')]",
+          "attr": ""
+        },
+        "image": {
+          "sel": "descendant::img[@src][1]/@src",
+          "attr": ""
+        }
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 60,
+      "enabled": true
     }
   ]
 }
