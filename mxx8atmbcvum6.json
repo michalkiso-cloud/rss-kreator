@@ -1,0 +1,349 @@
+{
+ "req": "mxx8atmbcvum6",
+ "url": "https://www.portalsamorzadowy.pl/finanse/podserwis/serwis-zamowienia-publiczne,659,14.html",
+ "time": "2026-12-21T12:06:09Z",
+ "ok": true,
+ "final_url": "https://www.portalsamorzadowy.pl/finanse/podserwis/serwis-zamowienia-publiczne,659,14.html",
+ "title": "Serwis Zamówienia publiczne - informacje: samorządy, administracja, regiony - strona 2",
+ "feeds": [
+  {
+   "title": "portalsamorzadowy.pl - Informacje samorządowe",
+   "url": "https://www.portalsamorzadowy.pl/rss/samorzady.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis Nasze Rozmowy",
+   "url": "https://www.portalsamorzadowy.pl/rss/rozmowy.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis Gospodarka",
+   "url": "https://www.portalsamorzadowy.pl/rss/gospodarka.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis Inwestycje",
+   "url": "https://www.portalsamorzadowy.pl/rss/inwestycje.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis Prawo i Finanse",
+   "url": "https://www.portalsamorzadowy.pl/rss/prawo.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis Fundusze",
+   "url": "https://www.portalsamorzadowy.pl/rss/fundusze.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis Edukacja",
+   "url": "https://www.portalsamorzadowy.pl/rss/edukacja.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis Komunikacja",
+   "url": "https://www.portalsamorzadowy.pl/rss/komunikacja.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis Polityka i Społeczeństwo",
+   "url": "https://www.portalsamorzadowy.pl/rss/pis.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis Praca",
+   "url": "https://www.portalsamorzadowy.pl/rss/praca.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis Środowisko",
+   "url": "https://www.portalsamorzadowy.pl/rss/srodowisko.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis Smart City",
+   "url": "https://www.portalsamorzadowy.pl/rss/spoleczenstwo.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis Zdrowie",
+   "url": "https://www.portalsamorzadowy.pl/rss/zdrowie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis Wydarzenia",
+   "url": "https://www.portalsamorzadowy.pl/rss/wydarzenia.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis kujawsko-pomorskie",
+   "url": "https://www.portalsamorzadowy.pl/rss/kujawsko_pomorskie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis lubelskie",
+   "url": "https://www.portalsamorzadowy.pl/rss/lubelskie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis lubuskie",
+   "url": "https://www.portalsamorzadowy.pl/rss/lubuskie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis łódzkie ",
+   "url": "https://www.portalsamorzadowy.pl/rss/lodzkie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis małopolskie",
+   "url": "https://www.portalsamorzadowy.pl/rss/malopolskie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis mazowieckie",
+   "url": "https://www.portalsamorzadowy.pl/rss/mazowieckie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis opolskie",
+   "url": "https://www.portalsamorzadowy.pl/rss/opolskie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis podkarpackie",
+   "url": "https://www.portalsamorzadowy.pl/rss/podkarpackie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis podlaskie",
+   "url": "https://www.portalsamorzadowy.pl/rss/podlaskie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis pomorskie",
+   "url": "https://www.portalsamorzadowy.pl/rss/pomorskie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis śląskie",
+   "url": "https://www.portalsamorzadowy.pl/rss/slaskie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis świętokrzyskie",
+   "url": "https://www.portalsamorzadowy.pl/rss/swietokrzyskie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis warmińsko-mazurskie",
+   "url": "https://www.portalsamorzadowy.pl/rss/warminsko_mazurskie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis wielkopolskie",
+   "url": "https://www.portalsamorzadowy.pl/rss/wielkopolskie.xml",
+   "type": "application/rss+xml"
+  },
+  {
+   "title": "portalsamorzadowy.pl - Serwis zachodniopomorskie",
+   "url": "https://www.portalsamorzadowy.pl/rss/zachodniopomorskie.xml",
+   "type": "application/rss+xml"
+  }
+ ],
+ "suggestions": [
+  {
+   "item": "div.grid-item",
+   "count": 14,
+   "examples": [
+    "Nowe przepisy wywołały chaos w przetargach. „W piątek o 16 zaczyna się dramat”",
+    "Koniec z najniższą ceną. Przetargi mają działać inaczej",
+    "Unia szykuje nowe zasady przetargów. To zmieni zakupy samorządów",
+    "Martwe przepisy w zamówieniach publicznych. Gminy określają wymagania na próżno",
+    "Pociągi dużych prędkości dla PKP Intercity. 4 wykonawców w grze o szybkie pociągi"
+   ],
+   "score": 85.8,
+   "fields": {
+    "title": {
+     "sel": "h3",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "image": {
+     "sel": "img",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "li.p-submenu-list-el",
+   "count": 23,
+   "examples": [
+    "Wodociągi i kanalizacja",
+    "Energia, gaz, ciepło",
+    "Gospodarka odpadami",
+    "Usługi komunalne",
+    "Media komunalne"
+   ],
+   "score": 6.1,
+   "fields": {
+    "link": {
+     "sel": "a.p-submenu-list-link",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a.p-submenu-list-link",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "a",
+   "count": 59,
+   "examples": [
+    "Polityką Prywatności",
+    "Wybory samorządowe 2024",
+    "Zdrowy Samorząd - zgłoś projekt",
+    "Oceń Samorządowca",
+    "Gospodarka komunalna"
+   ],
+   "score": 3.5,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.p-menu-list-el-inner",
+   "count": 8,
+   "examples": [
+    "Gospodarka komunalna",
+    "Zmiany w prawie",
+    "Fundusze europejskie",
+    "Polityka i Społeczeństwo",
+    "Komunikacja społeczna"
+   ],
+   "score": 2.2,
+   "fields": {
+    "link": {
+     "sel": "a.p-menu-list-link",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a.p-menu-list-link",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.container",
+   "count": 4,
+   "examples": [
+    "Zdrowy Samorząd - zgłoś projekt",
+    "FINANSE",
+    "SERWIS ZAMÓWIENIA PUBLICZNE",
+    "Korzystanie z serwisu"
+   ],
+   "score": 2.0,
+   "fields": {
+    "link": {
+     "sel": "a.p-menu-list-link.p-menu-list-link-logo",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a.p-menu-list-link.p-menu-list-link-logo",
+     "attr": ""
+    },
+    "image": {
+     "sel": "img",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "a.p-menu-list-link",
+   "count": 10,
+   "examples": [
+    "Zdrowy Samorząd - zgłoś projekt",
+    "Oceń Samorządowca",
+    "Gospodarka komunalna",
+    "Zmiany w prawie",
+    "Fundusze europejskie"
+   ],
+   "score": 2.0,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    },
+    "image": {
+     "sel": "img",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "li.p-menu-list-el",
+   "count": 13,
+   "examples": [
+    "Zdrowy Samorząd - zgłoś projekt",
+    "Oceń Samorządowca",
+    "Wodociągi i kanalizacja",
+    "Media komunalne",
+    "Finansowanie inwestycji"
+   ],
+   "score": 0.7,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    },
+    "image": {
+     "sel": "img",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "li.p-menu-list-el.p-menu-list-el-has-submenu",
+   "count": 11,
+   "examples": [
+    "Wodociągi i kanalizacja",
+    "Media komunalne",
+    "Finansowanie inwestycji",
+    "Rozporządzenia uchwały i inne",
+    "Prawo Unii Europejskiej"
+   ],
+   "score": 0.5,
+   "fields": {
+    "link": {
+     "sel": "div.p-submenu-list-cnt > ul.p-submenu-list > li.p-submenu-list-el > a.p-submenu-list-link",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "div.p-submenu-list-cnt > ul.p-submenu-list > li.p-submenu-list-el > a.p-submenu-list-link",
+     "attr": ""
+    }
+   }
+  }
+ ],
+ "size": 59386
+}

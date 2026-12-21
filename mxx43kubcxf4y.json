@@ -1,0 +1,220 @@
+{
+ "req": "mxx43kubcxf4y",
+ "url": "https://www.prawowprzetargu.pl/pl/database/",
+ "time": "2026-12-21T10:08:32Z",
+ "ok": true,
+ "final_url": "https://www.prawowprzetargu.pl/pl/database/",
+ "title": "Baza wiedzy – Prawo w przetargu - Prawo w przetargu",
+ "feeds": [],
+ "suggestions": [
+  {
+   "item": "a.block",
+   "count": 98,
+   "examples": [
+    "Zaprojektuj i wybuduj przy posiadanym projekcie budowlanym. Czy zamawiający z pozwoleniem na budowę ",
+    "Art. 297 KK w przetargu. Kiedy nierzetelne oświadczenie wykonawcy staje się przestępstwem?",
+    "Przekształcenie spółki w trakcie przetargu.Czy wykonawca pozostaje ten sam i jakie dokumenty powinie",
+    "Wysoki zysk w wyjaśnieniach rażąco niskiej ceny. Czy niewyjaśniona nadwyżka obroni cenę oferty?",
+    "Minimalny zakres zamówienia. Ile musi zagwarantować zamawiający według art. 433 pkt 4 Pzp?"
+   ],
+   "score": 436.6,
+   "fields": {
+    "title": {
+     "sel": "h3.font-medium.font-playfair",
+     "attr": ""
+    },
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "description": {
+     "sel": "p.mt-1.text-xs",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.h-full",
+   "count": 50,
+   "examples": [
+    "Zaprojektuj i wybuduj przy posiadanym projekcie budowlanym. Czy zamawiający z pozwoleniem na budowę ",
+    "Art. 297 KK w przetargu. Kiedy nierzetelne oświadczenie wykonawcy staje się przestępstwem?",
+    "Przekształcenie spółki w trakcie przetargu.Czy wykonawca pozostaje ten sam i jakie dokumenty powinie",
+    "Wysoki zysk w wyjaśnieniach rażąco niskiej ceny. Czy niewyjaśniona nadwyżka obroni cenę oferty?",
+    "Minimalny zakres zamówienia. Ile musi zagwarantować zamawiający według art. 433 pkt 4 Pzp?"
+   ],
+   "score": 371.3,
+   "fields": {
+    "title": {
+     "sel": "h3.font-medium.font-playfair.text-xl",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a.block.group.py-6",
+     "attr": "href"
+    },
+    "description": {
+     "sel": "p.mt-1.text-xs",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.border-b",
+   "count": 49,
+   "examples": [
+    "Zaprojektuj i wybuduj przy posiadanym projekcie budowlanym. Czy zamawiający z pozwoleniem na budowę ",
+    "Art. 297 KK w przetargu. Kiedy nierzetelne oświadczenie wykonawcy staje się przestępstwem?",
+    "Przekształcenie spółki w trakcie przetargu.Czy wykonawca pozostaje ten sam i jakie dokumenty powinie",
+    "Wysoki zysk w wyjaśnieniach rażąco niskiej ceny. Czy niewyjaśniona nadwyżka obroni cenę oferty?",
+    "Minimalny zakres zamówienia. Ile musi zagwarantować zamawiający według art. 433 pkt 4 Pzp?"
+   ],
+   "score": 363.8,
+   "fields": {
+    "title": {
+     "sel": "h3.font-medium.font-playfair.text-xl",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a.block.group.py-6",
+     "attr": "href"
+    },
+    "description": {
+     "sel": "p.mt-1.text-xs",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.flex-shrink-0",
+   "count": 48,
+   "examples": [
+    "Zaprojektuj i wybuduj przy posiadanym projekcie budowlanym. Czy zamawiający z pozwoleniem na budowę ",
+    "Art. 297 KK w przetargu. Kiedy nierzetelne oświadczenie wykonawcy staje się przestępstwem?",
+    "Przekształcenie spółki w trakcie przetargu.Czy wykonawca pozostaje ten sam i jakie dokumenty powinie",
+    "Wysoki zysk w wyjaśnieniach rażąco niskiej ceny. Czy niewyjaśniona nadwyżka obroni cenę oferty?",
+    "Minimalny zakres zamówienia. Ile musi zagwarantować zamawiający według art. 433 pkt 4 Pzp?"
+   ],
+   "score": 356.4,
+   "fields": {
+    "title": {
+     "sel": "h3.font-medium.font-playfair",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a.block.py-4",
+     "attr": "href"
+    },
+    "description": {
+     "sel": "p.mt-1.text-xs",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "a.group",
+   "count": 54,
+   "examples": [
+    "Polisa OC jednego konsorcjanta przy zawarciu umowy. Czy zamawiający może ją przyjąć?",
+    "Zaprojektuj i wybuduj przy posiadanym projekcie budowlanym. Czy zamawiający z pozwoleniem na budowę ",
+    "Art. 297 KK w przetargu. Kiedy nierzetelne oświadczenie wykonawcy staje się przestępstwem?",
+    "Przekształcenie spółki w trakcie przetargu.Czy wykonawca pozostaje ten sam i jakie dokumenty powinie",
+    "Wysoki zysk w wyjaśnieniach rażąco niskiej ceny. Czy niewyjaśniona nadwyżka obroni cenę oferty?"
+   ],
+   "score": 281.8,
+   "fields": {
+    "title": {
+     "sel": "h2.font-medium.font-playfair.text-2xl",
+     "attr": ""
+    },
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "description": {
+     "sel": "p",
+     "attr": ""
+    },
+    "image": {
+     "sel": "img.mb-4.object-cover.rounded",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "a",
+   "count": 110,
+   "examples": [
+    "Polisa OC jednego konsorcjanta przy zawarciu umowy. Czy zamawiający może ją przyjąć?",
+    "Zaprojektuj i wybuduj przy posiadanym projekcie budowlanym. Czy zamawiający z pozwoleniem na budowę ",
+    "Art. 297 KK w przetargu. Kiedy nierzetelne oświadczenie wykonawcy staje się przestępstwem?",
+    "Przekształcenie spółki w trakcie przetargu.Czy wykonawca pozostaje ten sam i jakie dokumenty powinie",
+    "Wysoki zysk w wyjaśnieniach rażąco niskiej ceny. Czy niewyjaśniona nadwyżka obroni cenę oferty?"
+   ],
+   "score": 200.9,
+   "fields": {
+    "title": {
+     "sel": "h2.font-medium.font-playfair.text-2xl",
+     "attr": ""
+    },
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "description": {
+     "sel": "p",
+     "attr": ""
+    },
+    "image": {
+     "sel": "img.mb-4.object-cover.rounded",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "a.flex.flex-1.flex-row",
+   "count": 3,
+   "examples": [
+    "Zaprojektuj i wybuduj przy posiadanym projekcie budowlanym. Czy zamawiający z pozwoleniem na budowę ",
+    "Art. 297 KK w przetargu. Kiedy nierzetelne oświadczenie wykonawcy staje się przestępstwem?",
+    "Przekształcenie spółki w trakcie przetargu.Czy wykonawca pozostaje ten sam i jakie dokumenty powinie"
+   ],
+   "score": 13.5,
+   "fields": {
+    "title": {
+     "sel": "h3.font-medium.font-playfair.mb-1",
+     "attr": ""
+    },
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "image": {
+     "sel": "img.h-full.object-cover.rounded",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "div.w-40",
+   "count": 3,
+   "examples": [
+    "391 400 766 84+",
+    "lp.sksairalecnak@tairaterkes",
+    "lp.sksairalecnak@tairaterkes"
+   ],
+   "score": 8.6,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    }
+   }
+  }
+ ],
+ "size": 67771
+}

@@ -1,0 +1,152 @@
+{
+ "req": "mxx4mzafmi0wo",
+ "url": "https://halasiwspolnicy.pl/blog/",
+ "time": "2026-12-21T10:23:36Z",
+ "ok": true,
+ "final_url": "https://halasiwspolnicy.pl/blog/",
+ "title": "Blog prawniczy – porady i aktualności prawne - Votum Legal Halaś, Konieczny i Wspólnicy",
+ "feeds": [],
+ "suggestions": [
+  {
+   "item": "h2.elementor-heading-title.elementor-size-default",
+   "count": 12,
+   "examples": [
+    "Zmiana wynagrodzenia wykonawcy w trakcie realizacji umowy o zamówienie publiczne – kiedy jest możliw",
+    "Halucynacja w ofercie, czyli kiedy algorytm wyklucza wykonawcę z przetargu – wykorzystywanie AI w ko",
+    "Umowa o zamówienie publiczne na roboty budowlane – specyfika, ryzyka, kary umowne",
+    "Zielone zamówienia publiczne – nowe wymogi środowiskowe dla wykonawców w 2026 r.",
+    "Zamówienia in-house – kiedy gmina lub spółka komunalna może zlecić zadanie bez przetargu?"
+   ],
+   "score": 70.2,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "ul.elementor-icon-list-items",
+   "count": 14,
+   "examples": [
+    "dr Piotr Schmidt",
+    "dr Piotr Schmidt",
+    "dr Piotr Schmidt",
+    "dr Piotr Schmidt",
+    "dr Piotr Schmidt"
+   ],
+   "score": 43.1,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    },
+    "date": {
+     "sel": "time",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "li.elementor-icon-list-item",
+   "count": 17,
+   "examples": [
+    "dr Piotr Schmidt",
+    "dr Piotr Schmidt",
+    "dr Piotr Schmidt",
+    "dr Piotr Schmidt",
+    "dr Piotr Schmidt"
+   ],
+   "score": 42.8,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "a",
+   "count": 41,
+   "examples": [
+    "Zmiana wynagrodzenia wykonawcy w trakcie realizacji umowy o zamówienie publiczne – kiedy jest możliw",
+    "dr Piotr Schmidt",
+    "Halucynacja w ofercie, czyli kiedy algorytm wyklucza wykonawcę z przetargu – wykorzystywanie AI w ko",
+    "dr Piotr Schmidt",
+    "Umowa o zamówienie publiczne na roboty budowlane – specyfika, ryzyka, kary umowne"
+   ],
+   "score": 39.8,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "ul.elementor-inline-items",
+   "count": 12,
+   "examples": [
+    "dr Piotr Schmidt",
+    "dr Piotr Schmidt",
+    "dr Piotr Schmidt",
+    "dr Piotr Schmidt",
+    "dr Piotr Schmidt"
+   ],
+   "score": 37.0,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    },
+    "date": {
+     "sel": "time",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "li.menu-item-object-category",
+   "count": 10,
+   "examples": [
+    "Biznes i podatki",
+    "Fundacja rodzinna i sukcesja",
+    "Influencerzy i prawa autorskie",
+    "Przetargi i zamówienia publiczne",
+    "Służebności i wywłaszczenia"
+   ],
+   "score": 3.0,
+   "fields": {
+    "link": {
+     "sel": "a.elementor-item",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a.elementor-item",
+     "attr": ""
+    }
+   }
+  }
+ ],
+ "size": 205071
+}

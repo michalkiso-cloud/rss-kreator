@@ -1,0 +1,137 @@
+{
+ "req": "mxx7n6ps34vep",
+ "url": "https://sebastianpietrzyk.pl/publikacje-pzp/",
+ "time": "2026-12-21T11:47:48Z",
+ "ok": true,
+ "final_url": "https://sebastianpietrzyk.pl/publikacje-pzp/",
+ "title": "Publikacje - Sebastian Pietrzyk, Adwokat, ekspert PZP",
+ "feeds": [],
+ "suggestions": [
+  {
+   "item": "div.item",
+   "count": 10,
+   "examples": [
+    "RAPORT: Zmiany 2026 w postępowaniu odwoławczym w PZP",
+    "PZP - Limit kar umownych w zamówieniach publicznych",
+    "Koncyliacja – elastyczny i szybki sposób rozwiązywania sporów w PZP",
+    "O ciekawym przypadku zatrzymania wadium – case study",
+    "Nowelizacja PZP 2024: Kluczowe zmiany w postępowaniu odwoławczym"
+   ],
+   "score": 63.2,
+   "fields": {
+    "title": {
+     "sel": "h2.item-title",
+     "attr": ""
+    },
+    "link": {
+     "sel": "div.item-content a",
+     "attr": "href"
+    },
+    "description": {
+     "sel": "p",
+     "attr": ""
+    },
+    "image": {
+     "sel": "img.d-lg-none.item-image",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "a",
+   "count": 20,
+   "examples": [
+    "RAPORT: Zmiany 2026 w postępowaniu odwoławczym w PZP",
+    "Sprawdź i pobierz",
+    "PZP - Limit kar umownych w zamówieniach publicznych",
+    "Sprawdź i pobierz",
+    "Koncyliacja – elastyczny i szybki sposób rozwiązywania sporów w PZP"
+   ],
+   "score": 18.7,
+   "fields": {
+    "title": {
+     "sel": "h2.item-title",
+     "attr": ""
+    },
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "description": {
+     "sel": "p",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "span.wpcf7-acceptance",
+   "count": 3,
+   "examples": [
+    "Polityką prywatności.",
+    "Polityką prywatności.",
+    "Polityką prywatności."
+   ],
+   "score": 8.2,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "p",
+   "count": 4,
+   "examples": [
+    "więcej informacji",
+    "Polityką prywatności.",
+    "Polityką prywatności.",
+    "Polityką prywatności."
+   ],
+   "score": 7.6,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.section",
+   "count": 3,
+   "examples": [
+    "RAPORT: Zmiany 2026 w postępowaniu odwoławczym w PZP",
+    "Wykluczenie jednego konsorcjanta. Czy konsorcjum może zostać w przetargu?",
+    "Jeśli:"
+   ],
+   "score": 2.4,
+   "fields": {
+    "title": {
+     "sel": "h2",
+     "attr": ""
+    },
+    "link": {
+     "sel": "div.item-content a",
+     "attr": "href"
+    },
+    "description": {
+     "sel": "div.items > div.item > div.item-content > a > div.item-text > p",
+     "attr": ""
+    },
+    "image": {
+     "sel": "img",
+     "attr": "src"
+    }
+   }
+  }
+ ],
+ "size": 101147
+}

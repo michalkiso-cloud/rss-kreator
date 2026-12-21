@@ -1,0 +1,7 @@
+{
+ "req": "t17978375692722981",
+ "url": "https://www.wprzetargach.pl",
+ "time": "2026-12-21T07:19:50Z",
+ "ok": false,
+ "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.wprzetargach.pl/"
+}

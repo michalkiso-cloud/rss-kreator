@@ -1,0 +1,7 @@
+{
+ "req": "zbfeed",
+ "url": "https://ziemskibiznes.pl/category/zamowienia-publiczne/feed/",
+ "time": "2026-12-21T11:40:30Z",
+ "ok": false,
+ "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://ziemskibiznes.pl/category/zamowienia-publiczne/feed/"
+}

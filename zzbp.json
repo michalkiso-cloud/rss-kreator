@@ -1,0 +1,64 @@
+{
+ "req": "zzbp",
+ "url": "https://www.blogprzetargi.pl/",
+ "time": "2026-12-21T16:34:26Z",
+ "ok": true,
+ "final_url": "https://www.blogprzetargi.pl/",
+ "title": "Blog Przetargi - Blog o prawie zamówień publicznych",
+ "feeds": [],
+ "suggestions": [
+  {
+   "item": "article.col-sm-12",
+   "count": 15,
+   "examples": [
+    "Cena 100% gwarantuje uzyskanie najlepszej jakości zamówienia",
+    "Już jutro sąd zamówień rozstrzygnie kto ma rację w wielomiliardowym zamówieniu",
+    "Jak prawidłowo tworzyć SWZ i inne dokumenty zamówienia",
+    "Czy Konsorcjum TORPOL-MIRBUD wygra gigantyczny przetarg",
+    "Kierownik zamawiającego nie musi zatwierdzać wyjaśnienia treści SWZ"
+   ],
+   "score": 100.2,
+   "fields": {
+    "title": {
+     "sel": "h2",
+     "attr": ""
+    },
+    "link": {
+     "sel": "h2 a",
+     "attr": "href"
+    },
+    "description": {
+     "sel": "p",
+     "attr": ""
+    },
+    "image": {
+     "sel": "img.img-responsive",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "a",
+   "count": 17,
+   "examples": [
+    "Cena 100% gwarantuje uzyskanie najlepszej jakości zamówienia",
+    "Już jutro sąd zamówień rozstrzygnie kto ma rację w wielomiliardowym zamówieniu",
+    "Jak prawidłowo tworzyć SWZ i inne dokumenty zamówienia",
+    "Czy Konsorcjum TORPOL-MIRBUD wygra gigantyczny przetarg",
+    "Kierownik zamawiającego nie musi zatwierdzać wyjaśnienia treści SWZ"
+   ],
+   "score": 16.5,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  }
+ ],
+ "size": 29243
+}

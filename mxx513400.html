@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pl-PL" class="no-js ">
+<head>
+<meta charset="utf-8"><base href="https://www.gov.pl/web/uzp/aktualnosci"><title>AktualnoÅci - UrzÄd ZamÃ³wieÅ Publicznych - Portal Gov.pl</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" type="image/png" href="https://www.gov.pl/img/icons/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="https://www.gov.pl/img/icons/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="https://www.gov.pl/img/icons/favicon-96x96.png" sizes="96x96">
+<link rel="stylesheet" type="text/css" href="https://www.gov.pl/fonts/font-awesome.min.css">
+<link rel="stylesheet" type="text/css" href="https://www.gov.pl/css/vendors/jquery-ui-1.13.2-smoothness.min.css">
+<link rel="stylesheet" type="text/css" href="https://www.gov.pl/css/vendors/modaal.min.css">
+<link rel="stylesheet" type="text/css" href="https://www.gov.pl/css/vendors/vue-select-3.20.4.css">
+<link rel="stylesheet" type="text/css" href="https://www.gov.pl/css/govpl_template.css">
+<link rel="stylesheet" type="text/css" href="https://www.gov.pl/css/main-ff1e87c8f81.css">
+<!--[if lt IE 9]>
+<script src="/scripts/polyfills/html5shiv-3.7.3.min.js"></script>
+<![endif]-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Matomo Tag Manager -->
+
+<!-- End Matomo Tag Manager -->
+</head>
+<body id="body" class="">
+<nav class="quick-access-nav" aria-label="Szybki dostÄp">
+<ul>
+<li><a href="https://www.gov.pl/web/uzp/aktualnosci#footer-contact">PrzejdÅº do sekcji Kontakt</a></li>
+<li><a href="https://www.gov.pl/web/uzp/aktualnosci#footer-links">PrzejdÅº do sekcji Stopka gov.pl</a></li>
+</ul>
+</nav>
+<header class="govpl">
+<nav id="gov-menu-nav" aria-label="Menu gÅÃ³wne">
+<button class="govpl__menu-opener" aria-controls="gov-menu" aria-expanded="false" aria-label="Menu gÅÃ³wne GOV. PokaÅ¼ nawigacjÄ.">
+<span class="govpl__menu-opener__hamburger">
+<span></span>
+<span></span>
+<span></span>
+</span>
+</button>
+<div id="gov-menu" class="govpl-menu">
+<div class="govpl-menu__container" tabindex="-1">
+<div class="govpl-menu__section hide-desk">
+<ul>
+<li>
+<a href="https://www.mobywatel.gov.pl/mObywatel" id="govpl-i-my_gov">
+<i class="gov-icon gov-icon--account"></i>
+<span class="sr-only">Logowanie do panelu</span>mObywatel
+</a>
+</li>
+</ul>
+</div>
+<div class="govpl-menu__section ">
+<ul>
+<li>
+<a href="https://www.gov.pl/" id="govpl-i-gov_home">
+Strona gÅÃ³wna <span class="sr-only">gov.pl</span>
+</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/premier/sklad-rady-ministrow" id="govpl-i-council_of_ministers">
+Rada MinistrÃ³w
+</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/premier" id="govpl-i-prime_minister">
+Kancelaria Premiera
+</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/gov/ministerstwa" id="govpl-i-ministries">
+Ministerstwa
+</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/gov/katalog-jednostek" id="govpl-i-units_catalog">
+UrzÄdy, instytucjei placÃ³wki RP
+</a>
+</li>
+</ul>
+</div>
+<div class="govpl-menu__section ">
+<ul>
+<li>
+<a href="https://www.gov.pl/web/gov/uslugi-dla-obywatela" aria-label="Zobacz wszystkie usÅugi dla obywatela" id="govpl-i-services_for_citizens">
+<i class="gov-icon gov-icon--citizen"></i>
+UsÅugi dla obywatela
+</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/gov/uslugi-dla-przedsiebiorcy" aria-label="Zobacz wszystkie usÅugi dla przedsiÄbiorcy" id="govpl-i-services_for_business">
+<i class="gov-icon gov-icon--business"></i>
+UsÅugi dla przedsiÄbiorcy
+</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/gov/uslugi-dla-urzednika" aria-label="Zobacz wszystkie usÅugi dla urzÄdnika" id="govpl-i-services_for_officials">
+<i class="gov-icon gov-icon--official"></i>
+UsÅugi dla urzÄdnika
+</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/gov/uslugi-dla-rolnika" aria-label="Zobacz wszystkie usÅugi dla rolnika" id="govpl-i-services_for_farmers">
+<i class="gov-icon gov-icon--citizen"></i>
+UsÅugi dla rolnika
+</a>
+</li>
+</ul>
+</div>
+<div class="govpl-menu__section govpl-menu__section--secondary">
+<ul>
+<li>
+<a href="https://www.gov.pl/web/profilzaufany" id="govpl-i-profil_zaufany">
+Profil zaufany
+</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/baza-wiedzy" id="govpl-i-baza_wiedzy">
+Baza wiedzy
+</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/sluzbacywilna" id="govpl-i-civil_service">
+Serwis SÅuÅ¼by Cywilnej
+</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/ua" id="govpl-i-ukraina">
+<img alt="Flaga Ukrainy" height="16" src="https://www.gov.pl/photo/a6631d28-8291-4474-b530-32864664800e" width="24"><span lang="uk-UA"> Ð¡Ð°Ð¹Ñ Ð´Ð»Ñ Ð³ÑÐ¾Ð¼Ð°Ð´ÑÐ½ Ð£ÐºÑÐ°ÑÐ½Ð¸ –</span>Serwis dla obywateli Ukrainy
+</a>
+</li>
+</ul>
+</div>
+<button class="govpl-menu__close">Zamknij menu GOV.pl</button>
+</div></div>
+</nav>
+<nav id="top-bar-nav" class="govpl__top-bar" aria-label="Menu nagÅÃ³wka strony">
+<div class="govpl__header">
+<a class="govpl__logotype govpl__logotype--animation govpl-logo" style="background-image: none; padding-left: 0.0rem " href="https://www.gov.pl/" aria-label="Strona gÅÃ³wna gov.pl">
+<span class="govpl__portal-short-name govpl__portal-short-name--animation">gov.pl</span>
+</a>
+<span class="govpl__portal-name govpl__portal-name--animation">
+<a href="https://www.gov.pl/web/gov/katalog-jednostek?catalogId=catalog-central-office" title="UrzÄdy centralne">
+<span class="sr-only">gov.pl</span>
+UrzÄdy centralne
+</a>
+<h1 class="sr-only">
+<span class="sr-only">gov.pl</span>
+UrzÄdy centralne
+</h1>
+</span>
+</div>
+<div>
+<input type="hidden" name="scope" value="uzp">
+<div class="search-right-button">
+<input id="gov-query" name="query" placeholder="Szukaj usÅugi, informacji" autocomplete="off" aria-label="Szukaj w UrzÄd ZamÃ³wieÅ Publicznych" class="search-right-button__input" type="text">
+<button type="submit" class="search-right-button__submit btn btn-primary">
+Szukaj
+</button>
+</div>
+</div>
+<a class="govpl__search-link" href="https://www.gov.pl/web/gov/szukaj"><span class="loupe"></span><span class="sr-only">przejdÅº do wyszukiwarki</span></a>
+<a class="govpl__panel-login btn btn-secondary" href="https://www.mobywatel.gov.pl/mObywatel">
+<span class="sr-only">Logowanie do panelu</span>mObywatel
+</a>
+<span class="govpl__separator"></span>
+<img src="https://www.gov.pl/img/icons/eu/eu-center-pl.svg" class="govpl__eu-logo" alt="Logo Unii Europejskiej">
+</nav>
+</header>
+<div class="govpl-spacer"></div>
+<header class="page-header">
+<div class="main-container">
+<div>
+<div class="header-links">
+<div class="icons">
+<div class="bip">
+<a href="https://www.gov.pl/web/uzp/mapa-strony?show-bip=true">
+<img src="https://www.gov.pl/img/bip_simple.svg" alt="Logo Biuletynu Informacji Publicznej" height="25">
+</a>
+</div>
+</div>
+<div class="lang-links unit-list-item">
+<a href="https://www.gov.pl/web/uzp/aktualnosci" aria-haspopup="true" aria-expanded="false" data-gov-toggle="#lang-links-expand" class="unit-submenu-toggle">
+<span class="sr-only">ZmieÅ jÄzyk</span>
+<span class="menu-open">PL</span>
+</a>
+<ul id="lang-links-expand">
+<li><a href="https://www.gov.pl/web/uzp-en" lang="en">EN - English</a></li>
+</ul>
+</div>
+</div>
+<h1 class="unit-h1">
+<div class="unit-h1__logo" style="width: 20.00em; display: contents;">
+<a href="https://www.gov.pl/web/uzp">
+<img src="https://www.gov.pl/img/units/uzp/05_upz.png" href="https://www.gov.pl/web/uzp" alt="UrzÄd ZamÃ³wieÅ Publicznych">
+</a>
+</div>
+</h1>
+<nav id="unit-menu" aria-label="Menu gÅÃ³wne">
+<button id="unit-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="unit-menu-list">
+MENU<i></i>
+</button>
+<ul id="unit-menu-list">
+<li>
+<a href="https://www.gov.pl/web/uzp/strona-glowna">Strona gÅÃ³wna</a>
+</li>
+<li id="unit-submenu-1" class="has-child unit-list-item">
+<a href="https://www.gov.pl/web/uzp/o-nas" class="unit-submenu-desktop">
+O nas
+</a>
+<button class="unit-submenu-mobile unit-submenu-toggle " aria-haspopup="true" aria-expanded="false">
+<span class="menu-open">O nas</span>
+</button>
+<ul id="unit-submenu-list-1" class="unit-submenu-list">
+<li>
+<a href="https://www.gov.pl/web/uzp/informacje-o-uzp">Informacje o dziaÅalnoÅci UZP</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/organizacja">Organizacja</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/kierownictwo-uzp">Kierownictwo</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/historia-systemu-zamowien-publicznych">Historia systemu zamÃ³wieÅ publicznych</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/biuletyn-informacji-publicznej">Biuletyn Informacji Publicznej</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/pracuj-z-nami3">Pracuj z nami</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/rada-zamowien-publicznych2">Rada ZamÃ³wieÅ Publicznych</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/RODO"> Informacje dotyczÄce przetwarzania danych osobowych przez UrzÄd ZamÃ³wieÅ Publicznych</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/zgloszenia-dotyczace-naruszen-prawa2">ZgÅoszenia dotyczÄce naruszeÅ prawa</a>
+</li>
+</ul>
+</li>
+<li id="unit-submenu-2" class="has-child unit-list-item">
+<a href="https://www.gov.pl/web/uzp/co-robimy" class="unit-submenu-desktop active" aria-current="page">
+Co robimy
+</a>
+<button class="unit-submenu-mobile unit-submenu-toggle active" aria-haspopup="true" aria-expanded="false">
+<span class="menu-open">Co robimy</span>
+</button>
+<ul id="unit-submenu-list-2" class="unit-submenu-list">
+<li>
+<a href="https://www.gov.pl/web/uzp/aktualnosci" class="active" aria-current="page">AktualnoÅci</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/wydarzenia">Wydarzenia</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/informacje">Informacje</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/zamowienia---covid-19">ZamÃ³wienia - COVID 19</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/wojna-w-ukrainie">Wojna w Ukrainie</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/niwelowanieskutkowpowodzi">Niwelowanie skutkÃ³w powodzi</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/wyrok-tsue-sprawa-c-65222-kolin">Wykonawcy i dostawy, usÅugi, roboty budowlane z âpaÅstw trzecich niebÄdÄcych stronami umÃ³w miÄdzynarodowychâ</a>
+</li>
+</ul>
+</li>
+<li id="unit-submenu-3" class="has-child unit-list-item">
+<a href="https://www.gov.pl/web/uzp/kio" class="unit-submenu-desktop">
+KIO
+</a>
+<button class="unit-submenu-mobile unit-submenu-toggle " aria-haspopup="true" aria-expanded="false">
+<span class="menu-open">KIO</span>
+</button>
+<ul id="unit-submenu-list-3" class="unit-submenu-list">
+<li>
+<a href="https://www.gov.pl/web/uzp/krajowa-izba-odwolawcza">Krajowa Izba OdwoÅawcza</a>
+</li>
+</ul>
+</li>
+<li id="unit-submenu-4" class="has-child unit-list-item">
+<a href="https://www.gov.pl/web/uzp/repozytorium-wiedzy" class="unit-submenu-desktop">
+Repozytorium wiedzy
+</a>
+<button class="unit-submenu-mobile unit-submenu-toggle " aria-haspopup="true" aria-expanded="false">
+<span class="menu-open">Repozytorium wiedzy</span>
+</button>
+<ul id="unit-submenu-list-4" class="unit-submenu-list">
+<li>
+<a href="https://www.gov.pl/web/uzp/spis-tresci">Spis treÅci</a>
+</li>
+</ul>
+</li>
+<li id="unit-submenu-5" class="has-child unit-list-item">
+<a href="https://www.gov.pl/web/uzp/e-uslugi" class="unit-submenu-desktop">
+E-usÅugi
+</a>
+<button class="unit-submenu-mobile unit-submenu-toggle " aria-haspopup="true" aria-expanded="false">
+<span class="menu-open">E-usÅugi</span>
+</button>
+<ul id="unit-submenu-list-5" class="unit-submenu-list">
+<li>
+<a href="https://www.gov.pl/web/uzp/platforma-e-zamowienia">Platforma e-ZamÃ³wienia</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/biuletyn-zamowien-publicznych">Biuletyn ZamÃ³wieÅ Publicznych</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/miniportal">miniPortal</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/jedz">JEDZ</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/simap">SIMAP</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/ted">TED</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/wyszukiwarka-kodow-cpv-cpc">Wyszukiwarka kodÃ³w CPV, CPC</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/aukcje-elektroniczne">Aukcje elektroniczne</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/e-certis">e-Certis</a>
+</li>
+</ul>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/kontakt">Kontakt</a>
+</li>
+<li id="unit-menu-lang" class="unit-list-item">
+<button aria-haspopup="true" aria-expanded="false" class="unit-submenu-toggle">
+<span class="sr-only">ZmieÅ jÄzyk</span>
+<span class="menu-open">PL</span>
+</button>
+<ul id="unit-menu-lang-list" class="unit-submenu-list">
+<li><a href="https://www.gov.pl/web/uzp-en" lang="en">EN - ENGLISH</a></li>
+</ul>
+</li>
+<li id="menu-close">
+<button type="button">Zamknij menu</button>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</header>
+<main>
+<nav class="breadcrumbs main-container" aria-label="ÅcieÅ¼ka okruszkÃ³w"><ul>
+<li><a class="home" href="https://www.gov.pl/" aria-label="Strona gÅÃ³wna gov.pl"></a></li>
+<li>
+<a href="https://www.gov.pl/web/uzp">UrzÄd ZamÃ³wieÅ Publicznych</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/co-robimy">Co robimy</a>
+</li>
+<li>
+AktualnoÅci
+</li>
+</ul></nav>
+<div class="article-area main-container ">
+<aside class="relative-articles">
+<ul class="relative-articles__siblings">
+<li>
+<a class="current" aria-current="true" href="https://www.gov.pl/web/uzp/aktualnosci">AktualnoÅci</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/wydarzenia">Wydarzenia</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/informacje">Informacje</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/zamowienia---covid-19">ZamÃ³wienia - COVID 19</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/wojna-w-ukrainie">Wojna w Ukrainie</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/niwelowanieskutkowpowodzi">Niwelowanie skutkÃ³w powodzi</a>
+</li>
+<li>
+<a href="https://www.gov.pl/web/uzp/wyrok-tsue-sprawa-c-65222-kolin">Wykonawcy i dostawy, usÅugi, roboty budowlane z âpaÅstw trzecich niebÄdÄcych stronami umÃ³w miÄdzynarodowychâ</a>
+</li>
+</ul>
+</aside>
+<article class="article-area__article ">
+<h2>AktualnoÅci</h2>
+<div class="art-prev art-prev--near-menu">
+<ul>
+<li>
+<div>
+<picture aria-hidden="true">
+<source media="(min-width: 0rem) and (max-width: 43.6875rem)" sizes="calc(100vw - 2.2em)"></source>
+<source media="(min-width: 43.75rem)" sizes="(min-width: 93.75rem) 21.875rem,
+(min-width: 80rem) 23.5vw,
+(min-width: 62.5rem) 21.5rem,
+(min-width: 43.75rem) 34vw"></source>
+<img alt="UniewaÅ¼nienie postÄpowania o udzielenie zamÃ³wienia publicznego w zwiÄzku z omyÅkÄ ZamawiajÄcego przy udostÄpnianiu kwoty przeznaczonej na sfinansowanie zamÃ³wienia" src="https://www.gov.pl/photo/format/c1aeb51f-99cd-4e62-bcd1-6efc4677a82f/resolution/1920x810">
+</picture>
+<div>
+<div class="event">
+<span class="date">
+15.12.2026
+</span>
+</div>
+<div class="title">
+<a href="https://www.gov.pl/web/uzp/uniewaznienie-postepowania-o-udzielenie-zamowienia-publicznego-w-zwiazku-z-omylka-zamawiajacego-przy-udostepnianiu-kwoty-przeznaczonej-na-sfinansowanie-zamowienia"> UniewaÅ¼nienie postÄpowania o udzielenie zamÃ³wienia publicznego w zwiÄzku z omyÅkÄ ZamawiajÄcego przy udostÄpnianiu kwoty przeznaczonej na sfinansowanie zamÃ³wienia </a>
+</div>
+</div>
+</div>
+</li>
+<li>
+<div>
+<picture aria-hidden="true">
+<source media="(min-width: 0rem) and (max-width: 43.6875rem)" sizes="calc(100vw - 2.2em)"></source>
+<source media="(min-width: 43.75rem)" sizes="(min-width: 93.75rem) 21.875rem,
+(min-width: 80rem) 23.5vw,
+(min-width: 62.5rem) 21.5rem,
+(min-width: 43.75rem) 34vw"></source>
+<img alt="Krajowa Izba OdwoÅawcza z historycznym rekordem. Ponad 6000 odwoÅaÅ w jednym roku" src="https://www.gov.pl/photo/format/a62561b1-7be1-4d72-b7c5-db587fc15439/resolution/1920x810">
+</picture>
+<div>
+<div class="event">
+<span class="date">
+15.12.2026
+</span>
+</div>
+<div class="title">
+<a href="https://www.gov.pl/web/uzp/krajowa-izba-odwolawcza-z-historycznym-rekordem-ponad-6000-odwolan-w-jednym-roku"> Krajowa Izba OdwoÅawcza z historycznym rekordem. Ponad 6000 odwoÅaÅ w jednym roku </a>
+</div>
+</div>
+</div>
+</li>
+<li>
+<div>
+<picture aria-hidden="true">
+<source media="(min-width: 0rem) and (max-width: 43.6875rem)" sizes="calc(100vw - 2.2em)"></source>
+<source media="(min-width: 43.75rem)" sizes="(min-width: 93.75rem) 21.875rem,
+(min-width: 80rem) 23.5vw,
+(min-width: 62.5rem) 21.5rem,
+(min-width: 43.75rem) 34vw"></source>
+<img alt="Krajowa Izba OdwoÅawcza rozpoczyna wydawanie orzeczeÅ w postaci elektronicznej" src="https://www.gov.pl/photo/format/040eed99-db13-404c-83ba-62592e1580c7/resolution/1920x810">
+</picture>
+<div>
+<div class="event">
+<span class="date">
+09.12.2026
+</span>
+</div>
+<div class="title">
+<a href="https://www.gov.pl/web/uzp/krajowa-izba-odwolawcza-rozpoczyna-wydawanie-orzeczen-w-postaci-elektronicznej"> Krajowa Izba OdwoÅawcza rozpoczyna wydawanie orzeczeÅ w postaci elektronicznej </a>
+</div>
+</div>
+</div>
+</li>
+<li>
+<div>
+<picture aria-hidden="true">
+<source media="(min-width: 0rem) and (max-width: 43.6875rem)" sizes="calc(100vw - 2.2em)"></source>
+<source media="(min-width: 43.75rem)" sizes="(min-width: 93.75rem) 21.875rem,
+(min-width: 80rem) 23.5vw,
+(min-width: 62.5rem) 21.5rem,
+(min-width: 43.75rem) 34vw"></source>
+<img alt='Seminarium online "SamorzÄd i ekonomia spoÅeczna â od wspÃ³Åpracy miÄdzyinstytucjonalnej do spoÅecznych zamÃ³wieÅ publicznych"' src="https://www.gov.pl/photo/format/659fd3ce-a3bc-4a6e-ba9f-74fead660364/resolution/1920x810">
+</picture>
+<div>
+<div class="event">
+<span class="date">
+02.12.2026
+</span>
+</div>
+<div class="title">
+<a href="https://www.gov.pl/web/uzp/seminarium-online-samorzad-i-ekonomia-spoleczna--od-wspolpracy-miedzyinstytucjonalnej-do-spolecznych-zamowien-publicznych"> Seminarium online "SamorzÄd i ekonomia spoÅeczna â od wspÃ³Åpracy miÄdzyinstytucjonalnej do spoÅecznych zamÃ³wieÅ publicznych" </a>
+</div>
+</div>
+</div>
+</li>
+<li>
+<div>
+<picture aria-hidden="true">
+<source media="(min-width: 0rem) and (max-width: 43.6875rem)" sizes="calc(100vw - 2.2em)"></source>
+<source media="(min-width: 43.75rem)" sizes="(min-width: 93.75rem) 21.875rem,
+(min-width: 80rem) 23.5vw,
+(min-width: 62.5rem) 21.5rem,
+(min-width: 43.75rem) 34vw"></source>
+<img alt='Konferencja "ZamÃ³wienia publiczne w dobie cyfryzacji"' src="https://www.gov.pl/photo/format/ebb55fd8-ed4c-45c2-b33e-1e77c48eb371/resolution/1920x810">
+</picture>
+<div>
+<div class="event">
+<span class="date">
+30.11.2026
+</span>
+</div>
+<div class="title">
+<a href="https://www.gov.pl/web/uzp/konferencja-zamowienia-publiczne-w-dobie-cyfryzacji"> Konferencja "ZamÃ³wienia publiczne w dobie cyfryzacji" </a>
+</div>
+</div>
+</div>
+</li>
+<li>
+<div>
+<picture aria-hidden="true">
+<source media="(min-width: 0rem) and (max-width: 43.6875rem)" sizes="calc(100vw - 2.2em)"></source>
+<source media="(min-width: 43.75rem)" sizes="(min-width: 93.75rem) 21.875rem,
+(min-width: 80rem) 23.5vw,
+(min-width: 62.5rem) 21.5rem,
+(min-width: 43.75rem) 34vw"></source>
+<img alt="Panel dyskusyjny - Proces zamÃ³wieniowy z perspektywy praktykÃ³w. DoÅwiadczenia i aspekty kontrolne" src="https://www.gov.pl/photo/format/0d59914c-1760-43fa-9787-eca4359a4c6c/resolution/1920x810">
+</picture>
+<div>
+<div class="event">
+<span class="date">
+25.11.2026
+</span>
+</div>
+<div class="title">
+<a href="https://www.gov.pl/web/uzp/panel-dyskusyjny---proces-zamowieniowy-z-perspektywy-praktykow-doswiadczenia-i-aspekty-kontrolne"> Panel dyskusyjny - Proces zamÃ³wieniowy z perspektywy praktykÃ³w. DoÅwiadczenia i aspekty kontrolne </a>
+</div>
+</div>
+</div>
+</li>
+<li>
+<div>
+<picture aria-hidden="true">
+<source media="(min-width: 0rem) and (max-width: 43.6875rem)" sizes="calc(100vw - 2.2em)"></source>
+<source media="(min-width: 43.75rem)" sizes="(min-width: 93.75rem) 21.875rem,
+(min-width: 80rem) 23.5vw,
+(min-width: 62.5rem) 21.5rem,
+(min-width: 43.75rem) 34vw"></source>
+<img alt="Warsztaty online - Pierwsze kroki w zamÃ³wieniach publicznych" src="https://www.gov.pl/photo/format/6236080b-0643-483c-8890-1a56ef4f85a3/resolution/1920x810">
+</picture>
+<div>
+<div class="event">
+<span class="date">
+25.11.2026
+</span>
+</div>
+<div class="title">
+<a href="https://www.gov.pl/web/uzp/warsztaty-online---pierwsze-kroki-w-zamowieniach-publicznych-2-grudnia-2026-r"> Warsztaty online - Pierwsze kroki w zamÃ³wieniach publicznych, 2 grudnia 2026 r. </a>
+</div>
+</div>
+</div>
+</li>
+<li>
+<div>
+<picture aria-hidden="true">
+<source media="(min-width: 0rem) and (max-width: 43.6875rem)" sizes="calc(100vw - 2.2em)"></source>
+<source media="(min-width: 43.75rem)" sizes="(min-width: 93.75rem) 21.875rem,
+(min-width: 80rem) 23.5vw,
+(min-width: 62.5rem) 21.5rem,
+(min-width: 43.75rem) 34vw"></source>
+<img alt="Warsztaty online - Pierwsze kroki w zamÃ³wieniach publicznych" src="https://www.gov.pl/photo/format/c15b7446-4650-43fc-9c00-0e5e438c15d1/resolution/1920x810">
+</picture>
+<div>
+<div class="event">
+<span class="date">
+24.11.2026
+</span>
+</div>
+<div class="title">
+<a href="https://www.gov.pl/web/uzp/warsztaty-online---pierwsze-kroki-w-zamowieniach-publicznych3"> Warsztaty online - Pierwsze kroki w zamÃ³wieniach publicznych </a>
+</div>
+</div>
+</div>
+</li>
+<li>
+<div>
+<picture aria-hidden="true">
+<source media="(min-width: 0rem) and (max-width: 43.6875rem)" sizes="calc(100vw - 2.2em)"></source>
+<source media="(min-width: 43.75rem)" sizes="(min-width: 93.75rem) 21.875rem,
+(min-width: 80rem) 23.5vw,
+(min-width: 62.5rem) 21.5rem,
+(min-width: 43.75rem) 34vw"></source>
+<img alt="Zmiana umowy w sprawie zamÃ³wienia publicznego na podstawie art. 455 ust. 1 pkt 1 i 4 oraz art. 455 ust. 2 ustawy Pzp â ze szczegÃ³lnym uwzglÄdnieniem zagadnienia zmiany wysokoÅci wynagrodzenia wykonawcy
+" src="https://www.gov.pl/photo/format/df54c348-9d3c-4fd0-85fc-9e943515f527/resolution/1920x810">
+</picture>
+<div>
+<div class="event">
+<span class="date">
+23.11.2026
+</span>
+</div>
+<div class="title">
+<a href="https://www.gov.pl/web/uzp/opinia-prawna---zmiana-umowy-w-sprawie-zamowienia-publicznego-na-podstawie-art-455-ust-1-pkt-1-i-4-oraz-art-455-ust-2-ustawy-pzp"> Opinia prawna - Zmiana umowy w sprawie zamÃ³wienia publicznego na podstawie art. 455 ust. 1 pkt 1 i 4 oraz art. 455 ust. 2 ustawy Pzp â ze szczegÃ³lnym uwzglÄdnieniem zagadnienia zmiany wysokoÅci wynagrodzenia wykonawcy </a>
+</div>
+</div>
+</div>
+</li>
+<li>
+<div>
+<picture aria-hidden="true">
+<source media="(min-width: 0rem) and (max-width: 43.6875rem)" sizes="calc(100vw - 2.2em)"></source>
+<source media="(min-width: 43.75rem)" sizes="(min-width: 93.75rem) 21.875rem,
+(min-width: 80rem) 23.5vw,
+(min-width: 62.5rem) 21.5rem,
+(min-width: 43.75rem) 34vw"></source>
+<img alt="praktyka udzielania zamÃ³wieÅ oraz regulaminÃ³w wewnÄtrznych i przepisÃ³w ustawy Prawo zamÃ³wieÅ publicznych dot. zamÃ³wieÅ podprogowych" src="https://www.gov.pl/photo/format/f3dc7348-bf38-4a91-9c19-9cd2d38cb7c0/resolution/1920x810">
+</picture>
+<div>
+<div class="event">
+<span class="date">
+23.11.2026
+</span>
+</div>
+<div class="title">
+<a href="https://www.gov.pl/web/uzp/warsztaty-online-dot-zamowien-podprogowych"> Warsztaty online dot. zamÃ³wieÅ podprogowych </a>
+</div>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<nav class="pagination">
+<div class="pagination__pages">
+<span class="pagination__arrow-left pagination__arrow--disabled"></span>
+<div>
+<input name="page" value="1" id="js-pagination-page" type="text" pattern="[0-9]+" autocomplete="off" aria-label="JesteÅ na stronie 1 wynikÃ³w Aby przejÅÄ do wybranej strony wynikÃ³w Wpisz numer strony i naciÅnij Enter">
+<input name="size" value="10" type="hidden">
+</div>
+<span> z
+<a href="https://www.gov.pl/web/uzp/aktualnosci?page=24&amp;size=10" class="pagination__total-count" id="js-pagination-pages-count" aria-label="PrzejdÅº do ostatniej strony wynikÃ³w [24]">
+24
+</a>
+</span>
+<a href="https://www.gov.pl/web/uzp/aktualnosci?page=2&amp;size=10" class="pagination__arrow-right" id="js-pagination-page-next" aria-label="PrzejdÅº do nastÄpnej strony wynikÃ³w"></a>
+</div>
+</nav>
+</article>
+</div>
+<pre id="pageMetadata" class="hide">{"register":{"columns":[]}}</pre>
+</main>
+<footer class="footer">
+<div class="main-container">
+<div class="ministry-section" id="footer-contact">
+<h2><span class="sr-only">stopka</span> UrzÄd ZamÃ³wieÅ Publicznych</h2>
+<div class="contact">
+<div class="address-column">
+<h3>ADRES</h3>
+<address>
+<p>ul. PostÄpu 17A</p>
+<p>02-676 Warszawa</p>
+<p>NIP 5262239325</p>
+<p>Regon 010828091</p>
+</address>
+</div>
+<div class="help_line-social_media-column">
+<div class="social-media">
+<h3>MEDIA SPOÅECZNOÅCIOWE:</h3>
+<ul>
+<li>
+<a class="linkedin" target="_blank" title="Otworzy siÄ w nowej karcie" href="https://pl.linkedin.com/company/uzp">
+<img src="https://www.gov.pl/img/icons/social/svg/linkedin.svg" alt="Profil UrzÄd ZamÃ³wieÅ Publicznych na Linkedin" class="normal">
+<img src="https://www.gov.pl/img/icons/social/svg/linkedin-color.svg" alt="" class="hover">
+</a>
+</li>
+<li>
+<a class="twitter" target="_blank" title="Otworzy siÄ w nowej karcie" href="https://twitter.com/UZP_GOV_PL">
+<img src="https://www.gov.pl/img/icons/social/svg/twitter.svg" alt="Konto UrzÄd ZamÃ³wieÅ Publicznych na X" class="normal">
+<img src="https://www.gov.pl/img/icons/social/svg/twitter-color.svg" alt="" class="hover">
+</a>
+</li>
+<li>
+<a class="youtube" target="_blank" title="Otworzy siÄ w nowej karcie" href="https://www.youtube.com/channel/UCUNA8W3OduntyBa4cWlWSbw">
+<img src="https://www.gov.pl/img/icons/social/svg/youtube.svg" alt="KanaÅ UrzÄd ZamÃ³wieÅ Publicznych na YouTube" class="normal">
+<img src="https://www.gov.pl/img/icons/social/svg/youtube-color.svg" alt="" class="hover">
+</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="shortcuts ">
+<button class="js-toggle-shortcuts" aria-expanded="false">Na skrÃ³ty</button>
+<ul>
+</ul>
+</div>
+<div style="clear:both"></div>
+</div>
+<h2 class="sr-only">stopka gov.pl</h2>
+<div class="links" id="footer-links">
+<a href="https://www.gov.pl/" class="logo">
+<img src="https://www.gov.pl/img/icons/godlo-12.svg" alt="GodÅo Polski" width="30" aria-hidden="true">
+<span class="sr-only">Strona gÅÃ³wna <span class="sr-only">gov.pl</span></span> gov.pl
+</a>
+<ul>
+<li><a href="https://www.gov.pl/web/gov/polityka-dotyczaca-cookies">Polityka cookies</a></li>
+<li><a href="https://www.gov.pl/web/sluzbacywilna">SÅuÅ¼ba cywilna</a></li>
+<li><a href="https://www.gov.pl/web/profilzaufany">Profil zaufany</a></li>
+<li><a href="https://www.gov.pl/bip">BIP</a></li>
+<li><a href="https://www.gov.pl/web/gov/prawa-autorskie">Prawa autorskie</a></li><li><a href="https://www.gov.pl/web/gov/warunki-korzystania">Warunki korzystania</a></li><li><a href="http://mapy.geoportal.gov.pl">Geoportal</a></li>
+<li><a href="https://www.gov.pl/web/gov/deklaracja-dostepnosci-serwisu-govpl">Deklaracja dostÄpnoÅci serwisu Gov.pl</a></li>
+<li><button type="button" id="manage-consent" class="privacy-settings-button">Ustawienia prywatnoÅci</button></li>
+</ul>
+</div>
+<div class="creative-commons">
+<div class="emails">Strony dostÄpne w domenie www.gov.pl mogÄ zawieraÄ adresy skrzynek mailowych. UÅ¼ytkownik korzystajÄcy z odnoÅnika bÄdÄcego adresem e-mail zgadza siÄ na przetwarzanie jego danych (adres e-mail oraz dobrowolnie podanych danych w wiadomoÅci) w celu przesÅania odpowiedzi na przesÅane pytania.
+SzczegÃ³Åy przetwarzania danych przez kaÅ¼dÄ z jednostek znajdujÄ siÄ w ich politykach przetwarzania danych osobowych.</div>
+<div class="icons">
+<span class="license-cc" aria-hidden="true"></span>
+<span class="license-by" aria-hidden="true"></span>
+</div>
+<div class="text">TreÅci tekstowe publikowane w serwisie (z wyÅÄczeniem treÅci audiowizualnych), sÄ udostÄpniane na licencji typu Creative Commons: uznanie autorstwa - na tych samych warunkach 4.0 (CC BY-SA 4.0).
+MateriaÅy audiowizualne, w tym zdjÄcia, materiaÅy audio i wideo, sÄ udostÄpniane na licencji typu Creative Commons: uznanie autorstwa uÅ¼ycie niekomercyjne - bez utworÃ³w zaleÅ¼nych 4.0 (CC BY-NC-ND 4.0), o ile nie jest to stwierdzone inaczej.
+</div>
+</div>
+<div class="eu-logotypes eu-logotypes--footer">
+<img src="https://www.gov.pl/img/icons/eu/fe-pc-left-pl.svg" alt="Logo Funduszy Europejskich" class="eu-funds-logo">
+<img src="https://www.gov.pl/img/icons/eu/rp-left-pl.svg" alt="Flaga Polski z napisem Rzeczypospolita Polska" class="rp-logo">
+<img src="https://www.gov.pl/img/icons/eu/eu-efrp-left-pl.svg" alt="Logo Unii Europejskiej" class="eu-logo-left">
+<img src="https://www.gov.pl/img/icons/eu/eu-efrp-right-pl.svg" alt="Logo Unii Europejskiej" class="eu-logo-right">
+</div>
+</div>
+</footer>
+
+
+
+<link rel="stylesheet" type="text/css" href="https://www.gov.pl/css/zawbi_banner.css">
+
+</body>
+</html>

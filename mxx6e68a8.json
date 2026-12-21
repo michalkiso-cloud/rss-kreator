@@ -1,0 +1,169 @@
+{
+ "req": "mxx6e68a8",
+ "url": "https://www.gov.pl/web/uzp/informacje",
+ "time": "2026-12-21T09:20:10Z",
+ "ok": true,
+ "final_url": "https://www.gov.pl/web/uzp/informacje",
+ "title": "Informacje - UrzÄ d ZamÃ³wieÅ Publicznych - Portal Gov.pl",
+ "feeds": [],
+ "suggestions": [
+  {
+   "item": "div.title",
+   "count": 15,
+   "examples": [
+    "28 grudnia 2026 r. dniem wolnym od pracy w UrzÄdzie ZamÃ³wieÅ Publicznych i Krajowej Izbie OdwoÅa",
+    "Planowane zmiany w API BZP",
+    "Prace adaptacyjne na IV piÄtrze",
+    "Nowa lokalizacja Kancelarii UZP i KIO",
+    "14 sierpnia 2026 r. dniem wolnym od pracy w UrzÄdzie ZamÃ³wieÅ Publicznych i Krajowej Izbie OdwoÅ"
+   ],
+   "score": 66.8,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "a",
+   "count": 57,
+   "examples": [
+    "Logowanie do panelumObywatel",
+    "Strona gÅÃ³wna gov.pl",
+    "Rada MinistrÃ³w",
+    "Kancelaria Premiera",
+    "UrzÄdy, instytucjei placÃ³wki RP"
+   ],
+   "score": 3.4,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "ul.unit-submenu-list",
+   "count": 4,
+   "examples": [
+    "Informacje dotyczÄ ce przetwarzania danych osobowych przez UrzÄ d ZamÃ³wieÅ Publicznych",
+    "Wykonawcy i dostawy, usÅugi, roboty budowlane z âpaÅstw trzecich niebÄdÄ cych stronami umÃ³w mi",
+    "Krajowa Izba OdwoÅawcza",
+    "Biuletyn ZamÃ³wieÅ Publicznych"
+   ],
+   "score": 0.3,
+   "fields": {
+    "link": {
+     "sel": "li > a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "li > a",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "li.has-child.unit-list-item",
+   "count": 5,
+   "examples": [
+    "Informacje dotyczÄ ce przetwarzania danych osobowych przez UrzÄ d ZamÃ³wieÅ Publicznych",
+    "Wykonawcy i dostawy, usÅugi, roboty budowlane z âpaÅstw trzecich niebÄdÄ cych stronami umÃ³w mi",
+    "Krajowa Izba OdwoÅawcza",
+    "Repozytorium wiedzy",
+    "Biuletyn ZamÃ³wieÅ Publicznych"
+   ],
+   "score": 0.3,
+   "fields": {
+    "link": {
+     "sel": "ul.unit-submenu-list > li > a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "ul.unit-submenu-list > li > a",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.govpl-menu__section",
+   "count": 4,
+   "examples": [
+    "Logowanie do panelumObywatel",
+    "UrzÄdy, instytucjei placÃ³wki RP",
+    "UsÅugi dla przedsiÄbiorcy",
+    "Ð¡Ð°Ð¹Ñ Ð´Ð»Ñ Ð³ÑÐ¾Ð¼Ð°Ð´ÑÐ½ Ð£ÐºÑÐ°ÑÐ½Ð¸ –Serwis dla obywateli Ukrainy"
+   ],
+   "score": 0.2,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "nav",
+   "count": 4,
+   "examples": [
+    "Ð¡Ð°Ð¹Ñ Ð´Ð»Ñ Ð³ÑÐ¾Ð¼Ð°Ð´ÑÐ½ Ð£ÐºÑÐ°ÑÐ½Ð¸ –Serwis dla obywateli Ukrainy",
+    "gov.pl UrzÄdy centralne",
+    "Wykonawcy i dostawy, usÅugi, roboty budowlane z âpaÅstw trzecich niebÄdÄ cych stronami umÃ³w mi",
+    "UrzÄ d ZamÃ³wieÅ Publicznych"
+   ],
+   "score": 0.2,
+   "fields": {
+    "link": {
+     "sel": "div.govpl-menu > div.govpl-menu__container > div.govpl-menu__section.govpl-menu__section--secondary > ul > li > a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "div.govpl-menu > div.govpl-menu__container > div.govpl-menu__section.govpl-menu__section--secondary > ul > li > a",
+     "attr": ""
+    },
+    "image": {
+     "sel": "img",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "div.main-container",
+   "count": 3,
+   "examples": [
+    "",
+    "Informacje",
+    "stopka UrzÄ d ZamÃ³wieÅ Publicznych"
+   ],
+   "score": 0.1,
+   "fields": {
+    "title": {
+     "sel": "h1.unit-h1",
+     "attr": ""
+    },
+    "link": {
+     "sel": "div.unit-h1__logo a",
+     "attr": "href"
+    },
+    "image": {
+     "sel": "img",
+     "attr": "src"
+    }
+   }
+  }
+ ],
+ "size": 24495
+}

@@ -1,0 +1,116 @@
+{
+ "req": "mxx5ujwmhiv2v",
+ "url": "https://asystentprzetargow.pl/blog/",
+ "time": "2026-12-21T10:57:33Z",
+ "ok": true,
+ "final_url": "https://asystentprzetargow.pl/blog/",
+ "title": "Blog o przetargach | Asystent Przetargów",
+ "feeds": [],
+ "suggestions": [
+  {
+   "item": "li",
+   "count": 26,
+   "examples": [
+    "Przepisy i zmiany7 min czytaniaCertyfikacja wykonawców i poziomy zdolności od 2027Certyfikat zamiast",
+    "Liczby z przetargów4 min czytaniaJak wygrać przetarg budowlany — co mówią liczbySiedem wniosków z bl",
+    "Przepisy i zmiany7 min czytaniaZaliczki i płatności częściowe: kiedy gmina musi płacićPrzy umowie na",
+    "Poradnik7 min czytaniaBudżet gminy na 2027: jak wyczytać przyszłe przetargiGminy składają projekty b",
+    "Poradnik7 min czytaniaKosztorys czy ryczałt: jak czytać umowę i nie dopłacićRyczałt to jedna cena za"
+   ],
+   "score": 165.6,
+   "fields": {
+    "link": {
+     "sel": "a.flex.flex-col.group",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a.flex.flex-col.group",
+     "attr": ""
+    },
+    "date": {
+     "sel": "time",
+     "attr": "datetime"
+    },
+    "image": {
+     "sel": "img.absolute.inset-0.object-cover",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "a.group",
+   "count": 27,
+   "examples": [
+    "NajnowszyPrzepisy i zmiany7 min czytaniaKary umowne w umowie z gminą: limity i jak się bronićUmowa z",
+    "Przepisy i zmiany7 min czytaniaCertyfikacja wykonawców i poziomy zdolności od 2027Certyfikat zamiast",
+    "Liczby z przetargów4 min czytaniaJak wygrać przetarg budowlany — co mówią liczbySiedem wniosków z bl",
+    "Przepisy i zmiany7 min czytaniaZaliczki i płatności częściowe: kiedy gmina musi płacićPrzy umowie na",
+    "Poradnik7 min czytaniaBudżet gminy na 2027: jak wyczytać przyszłe przetargiGminy składają projekty b"
+   ],
+   "score": 147.4,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    },
+    "date": {
+     "sel": "time",
+     "attr": "datetime"
+    },
+    "image": {
+     "sel": "img.absolute.inset-0.object-cover",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "a",
+   "count": 35,
+   "examples": [
+    "Asystent Przetargów",
+    "Bezpłatny raport",
+    "NajnowszyPrzepisy i zmiany7 min czytaniaKary umowne w umowie z gminą: limity i jak się bronićUmowa z",
+    "Przepisy i zmiany7 min czytaniaCertyfikacja wykonawców i poziomy zdolności od 2027Certyfikat zamiast",
+    "Liczby z przetargów4 min czytaniaJak wygrać przetarg budowlany — co mówią liczbySiedem wniosków z bl"
+   ],
+   "score": 35.4,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.max-w-6xl.mx-auto.px-4",
+   "count": 5,
+   "examples": [
+    "Asystent Przetargów",
+    "NajnowszyPrzepisy i zmiany7 min czytaniaKary umowne w umowie z gminą: limity i jak się bronićUmowa z",
+    "Zobacz, ile przetargów czeka na Twoją firmę",
+    "Przetargi według branży",
+    "FOXNET POLSKA Bartosz Lisiecki"
+   ],
+   "score": 0.3,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    }
+   }
+  }
+ ],
+ "size": 53011
+}

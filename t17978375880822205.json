@@ -1,0 +1,196 @@
+{
+ "req": "t17978375880822205",
+ "url": "https://jmgj.pl",
+ "time": "2026-12-21T07:20:04Z",
+ "ok": true,
+ "final_url": "https://jmgj.pl/",
+ "title": "Kancelaria Prawna JMGJ - Zamówienia Publiczne - Warszawa",
+ "feeds": [],
+ "suggestions": [
+  {
+   "item": "li.menu-item.menu-item-object-page.menu-item-type-post_type",
+   "count": 32,
+   "examples": [
+    "Home",
+    "O nas",
+    "Zamówienia publiczne dla wykonawców",
+    "Zamówienia publiczne dla zamawiajacych",
+    "Mediacje i spory"
+   ],
+   "score": 101.0,
+   "fields": {
+    "link": {
+     "sel": "a.elementor-item.elementor-item-active",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a.elementor-item.elementor-item-active",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "a",
+   "count": 70,
+   "examples": [
+    "Przejdź do treści",
+    "",
+    "Home",
+    "O nas",
+    "Usługi"
+   ],
+   "score": 63.5,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "a.elementor-item",
+   "count": 24,
+   "examples": [
+    "Home",
+    "O nas",
+    "Usługi",
+    "Wiedza i aktualności​",
+    "Przetargi"
+   ],
+   "score": 49.3,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.elementor-post__card",
+   "count": 6,
+   "examples": [
+    "Przystąpienie do KIO. Trzy dni i zmienne reguły.",
+    "10 lat JMGJ. PZP się zmienia. Zmieniają się też pytania i potrzeby Klientów.",
+    "5 problemów związanych ze zmianami PZP, o które pytają wykonawcy. Co warto sprawdzić przed 2027 roki",
+    "Zmiany w PZP 2026/2027 – najczęstsze pytania wykonawców i zamawiających [FAQ]",
+    "PZP 2027 dla zamawiających – jak przygotować postępowania? 5 najważniejszych kwestii"
+   ],
+   "score": 40.5,
+   "fields": {
+    "title": {
+     "sel": "h3.elementor-post__title",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "date": {
+     "sel": "div.elementor-post__meta-data",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.elementor-post__text",
+   "count": 6,
+   "examples": [
+    "Przystąpienie do KIO. Trzy dni i zmienne reguły.",
+    "10 lat JMGJ. PZP się zmienia. Zmieniają się też pytania i potrzeby Klientów.",
+    "5 problemów związanych ze zmianami PZP, o które pytają wykonawcy. Co warto sprawdzić przed 2027 roki",
+    "Zmiany w PZP 2026/2027 – najczęstsze pytania wykonawców i zamawiających [FAQ]",
+    "PZP 2027 dla zamawiających – jak przygotować postępowania? 5 najważniejszych kwestii"
+   ],
+   "score": 31.3,
+   "fields": {
+    "title": {
+     "sel": "h3.elementor-post__title",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    }
+   }
+  },
+  {
+   "item": "a.elementor-sub-item",
+   "count": 12,
+   "examples": [
+    "Zamówienia publiczne dla wykonawców",
+    "Zamówienia publiczne dla zamawiajacych",
+    "Mediacje i spory",
+    "Zamówienia publiczne dla wykonawców",
+    "Zamówienia publiczne dla zamawiajacych"
+   ],
+   "score": 29.4,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "h3.elementor-post__title",
+   "count": 6,
+   "examples": [
+    "Przystąpienie do KIO. Trzy dni i zmienne reguły.",
+    "10 lat JMGJ. PZP się zmienia. Zmieniają się też pytania i potrzeby Klientów.",
+    "5 problemów związanych ze zmianami PZP, o które pytają wykonawcy. Co warto sprawdzić przed 2027 roki",
+    "Zmiany w PZP 2026/2027 – najczęstsze pytania wykonawców i zamawiających [FAQ]",
+    "PZP 2027 dla zamawiających – jak przygotować postępowania? 5 najważniejszych kwestii"
+   ],
+   "score": 28.7,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "article.category-bez-kategorii.elementor-grid-item.elementor-post",
+   "count": 6,
+   "examples": [
+    "Przystąpienie do KIO. Trzy dni i zmienne reguły.",
+    "10 lat JMGJ. PZP się zmienia. Zmieniają się też pytania i potrzeby Klientów.",
+    "5 problemów związanych ze zmianami PZP, o które pytają wykonawcy. Co warto sprawdzić przed 2027 roki",
+    "Zmiany w PZP 2026/2027 – najczęstsze pytania wykonawców i zamawiających [FAQ]",
+    "PZP 2027 dla zamawiających – jak przygotować postępowania? 5 najważniejszych kwestii"
+   ],
+   "score": 28.3,
+   "fields": {
+    "title": {
+     "sel": "h3.elementor-post__title",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "date": {
+     "sel": "div.elementor-post__meta-data",
+     "attr": ""
+    }
+   }
+  }
+ ],
+ "size": 153646
+}

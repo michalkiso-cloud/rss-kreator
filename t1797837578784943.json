@@ -1,0 +1,212 @@
+{
+ "req": "t1797837578784943",
+ "url": "https://www.portalzp.pl",
+ "time": "2026-12-21T07:19:54Z",
+ "ok": true,
+ "final_url": "https://www.portalzp.pl/",
+ "title": "Portal zamówienia publiczne, przetargi, swz, orzeczenia KIO",
+ "feeds": [],
+ "suggestions": [
+  {
+   "item": "div.container-content",
+   "count": 25,
+   "examples": [
+    "",
+    "Wyszukaj na stronie:",
+    "Poziomy zdolności w robotach budowlanych 2027 – 7 przykładów zapisów do SWZ",
+    "Wniosek o zmianę SWZ – czy zamawiający musi na niego odpowiedzieć?",
+    "Remont zabytku z gminnej ewidencji – czy zamawiający musi stosować poziomy zdolności?"
+   ],
+   "score": 337.5,
+   "fields": {
+    "link": {
+     "sel": "a.fa.fa-angle-up.ui-to-top",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a.fa.fa-angle-up.ui-to-top",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.col-sm-12",
+   "count": 20,
+   "examples": [
+    "Poziomy zdolności w robotach budowlanych 2027 – 7 przykładów zapisów do SWZ",
+    "Wniosek o zmianę SWZ – czy zamawiający musi na niego odpowiedzieć?",
+    "Zamówienie z wolnej ręki 2026/2027 – procedura krok po kroku, terminy i wzory dokumentów",
+    "Procedura odwrócona Pzp − badanie i ocena ofert krok po kroku",
+    "Plan postępowań o udzielenie zamówień na 2027 rok – terminy, wzór i zasady sporządzania"
+   ],
+   "score": 254.6,
+   "fields": {
+    "title": {
+     "sel": "h4.nf-big-top-news-title",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "date": {
+     "sel": "span.nf-date",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.newsFeed-custom",
+   "count": 10,
+   "examples": [
+    "Poziomy zdolności w robotach budowlanych 2027 – 7 przykładów zapisów do SWZ",
+    "Wniosek o zmianę SWZ – czy zamawiający musi na niego odpowiedzieć?",
+    "Remont zabytku z gminnej ewidencji – czy zamawiający musi stosować poziomy zdolności?",
+    "Darmowy program do faktur bez VAT – jak wystawiać faktury, gdy firma jest zwolniona z VAT",
+    "Rozbieżności między wykazem osób a kryterium doświadczenia personelu – jak ocenić ofertę?"
+   ],
+   "score": 165.0,
+   "fields": {
+    "title": {
+     "sel": "h4.nf-big-top-news-title",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "date": {
+     "sel": "span.nf-date",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.col-sm-6",
+   "count": 17,
+   "examples": [
+    "Remont zabytku z gminnej ewidencji – czy zamawiający musi stosować poziomy zdolności?",
+    "Poziomy zdolności wykonawców robót budowlanych – czy można pominąć część parametrów kodu?",
+    "Celem profesjonalnego wykonawcy jest złożenie oferty bez omyłek",
+    "Kiedy można podwyższyć wynagrodzenie wykonawcy? UZP wyjaśnia 3 podstawy prawne zmiany umowy",
+    "KIO wydaje orzeczenia w postaci elektronicznej – sprawdź najważniejsze informacje"
+   ],
+   "score": 119.6,
+   "fields": {
+    "title": {
+     "sel": "h4.nf-mid-top-news-title",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "date": {
+     "sel": "span.nf-date",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.nf-tools-title",
+   "count": 12,
+   "examples": [
+    "Ustawa z dnia 18 listopada 2020 r. o doręczeniach elektronicznych (tekst jedn.: Dz.U. z 2024 r., poz",
+    "Ustawa z 27 sierpnia 2009 r. o finansach publicznych (tekst jedn.: Dz.U. z 2026 r., poz. 1447)",
+    "Ustawa z 11 marca 2004 r. o podatku od towarów i usług (tekst jedn.: Dz.U. z 2026 r., poz. 1263)",
+    "Ustawa z 13 października 1998 r. o systemie ubezpieczeń społecznych (tekst jedn.: Dz.U. z 2026 r., p",
+    "Rozporządzenie Ministra Finansów z dnia 29 grudnia 2015 r. w sprawie zaświadczeń wydawanych przez or"
+   ],
+   "score": 91.9,
+   "fields": {
+    "title": {
+     "sel": "h4",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    }
+   }
+  },
+  {
+   "item": "div.nf-mid-top-news",
+   "count": 12,
+   "examples": [
+    "Remont zabytku z gminnej ewidencji – czy zamawiający musi stosować poziomy zdolności?",
+    "Poziomy zdolności wykonawców robót budowlanych – czy można pominąć część parametrów kodu?",
+    "Celem profesjonalnego wykonawcy jest złożenie oferty bez omyłek",
+    "Kiedy można podwyższyć wynagrodzenie wykonawcy? UZP wyjaśnia 3 podstawy prawne zmiany umowy",
+    "KIO wydaje orzeczenia w postaci elektronicznej – sprawdź najważniejsze informacje"
+   ],
+   "score": 86.5,
+   "fields": {
+    "title": {
+     "sel": "h4.nf-mid-top-news-title",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "date": {
+     "sel": "span.nf-date",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.nf-advice",
+   "count": 3,
+   "examples": [
+    "Rozbieżności między wykazem osób a kryterium doświadczenia personelu – jak ocenić ofertę?",
+    "Jak prawidłowo wskazać podstawy wykluczenia wykonawców w ogłoszeniu o zamówieniu?",
+    "Nienależyte wykonanie robót budowlanych – ogłoszenie w BZP i dalsze obowiązki zamawiającego"
+   ],
+   "score": 58.5,
+   "fields": {
+    "title": {
+     "sel": "h4",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "description": {
+     "sel": "div.nf-advice-desc > a > div.lead > p",
+     "attr": ""
+    },
+    "image": {
+     "sel": "img.img-responsive",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "div.nf-advice-desc",
+   "count": 3,
+   "examples": [
+    "Rozbieżności między wykazem osób a kryterium doświadczenia personelu – jak ocenić ofertę?",
+    "Jak prawidłowo wskazać podstawy wykluczenia wykonawców w ogłoszeniu o zamówieniu?",
+    "Nienależyte wykonanie robót budowlanych – ogłoszenie w BZP i dalsze obowiązki zamawiającego"
+   ],
+   "score": 49.5,
+   "fields": {
+    "title": {
+     "sel": "h4",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "description": {
+     "sel": "a > div.lead > p",
+     "attr": ""
+    }
+   }
+  }
+ ],
+ "size": 67048
+}

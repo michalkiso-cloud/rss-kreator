@@ -1,0 +1,213 @@
+{
+ "req": "zbpage",
+ "url": "https://ziemskibiznes.pl/category/zamowienia-publiczne/",
+ "time": "2026-12-21T11:41:03Z",
+ "ok": true,
+ "final_url": "https://ziemskibiznes.pl/category/zamowienia-publiczne/",
+ "title": "Zamówienia publiczne - Ziemski Biznes | Obsługujemy biznes. Precyzyjnie.Ziemski Biznes | Obsługujemy biznes. Precyzyjnie. Obsługujemy biznes. Precyzyjnie.",
+ "feeds": [
+  {
+   "title": "Ziemski Biznes | Obsługujemy biznes. Precyzyjnie. » Kanał z wpisami zaszufladkowanymi do kategorii Zamówienia publiczne",
+   "url": "https://ziemskibiznes.pl/category/zamowienia-publiczne/feed/",
+   "type": "application/rss+xml"
+  }
+ ],
+ "suggestions": [
+  {
+   "item": "a.group",
+   "count": 12,
+   "examples": [
+    "Zamówienia publiczne Przejdź do oferty >>",
+    "Unieważnienie postępowania na podstawie zaniżenia budżetu, a odszkodowanie",
+    "Podwyższenie cen jednostkowych, a korzystniejsza oferta dodatkowa",
+    "Zatrzymanie wadium tytułem zaniechania złożenia przedmiotowych środków dowodowych",
+    "Wykazanie równoważności oferowanych rozwiązań"
+   ],
+   "score": 40.1,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    },
+    "image": {
+     "sel": "img",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "div.gap-4",
+   "count": 10,
+   "examples": [
+    "Zamówienia publiczne",
+    "Zamówienia publiczne",
+    "Zamówienia publiczne",
+    "Zamówienia publiczne",
+    "Zamówienia publiczne"
+   ],
+   "score": 27.0,
+   "fields": {
+    "link": {
+     "sel": "a.badge-category",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a.badge-category",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.mb-3",
+   "count": 9,
+   "examples": [
+    "Zamówienia publiczne",
+    "Zamówienia publiczne",
+    "Zamówienia publiczne",
+    "Zamówienia publiczne",
+    "Zamówienia publiczne"
+   ],
+   "score": 24.3,
+   "fields": {
+    "link": {
+     "sel": "a.badge-category",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a.badge-category",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "a.block",
+   "count": 12,
+   "examples": [
+    "Bezpieczeństwo podatkowe",
+    "Dokumentacja cen transferowych",
+    "Gospodarka odpadami",
+    "Inwestycje budowlane",
+    "Kary administracyjne"
+   ],
+   "score": 20.3,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "a.block.pl-4.text-brand-grayDark",
+   "count": 10,
+   "examples": [
+    "Bezpieczeństwo podatkowe",
+    "Dokumentacja cen transferowych",
+    "Gospodarka odpadami",
+    "Inwestycje budowlane",
+    "Kary administracyjne"
+   ],
+   "score": 16.9,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "article.flex-col",
+   "count": 9,
+   "examples": [
+    "Podwyższenie cen jednostkowych, a korzystniejsza oferta dodatkowa",
+    "Zatrzymanie wadium tytułem zaniechania złożenia przedmiotowych środków dowodowych",
+    "Wykazanie równoważności oferowanych rozwiązań",
+    "Niedozwolone przerzucanie odpowiedzialności na wykonawcę",
+    "Nieoczywisty wystawca referencji"
+   ],
+   "score": 8.4,
+   "fields": {
+    "title": {
+     "sel": "h3.font-bold.leading-snug.mb-2",
+     "attr": ""
+    },
+    "link": {
+     "sel": "div.flex.flex-col.py-1 a.group",
+     "attr": "href"
+    },
+    "description": {
+     "sel": "p.mt-2",
+     "attr": ""
+    },
+    "image": {
+     "sel": "img.h-full.object-cover.transition-transform",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "a.transition-colors",
+   "count": 38,
+   "examples": [
+    "formularza kontaktowego",
+    "Bezpieczeństwo podatkowe",
+    "Dokumentacja cen transferowych",
+    "Gospodarka odpadami",
+    "Inwestycje budowlane"
+   ],
+   "score": 6.5,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.grid",
+   "count": 4,
+   "examples": [
+    "Unieważnienie postępowania na podstawie zaniżenia budżetu, a odszkodowanie",
+    "Pozostałe artykuły",
+    "Kontakt",
+    "formularza kontaktowego"
+   ],
+   "score": 2.7,
+   "fields": {
+    "title": {
+     "sel": "h2",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a.mb-4",
+     "attr": "href"
+    },
+    "description": {
+     "sel": "p.mb-6",
+     "attr": ""
+    },
+    "image": {
+     "sel": "img.h-full.object-cover.transition-transform",
+     "attr": "src"
+    }
+   }
+  }
+ ],
+ "size": 86442
+}

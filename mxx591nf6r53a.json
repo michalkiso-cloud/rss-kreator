@@ -1,0 +1,190 @@
+{
+ "req": "mxx591nf6r53a",
+ "url": "https://www.dzp.pl/publikacje/publikacje-naukowe",
+ "time": "2026-12-21T10:40:51Z",
+ "ok": true,
+ "final_url": "https://www.dzp.pl/publikacje/publikacje-naukowe",
+ "title": "Publikacje naukowe DZP - zdobywaj wiedzę z zaufanych źródeł! - DZP",
+ "feeds": [],
+ "suggestions": [
+  {
+   "item": "article.article-item.border-b.border-b-black",
+   "count": 18,
+   "examples": [
+    "Podział „upstream” – przyczynek do analizy problemów regulacji podziału spółek w Kodeksie spółek han",
+    "Przegląd regulacyjny i orzeczniczy",
+    "Blankietowość normy a sankcja finansowa w prawie UE – eksperci DZP o standardach ochrony beneficjent",
+    "Pochodzenie wykonawców i oferowanych przez nich świadczeń w unijnym prawie zamówień publicznych",
+    "Open Handbook of Polish Intellectual Property Law, Volume 1: Copyright"
+   ],
+   "score": 118.6,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    },
+    "description": {
+     "sel": "p",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "p",
+   "count": 20,
+   "examples": [
+    "Podział „upstream” – przyczynek do analizy problemów regulacji podziału spółek w Kodeksie spółek han",
+    "Przegląd regulacyjny i orzeczniczy",
+    "Blankietowość normy a sankcja finansowa w prawie UE – eksperci DZP o standardach ochrony beneficjent",
+    "Pochodzenie wykonawców i oferowanych przez nich świadczeń w unijnym prawie zamówień publicznych",
+    "Open Handbook of Polish Intellectual Property Law, Volume 1: Copyright"
+   ],
+   "score": 75.5,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "li.leading-4.mb-2",
+   "count": 21,
+   "examples": [
+    "Nasze doradztwo",
+    "Doradztwo Regulacyjne, Legislacja i Compliance",
+    "Infrastruktura i Energetyka",
+    "Postępowania Sporne",
+    "Prawo Konkurencji"
+   ],
+   "score": 6.1,
+   "fields": {
+    "link": {
+     "sel": "a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "a",
+   "count": 47,
+   "examples": [
+    ".cls-1 { fill: #474844; }",
+    ".cls-1 { fill: #474844; }",
+    "Publikacje naukowe",
+    "Obszary doradztwa",
+    "International Desks"
+   ],
+   "score": 2.7,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.grid",
+   "count": 4,
+   "examples": [
+    "Publikacje naukowe",
+    "International Desks",
+    "Dostęp do dokumentacji rejestracyjnej produktu leczniczego – glosa do wyroku Naczelnego Sądu Adminis",
+    "Doradztwo Regulacyjne, Legislacja i Compliance"
+   ],
+   "score": 2.3,
+   "fields": {
+    "link": {
+     "sel": "li.is-active a.block.navbar-item.p-2",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "li.is-active a.block.navbar-item.p-2",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.grid-cols-1",
+   "count": 3,
+   "examples": [
+    "Publikacje naukowe",
+    "International Desks",
+    "Dostęp do dokumentacji rejestracyjnej produktu leczniczego – glosa do wyroku Naczelnego Sądu Adminis"
+   ],
+   "score": 1.7,
+   "fields": {
+    "link": {
+     "sel": "li.is-active a.block.navbar-item.p-2",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "li.is-active a.block.navbar-item.p-2",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "a.block",
+   "count": 4,
+   "examples": [
+    "Publikacje naukowe",
+    "Obszary doradztwa",
+    "International Desks",
+    "Publikacje naukowe"
+   ],
+   "score": 0.6,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.col-span-12",
+   "count": 3,
+   "examples": [
+    "Nasze doradztwo",
+    "Doradztwo Regulacyjne, Legislacja i Compliance",
+    "Postępowania restrukturyzacyjne i upadłościowe"
+   ],
+   "score": 0.2,
+   "fields": {
+    "link": {
+     "sel": "ul > li.leading-4.mb-2 > a",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "ul > li.leading-4.mb-2 > a",
+     "attr": ""
+    },
+    "description": {
+     "sel": "p.font-bold.mb-8",
+     "attr": ""
+    }
+   }
+  }
+ ],
+ "size": 48879
+}

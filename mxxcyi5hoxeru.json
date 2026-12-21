@@ -1,0 +1,156 @@
+{
+ "req": "mxxcyi5hoxeru",
+ "url": "https://przegladsportowy.onet.pl/legia-warszawa",
+ "time": "2026-12-21T14:16:33Z",
+ "ok": true,
+ "final_url": "https://przegladsportowy.onet.pl/legia-warszawa",
+ "title": "Legia Warszawa - wiadomości, informacje, zdjęcia | Przegląd Sportowy",
+ "feeds": [],
+ "suggestions": [
+  {
+   "item": "a.ods-o-card__link",
+   "count": 22,
+   "examples": [
+    "Legia Warszawa płaci mu 269 tys. zł co miesiąc. Rozegrał 707 minut",
+    "Legia Warszawa podjęła decyzję. Może okazać się kluczowa dla reszty sezonu",
+    "Krzysztof Stanowski nie zostawił na nim suchej nitki. \"Skrajnie nieudolny\"",
+    "Legia chce byłego reprezentanta Polski. Ma na niego plan",
+    "Marek Papszun jasno o współpracy z Dariuszem Mioduskim i Fredim Bobiciem"
+   ],
+   "score": 78.7,
+   "fields": {
+    "title": {
+     "sel": "h3",
+     "attr": ""
+    },
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "image": {
+     "sel": "img.ods-a-photo.ods-a-photo--background",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "div.ods-o-card__authors",
+   "count": 18,
+   "examples": [
+    "Mateusz Różycki",
+    "Polska Agencja Prasowa",
+    "Grzegorz Podolski",
+    "Dariusz Kosiński",
+    "Maciej Kaliszuk"
+   ],
+   "score": 56.4,
+   "fields": {
+    "link": {
+     "sel": "a.ods-a-link.ods-a-link--M.ods-a-link--light",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "a.ods-a-link.ods-a-link--M.ods-a-link--light",
+     "attr": ""
+    },
+    "image": {
+     "sel": "img.ods-a-author-avatar__single__img.ods-a-photo",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "a.ods-a-link",
+   "count": 20,
+   "examples": [
+    "Mateusz Różycki",
+    "Polska Agencja Prasowa",
+    "Grzegorz Podolski",
+    "Dariusz Kosiński",
+    "Maciej Kaliszuk"
+   ],
+   "score": 30.8,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.ods-o-card-col-6-horizontal-lead--light",
+   "count": 20,
+   "examples": [
+    "Krzysztof Stanowski nie zostawił na nim suchej nitki. \"Skrajnie nieudolny\"",
+    "Legia chce byłego reprezentanta Polski. Ma na niego plan",
+    "Marek Papszun jasno o współpracy z Dariuszem Mioduskim i Fredim Bobiciem",
+    "Problem Legii widać jak na dłoni. Z tym Marek Papszun sobie nie poradził",
+    "Marek Papszun z pretensjami do władz Legii. Z tym ma wielki problem"
+   ],
+   "score": 17.9,
+   "fields": {
+    "title": {
+     "sel": "h3.ods-m-card-title.ods-m-card-title--dark.ods-m-card-title-col-6-horizontal-lead",
+     "attr": ""
+    },
+    "link": {
+     "sel": "a.ods-o-card__link.ods-o-card__link--media",
+     "attr": "href"
+    },
+    "image": {
+     "sel": "img.ods-a-photo.ods-a-photo--background",
+     "attr": "src"
+    }
+   }
+  },
+  {
+   "item": "a.ods-a-nav-item__second-level-link",
+   "count": 46,
+   "examples": [
+    "Reprezentacja Polski",
+    "Liga Konferencji",
+    "Polacy za granicą",
+    "W cieniu sportu",
+    "Australian Open"
+   ],
+   "score": 7.0,
+   "fields": {
+    "link": {
+     "sel": "",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "",
+     "attr": ""
+    }
+   }
+  },
+  {
+   "item": "div.ods-a-nav-item__nav--submenu",
+   "count": 8,
+   "examples": [
+    "Reprezentacja Polski",
+    "Australian Open",
+    "Metalkas 2. Ekstraliga",
+    "Reprezentacja Polski",
+    "Reprezentacja Polski"
+   ],
+   "score": 0.3,
+   "fields": {
+    "link": {
+     "sel": "div.ods-a-nav-item > a.ods-a-nav-item__second-level-link",
+     "attr": "href"
+    },
+    "title": {
+     "sel": "div.ods-a-nav-item > a.ods-a-nav-item__second-level-link",
+     "attr": ""
+    }
+   }
+  }
+ ],
+ "size": 261728
+}
