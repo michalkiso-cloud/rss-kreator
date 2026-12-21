@@ -50,5 +50,5 @@ Instalacja w Termuxie (potrzebne aplikacje Termux i Termux:API z F-Droid):
 ```
 curl -fsSLo instaluj.sh https://raw.githubusercontent.com/michalkiso-cloud/rss-kreator/main/telefon/instaluj.sh && bash instaluj.sh
 ```
-Skrypt pyta o token (fine-grained, tylko to repozytorium, *Contents: Read and write*).
+Skrypt pyta o token (fine-grained, tylko to repozytorium, *Contents: Read and write* i *Actions: Read and write* – to drugie pozwala telefonowi co godzinę uruchamiać odświeżanie na GitHubie).
 Potem w Androidzie wyłącz optymalizację baterii dla Termux i Termux:API.

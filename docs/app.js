@@ -211,7 +211,7 @@ async function viewPhone() {
       <li>Zrób token dla telefonu:
         <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a>
         → nazwa <i>RSS Kreator – telefon</i> → <i>Only select repositories</i>: <code>rss-kreator</code>
-        → <i>Add permissions</i>: <b>Contents – Read and write</b> → <i>Generate token</i> → skopiuj.
+        → <i>Add permissions</i>: <b>Contents – Read and write</b> i <b>Actions – Read and write</b> → <i>Generate token</i> → skopiuj.
         Możesz też użyć tego samego tokenu co na tej stronie.</li>
       <li>Otwórz Termux, wklej to polecenie i naciśnij Enter:${cmdBox('install')}
         Instalacja trwa kilka minut. Gdy poprosi o token – wklej go (znaków nie widać, to normalne) i Enter.</li>
