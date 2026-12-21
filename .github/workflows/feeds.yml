@@ -62,8 +62,11 @@ jobs:
           if git diff --cached --quiet; then echo "Bez zmian"; exit 0; fi
           git commit -q -m "Kanały: odświeżenie"
           for i in 1 2 3 4 5; do
-            git pull -q --rebase && git push -q && exit 0
+            git push -q && exit 0
             sleep $((i * 5))
+            git fetch -q origin main
+            # przy konflikcie (np. status.json zapisany przez inne uruchomienie) wygrywa nowszy wynik tego uruchomienia
+            git rebase -q -X theirs origin/main || { git rebase --abort; git reset -q --soft origin/main; git commit -q -m "Kanały: odświeżenie"; }
           done
           exit 1
 
