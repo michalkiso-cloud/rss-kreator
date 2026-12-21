@@ -250,6 +250,41 @@
       "max_items": 30,
       "interval_min": 720,
       "enabled": true
+    },
+    {
+      "id": "koba-publikujemy",
+      "name": "Koba Consulting – Publikujemy",
+      "url": "https://www.koba-consulting.pl/publikujemy",
+      "js": false,
+      "type": "css",
+      "item": "a.nspArt[data-cat='publikacje']",
+      "fields": {
+        "title": {
+          "sel": "",
+          "attr": "title"
+        },
+        "link": {
+          "sel": "",
+          "attr": "href"
+        },
+        "date": {
+          "sel": "",
+          "attr": ""
+        },
+        "description": {
+          "sel": "",
+          "attr": ""
+        },
+        "image": {
+          "sel": "img",
+          "attr": "src"
+        }
+      },
+      "include": [],
+      "exclude": [],
+      "max_items": 30,
+      "interval_min": 60,
+      "enabled": true
     }
   ]
 }
