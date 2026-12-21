@@ -2,7 +2,7 @@ name: Odświeżanie kanałów
 
 on:
   schedule:
-    - cron: "7 * * * *"   # co godzinę; każdy kanał ma własny interwał w feeds.json
+    - cron: "23 * * * *"   # co godzinę (nie o pełnej godzinie – wtedy GitHub ma największe kolejki); każdy kanał ma własny interwał w feeds.json
   workflow_dispatch:
     inputs:
       only:
