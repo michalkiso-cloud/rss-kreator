@@ -379,6 +379,11 @@ def extract_changes(feed: dict) -> list[dict]:
         except Exception as e:  # noqa: BLE001
             errors.append(f"{url}: {e}")
             continue
+        # skasowana podstrona bywa przekierowana poza obserwowany dział (np. na stronę główną gov.pl)
+        if prefix and url.startswith(prefix) and not (final.rstrip("/") + "/").startswith(prefix):
+            print(f"[info] {feed['id']}: pomijam {url} – przekierowuje na {final}")
+            pages.pop(url, None)
+            continue
         doc = parse_html(text, final)
         root = None
         for sel in content_sel.split("||"):          # np. "article || main" – pierwszy pasujący
