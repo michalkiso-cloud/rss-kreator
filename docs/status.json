@@ -69,20 +69,20 @@
    "items": 10,
    "last_new": "2026-12-21T10:17:37Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-22T14:51:11Z",
-   "duration_s": 2.5
+   "last_run": "2026-12-22T15:51:26Z",
+   "duration_s": 2.7
   },
   "blog-prawniczy-porady-i-aktualnosci-praw": {
-   "state": "ok",
-   "error": "",
+   "state": "błąd",
+   "error": "RuntimeError: Selektor nie znalazł żadnego wpisu – strona mogła zmienić wygląd albo pokazać weryfikację (antybot). Tytuł pobranej strony: „Proszę czekać…”, 12025 znaków.",
    "found": 12,
    "after_filters": 12,
    "new": 0,
    "items": 12,
    "last_new": "2026-12-21T10:25:03Z",
-   "errors_in_row": 0,
-   "last_run": "2026-12-22T03:23:47Z",
-   "duration_s": 1.1
+   "errors_in_row": 1,
+   "last_run": "2026-12-22T15:51:28Z",
+   "duration_s": 1.0
   },
   "publikacje-naukowe-dzp-zdobywaj-wiedze-z": {
    "state": "ok",
@@ -117,7 +117,7 @@
    "items": 27,
    "last_new": "2026-12-22T08:02:42Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-22T14:51:12Z",
+   "last_run": "2026-12-22T15:51:29Z",
    "duration_s": 0.3
   },
   "blog-przetargi-blog-o-prawie-zamowien-pu": {
@@ -133,28 +133,28 @@
    "duration_s": 2.3
   },
   "ziemski-biznes-zp": {
-   "state": "ok",
-   "error": "",
+   "state": "błąd",
+   "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://ziemskibiznes.pl/category/zamowienia-publiczne/",
    "found": 10,
    "after_filters": 10,
    "new": 0,
    "items": 10,
    "last_new": "2026-12-21T11:42:48Z",
-   "errors_in_row": 0,
-   "last_run": "2026-12-22T14:51:14Z",
+   "errors_in_row": 1,
+   "last_run": "2026-12-22T15:51:31Z",
    "duration_s": 1.0
   },
   "publikacje-sebastian-pietrzyk-adwokat-ek": {
-   "state": "ok",
-   "error": "",
+   "state": "błąd",
+   "error": "RuntimeError: Selektor nie znalazł żadnego wpisu – strona mogła zmienić wygląd albo pokazać weryfikację (antybot). Tytuł pobranej strony: „Proszę czekać…”, 11966 znaków.",
    "found": 11,
    "after_filters": 11,
    "new": 0,
    "items": 11,
    "last_new": "2026-12-21T11:49:55Z",
-   "errors_in_row": 0,
-   "last_run": "2026-12-22T03:23:53Z",
-   "duration_s": 1.8
+   "errors_in_row": 1,
+   "last_run": "2026-12-22T15:51:33Z",
+   "duration_s": 1.1
   },
   "blog-o-pzp": {
    "state": "ok",
@@ -165,8 +165,8 @@
    "items": 15,
    "last_new": "2026-12-21T11:52:55Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-22T14:51:16Z",
-   "duration_s": 0.7
+   "last_run": "2026-12-22T15:51:35Z",
+   "duration_s": 1.2
   },
   "serwis-zamowienia-publiczne-informacje-s": {
    "state": "ok",
@@ -189,9 +189,9 @@
    "items": 22,
    "last_new": "2026-12-21T14:18:38Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-22T14:51:17Z",
-   "duration_s": 0.2
+   "last_run": "2026-12-22T15:51:37Z",
+   "duration_s": 1.0
   }
  },
- "updated": "2026-12-22T14:51:18Z"
+ "updated": "2026-12-22T15:51:38Z"
 }
