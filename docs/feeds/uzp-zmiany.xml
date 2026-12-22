@@ -5,7 +5,7 @@
     <link>https://www.gov.pl/web/uzp/aktualnosci</link>
     <description>Kanał z https://www.gov.pl/web/uzp/aktualnosci</description>
     <language>pl</language>
-    <lastBuildDate>Tue, 22 Dec 2026 20:52:15 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 21:58:06 +0000</lastBuildDate>
     <generator>RSS Kreator</generator>
     <atom:link href="https://michalkiso-cloud.github.io/rss-kreator/feeds/uzp-zmiany.xml" rel="self" type="application/rss+xml"/>
     <item>
@@ -16,25 +16,11 @@
       <description>Nowa pozycja na stronie: Aktualności</description>
     </item>
     <item>
-      <title>Zmiana na stronie: Aktualności</title>
-      <link>https://www.gov.pl/web/uzp/aktualnosci#zmiana-202612222052</link>
-      <guid isPermaLink="false">66e512d97dfb3884</guid>
-      <pubDate>Tue, 22 Dec 2026 20:52:15 +0000</pubDate>
-      <description>DODANO: 22.12.2026 USUNIĘTO: Warsztaty online dot. zamówień podprogowych</description>
-    </item>
-    <item>
       <title>Zmiany w rozporządzeniu w sprawie zakresu informacji zawartych w rocznym sprawozdaniu o udzielonych zamówieniach, jego wzoru, sposobu przekazywania oraz sposobu i trybu jego korygowania</title>
       <link>https://www.gov.pl/web/uzp/zmiany-w-rozporzadzeniu-w-sprawie-zakresu-informacji-zawartych-w-rocznym-sprawozdaniu-o-udzielonych-zamowieniach-jego-wzoru-sposobu-przekazywania-oraz-sposobu-i-trybu-jego-korygowania</link>
       <guid isPermaLink="false">1b47843963b6aa52</guid>
       <pubDate>Tue, 22 Dec 2026 20:52:15 +0000</pubDate>
       <description>Nowa pozycja na stronie: Informacje</description>
-    </item>
-    <item>
-      <title>Zmiana na stronie: Informacje</title>
-      <link>https://www.gov.pl/web/uzp/informacje#zmiana-202612222052</link>
-      <guid isPermaLink="false">94e0f4d368abe6e6</guid>
-      <pubDate>Tue, 22 Dec 2026 20:52:15 +0000</pubDate>
-      <description>DODANO: 22.12.2026 USUNIĘTO: 13.11.2024 | Ogłoszenie 2/2024 o zbędnych składnikach rzeczowych majątku ruchomego UZP</description>
     </item>
     <item>
       <title>Rozpoczęto obserwowanie 3 stron</title>

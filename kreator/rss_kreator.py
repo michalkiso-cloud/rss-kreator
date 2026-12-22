@@ -343,6 +343,15 @@ def page_lines(root) -> list[str]:
     return out
 
 
+DATE_LINE = re.compile(r"\d{1,2}[.\-/]\d{1,2}[.\-/]\d{4}|\d{4}-\d{2}-\d{2}")
+
+
+def drop_listed(lines: list[str], titles: set[str]) -> list[str]:
+    """Usuwa wiersze, które są samą datą albo częścią pozycji z listy (tytuł linku)."""
+    return [l for l in lines if not DATE_LINE.fullmatch(l.strip())
+            and not any(t in l or l in t for t in titles)]
+
+
 def extract_changes(feed: dict) -> list[dict]:
     """Obserwuje listę stron: zgłasza nowe linki (nowe podstrony) i zmiany treści."""
     STATE_DIR.mkdir(exist_ok=True)
@@ -417,9 +426,14 @@ def extract_changes(feed: dict) -> list[dict]:
                               "description": f"Nowa pozycja na stronie: {title}"})
             if h != old.get("hash"):
                 before, after = set(old.get("lines", [])), set(lines)
-                skip = {links[x] for x in new_links}
-                added = [l for l in lines if l not in before and not any(k in l for k in skip)]
+                added = [l for l in lines if l not in before]
                 removed = [l for l in old.get("lines", []) if l not in after]
+                if new_links:
+                    # nowa pozycja ma już własny wpis; jej tytuł, data i to, co przez nią wypadło z listy,
+                    # nie są osobną zmianą
+                    gone = {t for x, t in old.get("links", {}).items() if x not in links}
+                    added = drop_listed(added, {links[x] for x in new_links})
+                    removed = drop_listed(removed, gone)
                 if added or removed:
                     parts = []
                     if added:
