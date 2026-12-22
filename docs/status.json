@@ -69,8 +69,8 @@
    "items": 10,
    "last_new": "2026-12-21T10:17:37Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-22T16:51:35Z",
-   "duration_s": 3.1
+   "last_run": "2026-12-22T17:51:55Z",
+   "duration_s": 2.8
   },
   "blog-prawniczy-porady-i-aktualnosci-praw": {
    "state": "ok",
@@ -117,7 +117,7 @@
    "items": 27,
    "last_new": "2026-12-22T08:02:42Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-22T16:51:38Z",
+   "last_run": "2026-12-22T17:51:56Z",
    "duration_s": 0.2
   },
   "blog-przetargi-blog-o-prawie-zamowien-pu": {
@@ -141,7 +141,7 @@
    "items": 10,
    "last_new": "2026-12-21T11:42:48Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-22T16:51:41Z",
+   "last_run": "2026-12-22T17:51:59Z",
    "duration_s": 1.2
   },
   "publikacje-sebastian-pietrzyk-adwokat-ek": {
@@ -165,8 +165,8 @@
    "items": 15,
    "last_new": "2026-12-21T11:52:55Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-22T16:51:45Z",
-   "duration_s": 0.8
+   "last_run": "2026-12-22T17:52:01Z",
+   "duration_s": 1.2
   },
   "serwis-zamowienia-publiczne-informacje-s": {
    "state": "ok",
@@ -185,13 +185,13 @@
    "error": "",
    "found": 22,
    "after_filters": 22,
-   "new": 1,
+   "new": 0,
    "items": 23,
    "last_new": "2026-12-22T16:51:47Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-22T16:51:47Z",
-   "duration_s": 0.4
+   "last_run": "2026-12-22T17:52:03Z",
+   "duration_s": 0.7
   }
  },
- "updated": "2026-12-22T16:51:48Z"
+ "updated": "2026-12-22T17:52:04Z"
 }
