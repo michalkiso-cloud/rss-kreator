@@ -5,9 +5,16 @@
     <link>https://www.gov.pl/web/uzp/spis-tresci</link>
     <description>Kanał z https://www.gov.pl/web/uzp/spis-tresci</description>
     <language>pl</language>
-    <lastBuildDate>Tue, 22 Dec 2026 08:02:30 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 21:00:57 +0000</lastBuildDate>
     <generator>RSS Kreator</generator>
     <atom:link href="https://michalkiso-cloud.github.io/rss-kreator/feeds/uzp-repozytorium.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Zmiana na stronie: Portal Gov.pl</title>
+      <link>https://www.gov.pl/web/uzp/wojna-na-ukrainie#zmiana-202612222052</link>
+      <guid isPermaLink="false">c619730d1be05f14</guid>
+      <pubDate>Tue, 22 Dec 2026 21:00:57 +0000</pubDate>
+      <description>DODANO: Platforma Szkoleniowa Administracji Publicznej oraz System Zapewnienia Usług Chmurowych – ZUCH będą czasowo niedostępne. | Od 23 grudnia 2026 r. godz. 17.00 do 28 grudnia 2026 r. godz. 07.00 prowadzimy zaplanowane prace serwisowe. Przepraszamy za utrudnienia.</description>
+    </item>
     <item>
       <title>Rozpoczęto obserwowanie 457 stron</title>
       <link>https://www.gov.pl/web/uzp/spis-tresci#start-202612210933</link>

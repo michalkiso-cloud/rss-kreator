@@ -5,7 +5,7 @@
     <link>https://www.koba-consulting.pl/publikujemy</link>
     <description>Kanał z https://www.koba-consulting.pl/publikujemy</description>
     <language>pl</language>
-    <lastBuildDate>Tue, 22 Dec 2026 08:02:40 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 21:01:06 +0000</lastBuildDate>
     <generator>RSS Kreator</generator>
     <atom:link href="https://michalkiso-cloud.github.io/rss-kreator/feeds/koba-publikujemy.xml" rel="self" type="application/rss+xml"/>
     <item>
@@ -44,25 +44,11 @@
       <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/aa5045f13216477abf2a0e16a08acd59_Generic.jpg" medium="image"/>
     </item>
     <item>
-      <title>Rażąco niska cena</title>
-      <link>https://www.koba-consulting.pl/razaco-niska-cena</link>
-      <guid isPermaLink="false">acc65b7f7e0ca340</guid>
-      <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
-      <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/e4c07973dbc8eb2f7380bdedc4201087_Generic.jpg" medium="image"/>
-    </item>
-    <item>
       <title>Rada radzi</title>
       <link>https://www.koba-consulting.pl/rada-radzi</link>
       <guid isPermaLink="false">e37658489c550820</guid>
       <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
       <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/778faba3e3dc8c6c6db24b403da494ae_Generic.jpg" medium="image"/>
-    </item>
-    <item>
-      <title>Nauka a zamówienia publiczne</title>
-      <link>https://www.koba-consulting.pl/nauka-a-zamowienia-publiczne</link>
-      <guid isPermaLink="false">4faee7396b0e04a4</guid>
-      <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
-      <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/7ab716354432ee12f19b58c60471093b_Generic.jpg" medium="image"/>
     </item>
     <item>
       <title>W poszukiwaniu motywacji</title>
@@ -177,13 +163,6 @@
       <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/ef8bd3de49a270d49d40baf602fbfad5_Generic.jpg" medium="image"/>
     </item>
     <item>
-      <title>Włoski system certyfikacji</title>
-      <link>https://www.koba-consulting.pl/wloski-system-certyfikacji</link>
-      <guid isPermaLink="false">071e75bc0dc2892f</guid>
-      <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
-      <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/aee44fc32e47f07b5fe3050745ad94ac_Generic.jpg" medium="image"/>
-    </item>
-    <item>
       <title>Warto rozmawiać</title>
       <link>https://www.koba-consulting.pl/warto-rozmawiac</link>
       <guid isPermaLink="false">2927062d7c8ea349</guid>
@@ -238,6 +217,27 @@
       <guid isPermaLink="false">ed9a5430c587b98f</guid>
       <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
       <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/84ac056b57dd032fcf18a346d4a81feb_Generic.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Rażąco niska cena</title>
+      <link>https://www.koba-consulting.pl/razaco-niska-cena</link>
+      <guid isPermaLink="false">acc65b7f7e0ca340</guid>
+      <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
+      <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/e4c07973dbc8eb2f7380bdedc4201087_Generic.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Nauka a zamówienia publiczne</title>
+      <link>https://www.koba-consulting.pl/nauka-a-zamowienia-publiczne</link>
+      <guid isPermaLink="false">4faee7396b0e04a4</guid>
+      <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
+      <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/7ab716354432ee12f19b58c60471093b_Generic.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Włoski system certyfikacji</title>
+      <link>https://www.koba-consulting.pl/wloski-system-certyfikacji</link>
+      <guid isPermaLink="false">071e75bc0dc2892f</guid>
+      <pubDate>Mon, 21 Dec 2026 10:50:52 +0000</pubDate>
+      <media:content url="https://www.koba-consulting.pl/media/k2/items/cache/aee44fc32e47f07b5fe3050745ad94ac_Generic.jpg" medium="image"/>
     </item>
     <item>
       <title>Klauzule społeczne</title>

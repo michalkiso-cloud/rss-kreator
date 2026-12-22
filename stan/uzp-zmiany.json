@@ -2,9 +2,11 @@
 "pages": {
 "https://www.gov.pl/web/uzp/aktualnosci": {
 "title": "Aktualności",
-"hash": "6e1788c2dacbf1e0cfbd9b09397d880b0d0f4c74",
+"hash": "b97b865eaab9985c354b0388cd403bf88ffdb030",
 "lines": [
 "Aktualności",
+"22.12.2026",
+"Podsumowanie prac nad projektem Aktu w sprawie zamówień publicznych (PPA) w Radzie UE podczas prezydencji irlandzkiej",
 "15.12.2026",
 "Unieważnienie postępowania o udzielenie zamówienia publicznego w związku z omyłką Zamawiającego przy udostępnianiu kwoty przeznaczonej na sfinansowanie zamówienia",
 "15.12.2026",
@@ -23,12 +25,11 @@
 "Warsztaty online - Pierwsze kroki w zamówieniach publicznych",
 "23.11.2026",
 "Opinia prawna - Zmiana umowy w sprawie zamówienia publicznego na podstawie art. 455 ust. 1 pkt 1 i 4 oraz art. 455 ust. 2 ustawy Pzp – ze szczególnym uwzględnieniem zagadnienia zmiany wysokości wynagrodzenia wykonawcy",
-"23.11.2026",
-"Warsztaty online dot. zamówień podprogowych",
 "z",
 "24"
 ],
 "links": {
+"https://www.gov.pl/web/uzp/podsumowanie-prac-nad-projektem-aktu-w-sprawie-zamowien-publicznych-ppa-w-radzie-ue-podczas-prezydencji-irlandzkiej": "Podsumowanie prac nad projektem Aktu w sprawie zamówień publicznych (PPA) w Radzie UE podczas prezydencji irlandzkiej",
 "https://www.gov.pl/web/uzp/uniewaznienie-postepowania-o-udzielenie-zamowienia-publicznego-w-zwiazku-z-omylka-zamawiajacego-przy-udostepnianiu-kwoty-przeznaczonej-na-sfinansowanie-zamowienia": "Unieważnienie postępowania o udzielenie zamówienia publicznego w związku z omyłką Zamawiającego przy udostępnianiu kwoty przeznaczonej na sfinansowanie zamówienia",
 "https://www.gov.pl/web/uzp/krajowa-izba-odwolawcza-z-historycznym-rekordem-ponad-6000-odwolan-w-jednym-roku": "Krajowa Izba Odwoławcza z historycznym rekordem. Ponad 6000 odwołań w jednym roku",
 "https://www.gov.pl/web/uzp/krajowa-izba-odwolawcza-rozpoczyna-wydawanie-orzeczen-w-postaci-elektronicznej": "Krajowa Izba Odwoławcza rozpoczyna wydawanie orzeczeń w postaci elektronicznej",
@@ -37,16 +38,17 @@
 "https://www.gov.pl/web/uzp/panel-dyskusyjny---proces-zamowieniowy-z-perspektywy-praktykow-doswiadczenia-i-aspekty-kontrolne": "Panel dyskusyjny - Proces zamówieniowy z perspektywy praktyków. Doświadczenia i aspekty kontrolne",
 "https://www.gov.pl/web/uzp/warsztaty-online---pierwsze-kroki-w-zamowieniach-publicznych-2-grudnia-2026-r": "Warsztaty online - Pierwsze kroki w zamówieniach publicznych, 2 grudnia 2026 r.",
 "https://www.gov.pl/web/uzp/warsztaty-online---pierwsze-kroki-w-zamowieniach-publicznych3": "Warsztaty online - Pierwsze kroki w zamówieniach publicznych",
-"https://www.gov.pl/web/uzp/opinia-prawna---zmiana-umowy-w-sprawie-zamowienia-publicznego-na-podstawie-art-455-ust-1-pkt-1-i-4-oraz-art-455-ust-2-ustawy-pzp": "Opinia prawna - Zmiana umowy w sprawie zamówienia publicznego na podstawie art. 455 ust. 1 pkt 1 i 4 oraz art. 455 ust. 2 ustawy Pzp – ze szczególnym uwzględnieniem zagadnienia zmiany wysokości wynagrodzenia wykonawcy",
-"https://www.gov.pl/web/uzp/warsztaty-online-dot-zamowien-podprogowych": "Warsztaty online dot. zamówień podprogowych"
+"https://www.gov.pl/web/uzp/opinia-prawna---zmiana-umowy-w-sprawie-zamowienia-publicznego-na-podstawie-art-455-ust-1-pkt-1-i-4-oraz-art-455-ust-2-ustawy-pzp": "Opinia prawna - Zmiana umowy w sprawie zamówienia publicznego na podstawie art. 455 ust. 1 pkt 1 i 4 oraz art. 455 ust. 2 ustawy Pzp – ze szczególnym uwzględnieniem zagadnienia zmiany wysokości wynagrodzenia wykonawcy"
 },
 "depth": 0
 },
 "https://www.gov.pl/web/uzp/informacje": {
 "title": "Informacje",
-"hash": "9cde835b3e2ac966f7123cc78cf64af404b0cf21",
+"hash": "3aa82c35f68f8f11c874a566666b3abe9afcd128",
 "lines": [
 "Informacje",
+"22.12.2026",
+"Zmiany w rozporządzeniu w sprawie zakresu informacji zawartych w rocznym sprawozdaniu o udzielonych zamówieniach, jego wzoru, sposobu przekazywania oraz sposobu i trybu jego korygowania",
 "18.11.2026",
 "28 grudnia 2026 r. dniem wolnym od pracy w Urzędzie Zamówień Publicznych i Krajowej Izbie Odwoławczej. Zapewniona obsługa kancelaryjna.",
 "13.10.2026",
@@ -75,12 +77,11 @@
 "Zmiana w zakresie właściwości miejscowej wnoszenia opłaty skarbowej od pełnomocnictw",
 "06.02.2025",
 "Terminy w postępowaniu odwoławczym - przypomnienie",
-"13.11.2024",
-"Ogłoszenie 2/2024 o zbędnych składnikach rzeczowych majątku ruchomego UZP",
 "z",
 "6"
 ],
 "links": {
+"https://www.gov.pl/web/uzp/zmiany-w-rozporzadzeniu-w-sprawie-zakresu-informacji-zawartych-w-rocznym-sprawozdaniu-o-udzielonych-zamowieniach-jego-wzoru-sposobu-przekazywania-oraz-sposobu-i-trybu-jego-korygowania": "Zmiany w rozporządzeniu w sprawie zakresu informacji zawartych w rocznym sprawozdaniu o udzielonych zamówieniach, jego wzoru, sposobu przekazywania oraz sposobu i trybu jego korygowania",
 "https://www.gov.pl/web/uzp/28-grudnia-2026-r-dniem-wolnym-od-pracy-w-urzedzie-zamowien-publicznych-i-krajowej-izbie-odwolawczej-zapewniona-obsluga-kancelaryjna": "28 grudnia 2026 r. dniem wolnym od pracy w Urzędzie Zamówień Publicznych i Krajowej Izbie Odwoławczej. Zapewniona obsługa kancelaryjna.",
 "https://www.gov.pl/web/uzp/planowane-zmiany-w-api-bzp": "Planowane zmiany w API BZP",
 "https://www.gov.pl/web/uzp/prace-adaptacyjne-na-iv-pietrze": "Prace adaptacyjne na IV piętrze",
@@ -94,8 +95,7 @@
 "https://www.gov.pl/web/uzp/informacja-o-zakonczeniu-postepowania-kwalifikacyjnego-dla-kandydatow-na-czlonkow-krajowej-izby-odwolawczej3": "Informacja o zakończeniu postępowania kwalifikacyjnego dla kandydatów na członków Krajowej Izby Odwoławczej",
 "https://www.gov.pl/web/uzp/2-maja-2025-r-dniem-wolnym-od-pracy-w-uzp-i-kio": "2 maja 2025 r. dniem wolnym od pracy w UZP i KIO. Zapewniona obsługa kancelaryjna",
 "https://www.gov.pl/web/uzp/zmiana-w-zakresie-wlasciwosci-miejscowej-wnoszenia-oplaty-skarbowej-od-pelnomocnictw": "Zmiana w zakresie właściwości miejscowej wnoszenia opłaty skarbowej od pełnomocnictw",
-"https://www.gov.pl/web/uzp/terminy-w-postepowaniu-odwolawczym---przypomnienie": "Terminy w postępowaniu odwoławczym - przypomnienie",
-"https://www.gov.pl/web/uzp/ogloszenie-22024-o-zbednych-skladnikach-rzeczowych-majatku-ruchomego-uzp": "Ogłoszenie 2/2024 o zbędnych składnikach rzeczowych majątku ruchomego UZP"
+"https://www.gov.pl/web/uzp/terminy-w-postepowaniu-odwolawczym---przypomnienie": "Terminy w postępowaniu odwoławczym - przypomnienie"
 },
 "depth": 0
 },
