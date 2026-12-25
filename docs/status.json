@@ -32,9 +32,9 @@
    "new": 0,
    "items": 4,
    "last_new": "2026-12-22T20:52:15Z",
-   "errors_in_row": 29,
-   "last_run": "2026-12-25T13:53:14Z",
-   "duration_s": 90.6
+   "errors_in_row": 30,
+   "last_run": "2026-12-25T15:11:10Z",
+   "duration_s": 90.7
   },
   "uzp-repozytorium": {
    "state": "błąd",
@@ -44,8 +44,8 @@
    "new": 0,
    "items": 1,
    "last_new": "2026-12-22T21:00:57Z",
-   "errors_in_row": 27,
-   "last_run": "2026-12-25T13:53:45Z",
+   "errors_in_row": 28,
+   "last_run": "2026-12-25T15:11:41Z",
    "duration_s": 30.0
   },
   "kancelaria-jmgj": {
@@ -57,8 +57,8 @@
    "items": 10,
    "last_new": "2026-12-21T09:55:50Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-25T03:16:17Z",
-   "duration_s": 4.3
+   "last_run": "2026-12-25T15:11:44Z",
+   "duration_s": 2.1
   },
   "prawo-w-przetargu": {
    "state": "ok",
@@ -69,8 +69,8 @@
    "items": 10,
    "last_new": "2026-12-21T10:17:37Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-25T13:53:48Z",
-   "duration_s": 1.4
+   "last_run": "2026-12-25T15:11:47Z",
+   "duration_s": 1.6
   },
   "blog-prawniczy-porady-i-aktualnosci-praw": {
    "state": "ok",
@@ -93,7 +93,7 @@
    "items": 19,
    "last_new": "2026-12-21T12:31:26Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-25T03:16:21Z",
+   "last_run": "2026-12-25T15:11:49Z",
    "duration_s": 0.5
   },
   "koba-publikujemy": {
@@ -104,9 +104,9 @@
    "new": 0,
    "items": 35,
    "last_new": "2026-12-21T12:42:47Z",
-   "errors_in_row": 27,
-   "last_run": "2026-12-25T13:53:49Z",
-   "duration_s": 0.5
+   "errors_in_row": 28,
+   "last_run": "2026-12-25T15:11:50Z",
+   "duration_s": 0.6
   },
   "asystent-przetargow-blog": {
    "state": "ok",
@@ -117,8 +117,8 @@
    "items": 27,
    "last_new": "2026-12-22T08:02:42Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-25T13:53:50Z",
-   "duration_s": 0.3
+   "last_run": "2026-12-25T15:11:51Z",
+   "duration_s": 0.2
   },
   "blog-przetargi-blog-o-prawie-zamowien-pu": {
    "state": "ok",
@@ -129,8 +129,8 @@
    "items": 15,
    "last_new": "2026-12-21T11:21:14Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-25T03:16:27Z",
-   "duration_s": 2.1
+   "last_run": "2026-12-25T15:11:54Z",
+   "duration_s": 1.9
   },
   "ziemski-biznes-zp": {
    "state": "ok",
@@ -141,8 +141,8 @@
    "items": 10,
    "last_new": "2026-12-21T11:42:48Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-25T13:53:52Z",
-   "duration_s": 0.8
+   "last_run": "2026-12-25T15:11:56Z",
+   "duration_s": 1.0
   },
   "publikacje-sebastian-pietrzyk-adwokat-ek": {
    "state": "ok",
@@ -165,8 +165,8 @@
    "items": 15,
    "last_new": "2026-12-21T11:52:55Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-25T13:53:54Z",
-   "duration_s": 0.8
+   "last_run": "2026-12-25T15:11:58Z",
+   "duration_s": 0.7
   },
   "serwis-zamowienia-publiczne-informacje-s": {
    "state": "ok",
@@ -177,8 +177,8 @@
    "items": 15,
    "last_new": "2026-12-23T23:31:43Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-25T03:16:32Z",
-   "duration_s": 0.8
+   "last_run": "2026-12-25T15:12:00Z",
+   "duration_s": 0.7
   },
   "legia-warszawa-wiadomosci-informacje-zdj": {
    "state": "ok",
@@ -189,9 +189,9 @@
    "items": 24,
    "last_new": "2026-12-23T05:51:16Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-25T13:53:56Z",
-   "duration_s": 0.8
+   "last_run": "2026-12-25T15:12:01Z",
+   "duration_s": 0.2
   }
  },
- "updated": "2026-12-25T13:53:57Z"
+ "updated": "2026-12-25T15:12:02Z"
 }
