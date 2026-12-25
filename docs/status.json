@@ -32,9 +32,9 @@
    "new": 0,
    "items": 4,
    "last_new": "2026-12-22T20:52:15Z",
-   "errors_in_row": 23,
-   "last_run": "2026-12-25T03:15:40Z",
-   "duration_s": 91.0
+   "errors_in_row": 24,
+   "last_run": "2026-12-25T08:10:04Z",
+   "duration_s": 90.2
   },
   "uzp-repozytorium": {
    "state": "błąd",
@@ -44,8 +44,8 @@
    "new": 0,
    "items": 1,
    "last_new": "2026-12-22T21:00:57Z",
-   "errors_in_row": 21,
-   "last_run": "2026-12-25T03:16:11Z",
+   "errors_in_row": 22,
+   "last_run": "2026-12-25T08:10:35Z",
    "duration_s": 30.0
   },
   "kancelaria-jmgj": {
@@ -69,8 +69,8 @@
    "items": 10,
    "last_new": "2026-12-21T10:17:37Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-25T03:16:19Z",
-   "duration_s": 1.7
+   "last_run": "2026-12-25T08:10:38Z",
+   "duration_s": 2.1
   },
   "blog-prawniczy-porady-i-aktualnosci-praw": {
    "state": "ok",
@@ -81,8 +81,8 @@
    "items": 12,
    "last_new": "2026-12-21T10:25:03Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-24T18:53:11Z",
-   "duration_s": 0.8
+   "last_run": "2026-12-25T08:10:40Z",
+   "duration_s": 1.2
   },
   "publikacje-naukowe-dzp-zdobywaj-wiedze-z": {
    "state": "ok",
@@ -104,9 +104,9 @@
    "new": 0,
    "items": 35,
    "last_new": "2026-12-21T12:42:47Z",
-   "errors_in_row": 21,
-   "last_run": "2026-12-25T03:16:23Z",
-   "duration_s": 0.6
+   "errors_in_row": 22,
+   "last_run": "2026-12-25T08:10:42Z",
+   "duration_s": 0.8
   },
   "asystent-przetargow-blog": {
    "state": "ok",
@@ -117,8 +117,8 @@
    "items": 27,
    "last_new": "2026-12-22T08:02:42Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-25T03:16:24Z",
-   "duration_s": 0.1
+   "last_run": "2026-12-25T08:10:43Z",
+   "duration_s": 0.4
   },
   "blog-przetargi-blog-o-prawie-zamowien-pu": {
    "state": "ok",
@@ -141,8 +141,8 @@
    "items": 10,
    "last_new": "2026-12-21T11:42:48Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-25T03:16:28Z",
-   "duration_s": 0.7
+   "last_run": "2026-12-25T08:10:45Z",
+   "duration_s": 1.1
   },
   "publikacje-sebastian-pietrzyk-adwokat-ek": {
    "state": "ok",
@@ -153,7 +153,7 @@
    "items": 11,
    "last_new": "2026-12-21T11:49:55Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-24T18:53:18Z",
+   "last_run": "2026-12-25T08:10:48Z",
    "duration_s": 1.9
   },
   "blog-o-pzp": {
@@ -165,8 +165,8 @@
    "items": 15,
    "last_new": "2026-12-21T11:52:55Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-25T03:16:30Z",
-   "duration_s": 0.8
+   "last_run": "2026-12-25T08:10:50Z",
+   "duration_s": 1.2
   },
   "serwis-zamowienia-publiczne-informacje-s": {
    "state": "ok",
@@ -189,9 +189,9 @@
    "items": 24,
    "last_new": "2026-12-23T05:51:16Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-25T03:16:34Z",
+   "last_run": "2026-12-25T08:10:52Z",
    "duration_s": 0.7
   }
  },
- "updated": "2026-12-25T03:16:35Z"
+ "updated": "2026-12-25T08:10:53Z"
 }
