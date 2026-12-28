@@ -2,9 +2,11 @@
 "pages": {
 "https://www.gov.pl/web/uzp/aktualnosci": {
 "title": "Aktualności",
-"hash": "b97b865eaab9985c354b0388cd403bf88ffdb030",
+"hash": "09bb85fd72f55098d7d5f2c37fda5e83d01c2977",
 "lines": [
 "Aktualności",
+"23.12.2026",
+"Wesołych Świąt!",
 "22.12.2026",
 "Podsumowanie prac nad projektem Aktu w sprawie zamówień publicznych (PPA) w Radzie UE podczas prezydencji irlandzkiej",
 "15.12.2026",
@@ -23,12 +25,11 @@
 "Warsztaty online - Pierwsze kroki w zamówieniach publicznych, 2 grudnia 2026 r.",
 "24.11.2026",
 "Warsztaty online - Pierwsze kroki w zamówieniach publicznych",
-"23.11.2026",
-"Opinia prawna - Zmiana umowy w sprawie zamówienia publicznego na podstawie art. 455 ust. 1 pkt 1 i 4 oraz art. 455 ust. 2 ustawy Pzp – ze szczególnym uwzględnieniem zagadnienia zmiany wysokości wynagrodzenia wykonawcy",
 "z",
 "24"
 ],
 "links": {
+"https://www.gov.pl/web/uzp/wesolych-swiat": "Wesołych Świąt!",
 "https://www.gov.pl/web/uzp/podsumowanie-prac-nad-projektem-aktu-w-sprawie-zamowien-publicznych-ppa-w-radzie-ue-podczas-prezydencji-irlandzkiej": "Podsumowanie prac nad projektem Aktu w sprawie zamówień publicznych (PPA) w Radzie UE podczas prezydencji irlandzkiej",
 "https://www.gov.pl/web/uzp/uniewaznienie-postepowania-o-udzielenie-zamowienia-publicznego-w-zwiazku-z-omylka-zamawiajacego-przy-udostepnianiu-kwoty-przeznaczonej-na-sfinansowanie-zamowienia": "Unieważnienie postępowania o udzielenie zamówienia publicznego w związku z omyłką Zamawiającego przy udostępnianiu kwoty przeznaczonej na sfinansowanie zamówienia",
 "https://www.gov.pl/web/uzp/krajowa-izba-odwolawcza-z-historycznym-rekordem-ponad-6000-odwolan-w-jednym-roku": "Krajowa Izba Odwoławcza z historycznym rekordem. Ponad 6000 odwołań w jednym roku",
@@ -37,8 +38,7 @@
 "https://www.gov.pl/web/uzp/konferencja-zamowienia-publiczne-w-dobie-cyfryzacji": "Konferencja \"Zamówienia publiczne w dobie cyfryzacji\"",
 "https://www.gov.pl/web/uzp/panel-dyskusyjny---proces-zamowieniowy-z-perspektywy-praktykow-doswiadczenia-i-aspekty-kontrolne": "Panel dyskusyjny - Proces zamówieniowy z perspektywy praktyków. Doświadczenia i aspekty kontrolne",
 "https://www.gov.pl/web/uzp/warsztaty-online---pierwsze-kroki-w-zamowieniach-publicznych-2-grudnia-2026-r": "Warsztaty online - Pierwsze kroki w zamówieniach publicznych, 2 grudnia 2026 r.",
-"https://www.gov.pl/web/uzp/warsztaty-online---pierwsze-kroki-w-zamowieniach-publicznych3": "Warsztaty online - Pierwsze kroki w zamówieniach publicznych",
-"https://www.gov.pl/web/uzp/opinia-prawna---zmiana-umowy-w-sprawie-zamowienia-publicznego-na-podstawie-art-455-ust-1-pkt-1-i-4-oraz-art-455-ust-2-ustawy-pzp": "Opinia prawna - Zmiana umowy w sprawie zamówienia publicznego na podstawie art. 455 ust. 1 pkt 1 i 4 oraz art. 455 ust. 2 ustawy Pzp – ze szczególnym uwzględnieniem zagadnienia zmiany wysokości wynagrodzenia wykonawcy"
+"https://www.gov.pl/web/uzp/warsztaty-online---pierwsze-kroki-w-zamowieniach-publicznych3": "Warsztaty online - Pierwsze kroki w zamówieniach publicznych"
 },
 "depth": 0
 },
