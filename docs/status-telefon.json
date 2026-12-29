@@ -5,13 +5,13 @@
    "error": "",
    "found": 16,
    "after_filters": 16,
-   "new": 5,
-   "items": 30,
-   "last_new": "2026-12-29T09:50:44Z",
+   "new": 3,
+   "items": 33,
+   "last_new": "2026-12-29T21:50:51Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-29T09:50:44Z",
-   "duration_s": 0.4
+   "last_run": "2026-12-29T21:50:51Z",
+   "duration_s": 1.5
   }
  },
- "updated": "2026-12-29T20:51:07Z"
+ "updated": "2026-12-29T21:50:58Z"
 }
