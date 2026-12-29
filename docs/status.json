@@ -65,12 +65,12 @@
    "error": "",
    "found": 10,
    "after_filters": 10,
-   "new": 1,
+   "new": 0,
    "items": 11,
    "last_new": "2026-12-29T14:58:44Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-29T14:58:44Z",
-   "duration_s": 1.5
+   "last_run": "2026-12-29T16:51:09Z",
+   "duration_s": 1.8
   },
   "blog-prawniczy-porady-i-aktualnosci-praw": {
    "state": "ok",
@@ -104,8 +104,8 @@
    "new": 0,
    "items": 35,
    "last_new": "2026-12-21T12:42:47Z",
-   "errors_in_row": 101,
-   "last_run": "2026-12-29T14:58:45Z",
+   "errors_in_row": 102,
+   "last_run": "2026-12-29T16:51:11Z",
    "duration_s": 0.6
   },
   "asystent-przetargow-blog": {
@@ -117,8 +117,8 @@
    "items": 28,
    "last_new": "2026-12-29T04:51:19Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-29T14:58:47Z",
-   "duration_s": 0.4
+   "last_run": "2026-12-29T16:51:12Z",
+   "duration_s": 0.2
   },
   "blog-przetargi-blog-o-prawie-zamowien-pu": {
    "state": "ok",
@@ -141,8 +141,8 @@
    "items": 10,
    "last_new": "2026-12-21T11:42:48Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-29T14:58:49Z",
-   "duration_s": 1.0
+   "last_run": "2026-12-29T16:51:14Z",
+   "duration_s": 1.2
   },
   "publikacje-sebastian-pietrzyk-adwokat-ek": {
    "state": "ok",
@@ -165,8 +165,8 @@
    "items": 15,
    "last_new": "2026-12-21T11:52:55Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-29T14:58:50Z",
-   "duration_s": 0.6
+   "last_run": "2026-12-29T16:51:16Z",
+   "duration_s": 0.8
   },
   "serwis-zamowienia-publiczne-informacje-s": {
    "state": "ok",
@@ -189,9 +189,9 @@
    "items": 25,
    "last_new": "2026-12-26T19:53:26Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-29T14:58:52Z",
+   "last_run": "2026-12-29T16:51:18Z",
    "duration_s": 0.8
   }
  },
- "updated": "2026-12-29T15:53:11Z"
+ "updated": "2026-12-29T16:51:19Z"
 }
