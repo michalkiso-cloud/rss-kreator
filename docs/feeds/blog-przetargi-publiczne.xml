@@ -5,9 +5,17 @@
     <link>https://szkolenia.przetargipubliczne.pl/blog/</link>
     <description>Kanał z https://szkolenia.przetargipubliczne.pl/blog/</description>
     <language>pl</language>
-    <lastBuildDate>Wed, 30 Dec 2026 05:46:08 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 17:51:39 +0000</lastBuildDate>
     <generator>RSS Kreator</generator>
     <atom:link href="https://michalkiso-cloud.github.io/rss-kreator/feeds/blog-przetargi-publiczne.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Jak formułować warunki udziału</title>
+      <link>https://szkolenia.przetargipubliczne.pl/blog/jak-formulowac-warunki-udzialu/</link>
+      <guid isPermaLink="false">9fc098542a9fc06e</guid>
+      <pubDate>Tue, 15 Dec 2026 23:00:00 +0000</pubDate>
+      <description>16.12.2026</description>
+      <media:content url="https://szkolenia.przetargipubliczne.pl/wp-content/uploads/sites/4/2026/12/Formulowanie-warunkow-udzialu-w-postepowaniu-600x386.webp" medium="image"/>
+    </item>
     <item>
       <title>Zamówienia publiczne na systemy AI</title>
       <link>https://szkolenia.przetargipubliczne.pl/blog/zamowienia-publiczne-na-systemy-ai/</link>
