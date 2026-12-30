@@ -57,8 +57,8 @@
    "items": 10,
    "last_new": "2026-12-21T09:55:50Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-29T17:52:05Z",
-   "duration_s": 1.6
+   "last_run": "2026-12-30T05:56:57Z",
+   "duration_s": 1.8
   },
   "prawo-w-przetargu": {
    "state": "ok",
@@ -93,7 +93,7 @@
    "items": 19,
    "last_new": "2026-12-21T12:31:26Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-29T17:52:09Z",
+   "last_run": "2026-12-30T05:56:59Z",
    "duration_s": 0.8
   },
   "koba-publikujemy": {
@@ -177,8 +177,8 @@
    "items": 15,
    "last_new": "2026-12-23T23:31:43Z",
    "errors_in_row": 0,
-   "last_run": "2026-12-29T17:52:18Z",
-   "duration_s": 1.0
+   "last_run": "2026-12-30T05:57:01Z",
+   "duration_s": 1.1
   },
   "legia-warszawa-wiadomosci-informacje-zdj": {
    "state": "ok",
@@ -193,5 +193,5 @@
    "duration_s": 0.3
   }
  },
- "updated": "2026-12-30T05:46:24Z"
+ "updated": "2026-12-30T05:57:02Z"
 }
